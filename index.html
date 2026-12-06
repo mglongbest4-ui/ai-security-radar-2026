@@ -4064,7 +4064,7 @@ h3.sec .idx{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:
   }
 
   function renderList(){
-    if (gloss) gloss.style.display = (state.tab === 'signals') ? '' : 'none';
+    if (gloss) gloss.style.display = (state.tab === 'signals') ? 'block' : 'none';
     if (state.tab === 'me' || state.tab === 'ai'){
       document.documentElement.setAttribute('data-module', '1');
       toolbar.style.display = 'none';
