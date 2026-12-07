@@ -598,6 +598,7 @@ html[data-view="workspace"] #view-workspace { display: block; }
 .hero-metrics .m-item { display: inline-flex; align-items: baseline; gap: 7px; }
 .hero-metrics .m-val { color: var(--ink); font-weight: 600; font-size: 13px; }
 .hero-metrics .m-val.accent { color: var(--crimson-bright); }
+.hero-metrics .m-note { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .hero-metrics .m-sep { width: 3px; height: 3px; border-radius: 50%; background: var(--crimson-line); }
 
 @media (max-width: 580px) {
@@ -981,6 +982,7 @@ html[data-view="workspace"] #view-workspace { display: block; }
 .kpi-chip .k { font-size: 10px; letter-spacing: 0.08em; color: var(--ink-3); font-family: var(--font-mono); }
 .kpi-chip .v { font-family: var(--font-mono); font-size: 15px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; margin-top: 1px; }
 .kpi-chip .v.crimson { color: var(--crimson-bright); }
+.kpi-chip .v-note { font-family: var(--font-mono); font-size: 10px; color: var(--ink-3); margin-top: 2px; letter-spacing: 0.02em; }
 .kpi-chip .v.gold { color: var(--gold); }
 
 /* Secondary Menu Liquid Glass Deck */
@@ -2196,6 +2198,40 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
 }
 
 /* ==========================================================================
+   手机端胶囊：一律换行铺满，不再左右滑动
+   （#primary-seg、版本切换、轮次/年份/动态类型/术语分类筛选胶囊全走这套）
+   ========================================================================== */
+@media (max-width: 979px) {
+  .lg-seg, .chip-group {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    overflow-y: visible;
+  }
+  .lg-seg { justify-content: flex-start; }
+  /* 换行后滑块会跨行错位，直接隐藏；改用胶囊自身的高亮背景 */
+  .lg-seg .glass-slider { display: none !important; }
+  .lg-seg .seg-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 7px 10px;
+    font-size: 12.4px;
+    gap: 5px;
+    min-height: 34px;
+  }
+  .lg-seg .seg-btn[aria-selected="true"] {
+    background: var(--crimson-soft);
+    color: var(--ink);
+    font-weight: 600;
+    box-shadow: inset 0 0 0 1px var(--crimson-line);
+  }
+  .lg-seg .seg-btn .cnt { font-size: 10px; }
+  .chip-group { gap: 5px; }
+  .chip-sep { display: none; }
+  .f-chip { padding: 5px 10px; font-size: 11.8px; min-height: 30px; gap: 4px; }
+  .filter-summary-meta { white-space: normal; flex: 1 1 100%; }
+}
+
+/* ==========================================================================
    PRINT STYLESHEET (Clean Executive Export for Reports)
    ========================================================================== */
 @media print {
@@ -2268,7 +2304,7 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
       <div class="hero-metrics" aria-label="情报库核心统计">
         <span class="m-item">核心收录 <span class="m-val accent" id="hm-total">—</span> 条</span>
         <span class="m-sep" aria-hidden="true"></span>
-        <span class="m-item">披露资本 <span class="m-val" id="hm-capital">—</span></span>
+        <span class="m-item">披露资本 <span class="m-val" id="hm-capital">—</span><span class="m-note" id="hm-capital-usd"></span></span>
         <span class="m-sep" aria-hidden="true"></span>
         <span class="m-item">中国项目 <span class="m-val" id="hm-cn">—</span></span>
         <span class="m-sep" aria-hidden="true"></span>
@@ -2363,7 +2399,7 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
 
     <footer class="home-foot">
       <span>每条情报均保留官方或媒体原始出处，事实摘录与战略研判严格区分标注。</span>
-      <span class="mono">COVERAGE <span id="hm-coverage">—</span> · PRESS ⌘K TO SEARCH ALL</span>
+      <span class="mono">RATE <span id="hm-rate">1 USD ≈ 7.25 RMB</span> · COVERAGE <span id="hm-coverage">—</span> · PRESS ⌘K TO SEARCH ALL</span>
     </footer>
   </section>
 
@@ -2841,6 +2877,86 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
 
   const fmtDate = (d) => d ? d.slice(5).replace('-', '.') : '';
   const monthTitle = (k) => { const p = k.split('-'); return `${p[0]} 年 ${parseInt(p[1], 10)} 月`; };
+
+  /* ---- 货币：全站以人民币为主，括号里备注原美元额 ----
+     汇率放在前端的常量里，以后每天 08:00 只用往 JSON 加数据，不用逐条改金额。 */
+  const USD_TO_RMB = 7.25;
+  const trimNum = (s) => s.replace(/\.0+$/, '').replace(/(\.\d*?)0+$/, '$1');
+
+  // 把美元数额换成中文习惯的人民币写法：亿元 / 万元
+  function rmbParts(usd) {
+    const yuan = Math.abs(usd) * USD_TO_RMB;
+    if (yuan >= 1e12) return { num: trimNum((yuan / 1e12).toFixed(2)), unit: '万亿元' };
+    if (yuan >= 1e8) {
+      const v = yuan / 1e8;
+      if (v >= 100) return { num: Math.round(v).toLocaleString('en-US'), unit: '亿元' };
+      return { num: trimNum(v >= 10 ? v.toFixed(1) : v.toFixed(2)), unit: '亿元' };
+    }
+    if (yuan >= 1e4) return { num: Math.round(yuan / 1e4).toLocaleString('en-US'), unit: '万元' };
+    return { num: Math.round(yuan).toLocaleString('en-US'), unit: '元' };
+  }
+  function rmbText(usd) { const p = rmbParts(usd); return `${p.num} ${p.unit}`; }
+  function rmbRange(a, b) {
+    const pa = rmbParts(a), pb = rmbParts(b);
+    return pa.unit === pb.unit ? `${pa.num}–${pb.num} ${pa.unit}` : `${pa.num} ${pa.unit}–${pb.num} ${pb.unit}`;
+  }
+
+  function usdValue(numStr, unit) {
+    const n = parseFloat(String(numStr).replace(/,/g, ''));
+    if (!isFinite(n)) return null;
+    const u = (unit || '').toUpperCase();
+    if (u === 'B') return n * 1e9;
+    if (u === 'M') return n * 1e6;
+    if (u === 'K') return n * 1e3;
+    if (unit === '亿') return n * 1e8;
+    if (unit === '万') return n * 1e4;
+    return n;
+  }
+
+  const USD_RE = /(US\$|USD\s?|\$)\s?([\d][\d.,]*)\s*(?:([–\-~—])\s?([\d][\d.,]*)\s?)?(亿|万|B|M|K)?/gi;
+
+  /* amount 字段原文里可能带很多括注，这里逐个美元数字就地换算：
+     US$700M                          → 约 50.8 亿元（US$700M）
+     US$20M（A 轮）                   → 约 1.45 亿元（US$20M，A 轮）
+     US$130M（累计 US$166M）          → 约 9.42 亿元（US$130M，累计约 12 亿元（US$166M））
+     本身就是人民币的（如「数千万元人民币」）原样不动。 */
+  function fmtAmountCN(raw) {
+    const str = String(raw == null ? '' : raw);
+    if (!/(US\$|USD|\$)/.test(str)) return str;
+    let out = '';
+    let i = 0;
+    let m;
+    USD_RE.lastIndex = 0;
+    while ((m = USD_RE.exec(str)) !== null) {
+      const preTxt = str.slice(i, m.index);
+      out += preTxt;
+      const approx = /[约逾超近]\s*$/.test(preTxt);
+      const unit = m[5] || '';
+      const a = usdValue(m[2], unit);
+      const b = m[4] ? usdValue(m[4], unit) : null;
+      let end = USD_RE.lastIndex;
+      const orig = str.slice(m.index, end).trim();
+      if (a == null || (m[4] && b == null)) {
+        out += orig;
+        i = end;
+        USD_RE.lastIndex = i;
+        continue;
+      }
+      const rmb = m[4] ? rmbRange(a, b) : rmbText(a);
+      if (!approx) out = out.replace(/\s+$/, '');
+      out += (approx ? '' : '约 ') + rmb + `（${orig}`;
+      if (str[end] === '（') {
+        out += '，';
+        end += 1;
+      } else {
+        out += '）';
+      }
+      i = end;
+      USD_RE.lastIndex = i;
+    }
+    out += str.slice(i);
+    return out;
+  }
   const fmtMoney = (m) => {
     if (!m || m <= 0) return '—';
     if (m >= 1000) return '$' + (m / 1000).toFixed(m >= 10000 ? 1 : 2).replace(/\.00$/, '') + 'B';
@@ -2941,7 +3057,11 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
      ====================================================================== */
   function initHomeStats() {
     $('hm-total').textContent = DEALS.length + SIGNALS.length;
-    $('hm-capital').textContent = fmtMoney(TOTAL_CAPITAL_M);
+    $('hm-capital').textContent = rmbText(TOTAL_CAPITAL_M * 1e6);
+    const capUsd = $('hm-capital-usd');
+    if (capUsd) capUsd.textContent = `（${fmtMoney(TOTAL_CAPITAL_M)}）`;
+    const rateEl = $('hm-rate');
+    if (rateEl) rateEl.textContent = `1 USD ≈ ${USD_TO_RMB} RMB`;
     $('hm-cn').textContent = TOTAL_CN + ' 笔';
     $('hm-bm').textContent = TOTAL_BM + ' 家';
 
@@ -2972,7 +3092,7 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
     const aiMeta = $('hm-ai-meta');
     if (aiMeta && aiLatest) aiMeta.textContent = `${aiLatest.title} · ${sectionCount(aiLatest.id)} 章节`;
 
-    $('hm-deals-meta').textContent = `披露总额 ${fmtMoney(TOTAL_CAPITAL_M)} · 国内 ${TOTAL_CN} 笔`;
+    $('hm-deals-meta').textContent = `披露总额 约 ${rmbText(TOTAL_CAPITAL_M * 1e6)}（${fmtMoney(TOTAL_CAPITAL_M)}） · 国内 ${TOTAL_CN} 笔`;
     const pCnt = SIGNALS.filter(s => s.type === '政策').length;
     const rCnt = SIGNALS.filter(s => s.type === '研究').length;
     const nCnt = SIGNALS.filter(s => s.type === '新闻').length;
@@ -3303,12 +3423,12 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
 
     $('ws-kpis').innerHTML = `
       <div class="kpi-chip"><span class="k">匹配笔数</span><span class="v">${items.length} / ${DEALS.length}</span></div>
-      <div class="kpi-chip"><span class="k">披露总额</span><span class="v crimson">${fmtMoney(sumM)}</span></div>
+      <div class="kpi-chip"><span class="k">披露总额</span><span class="v crimson">约 ${rmbText(sumM * 1e6)}</span><span class="v-note">（${fmtMoney(sumM)}）</span></div>
       <div class="kpi-chip"><span class="k">中国项目</span><span class="v">${cnCnt} 笔</span></div>
       <div class="kpi-chip"><span class="k">强对标</span><span class="v gold">★ ${bmCnt}</span></div>
     `;
     const sm = $('deal-summary-meta');
-    if (sm) sm.innerHTML = `当前 <b>${items.length}</b> 笔 · 总额 <b class="sum-amt">${fmtMoney(sumM)}</b>`;
+    if (sm) sm.innerHTML = `当前 <b>${items.length}</b> 笔 · 总额 <b class="sum-amt">约 ${rmbText(sumM * 1e6)}（${fmtMoney(sumM)}）</b>`;
 
     const tl = $('timeline');
     if (!items.length) {
@@ -3329,7 +3449,7 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
     groups.forEach(k => {
       const arr = map[k];
       const gSum = arr.reduce((a, d) => a + (d.amount_usd_m || 0), 0);
-      html += `<div class="month-head"><span class="m-title">${monthTitle(k)}</span><span class="m-cnt">${arr.length} 笔</span><span class="m-sum">Σ ${fmtMoney(gSum)}</span></div>`;
+      html += `<div class="month-head"><span class="m-title">${monthTitle(k)}</span><span class="m-cnt">${arr.length} 笔</span><span class="m-sum">Σ 约 ${rmbText(gSum * 1e6)}</span></div>`;
       arr.forEach(d => {
         html += `
           <div class="tl-item ${d.benchmark ? 'is-bm' : ''}" data-id="${esc(d.id)}">
@@ -3339,7 +3459,7 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
                 <span class="ec-co">${esc(d.company)}</span>
               </div>
               <div class="ec-row2">
-                <span class="ec-amt">${esc(d.amount)}</span>
+                <span class="ec-amt">${esc(fmtAmountCN(d.amount))}</span>
                 ${d.benchmark ? '<span class="pill-tag gold">★ 强对标</span>' : ''}
                 <span class="pill-tag crimson">${esc(d.round)}</span>
                 <span class="pill-tag">${d.country === '中国' ? '国内 · 中国' : esc(d.country)}</span>
@@ -3356,7 +3476,7 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
       btn.addEventListener('click', () => selectItem(btn.getAttribute('data-open-id'), { scrollIntoView: false, openSheetOnMobile: true }));
     });
 
-    $('ws-foot').textContent = `全库收录 ${DEALS.length} 笔 AI 安全投融资（国内 ${TOTAL_CN} 笔、强对标 ${TOTAL_BM} 笔），覆盖 ${COVER_FROM} 至 ${COVER_TO}。桌面端支持键盘 ↑ / ↓ 快速切换条目。`;
+    $('ws-foot').textContent = `全库收录 ${DEALS.length} 笔 AI 安全投融资（国内 ${TOTAL_CN} 笔、强对标 ${TOTAL_BM} 笔），覆盖 ${COVER_FROM} 至 ${COVER_TO}。金额以人民币为主，括号内为原文美元额（按 1 USD ≈ ${USD_TO_RMB} RMB 折算）。桌面端支持键盘 ↑ / ↓ 快速切换条目。`;
 
     // Auto-select target or first deal on desktop so right dossier is always rich
     const targetId = forceSelectId && items.some(x => x.id === forceSelectId)
@@ -3395,7 +3515,7 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
 
         <div class="dos-funding-box">
           <div class="dos-funding-label">本轮披露金额 · FUNDING</div>
-          <div class="dos-funding-val">${esc(d.amount)}</div>
+          <div class="dos-funding-val">${esc(fmtAmountCN(d.amount))}</div>
         </div>
 
         ${d.benchmark && d.benchmark_role ? `
@@ -4017,7 +4137,7 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
       <header class="ms-head">
         <div class="ms-topbar">
           ${backBtn}
-          <span class="ms-topmeta">${esc(tabLabel(state.tab))} · 第 ${verIdx >= 0 ? verIdx + 1 : 1} / ${versions.length} 个日期版本</span>
+          <span class="ms-topmeta">${esc(tabLabel(state.tab))} · 第 ${verIdx >= 0 ? verIdx + 1 : 1} / ${versions.length} 个日期版本 · 汇率 1 USD ≈ ${USD_TO_RMB} RMB</span>
         </div>
         <div class="ms-kicker">${state.tab === 'me' ? 'FACT BASELINE ARCHIVE · 口述事实基线' : 'STRATEGIC ADVISORY BRIEF · 深度研判报告'} · ${modMeta ? esc(modMeta.date) : ''}</div>
         <h2 class="ms-title">${esc(title)}</h2>
@@ -4144,7 +4264,7 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
         label: q ? `投融资匹配 (${dHits.length})` : '推荐 · 强对标投融资',
         items: dHits.map(d => ({
           kind: 'deal', id: d.id, title: d.company,
-          sub: `${d.amount} · ${d.round} · ${d.one_liner}`,
+          sub: `${fmtAmountCN(d.amount)} · ${d.round} · ${d.one_liner}`,
           tag: d.benchmark ? '★ 强对标' : d.date
         }))
       });
