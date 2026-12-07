@@ -2229,6 +2229,10 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
   .chip-sep { display: none; }
   .f-chip { padding: 5px 10px; font-size: 11.8px; min-height: 30px; gap: 4px; }
   .filter-summary-meta { white-space: normal; flex: 1 1 100%; }
+  /* 正文章节目录也换行铺满，不再出现右侧被切一半的胶囊 */
+  .toc-list { flex-wrap: wrap; overflow-x: visible; gap: 6px; }
+  .toc-link { flex: 0 1 auto; max-width: 100%; }
+  .toc-link > span:last-child { overflow: hidden; text-overflow: ellipsis; }
 }
 
 /* ==========================================================================
@@ -2928,8 +2932,9 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
     let m;
     USD_RE.lastIndex = 0;
     while ((m = USD_RE.exec(str)) !== null) {
-      const preTxt = str.slice(i, m.index);
-      out += preTxt;
+      const preRaw = str.slice(i, m.index);
+      out += /[，、（]\s*$/.test(out) ? preRaw.replace(/^\s+/, '') : preRaw;
+      const preTxt = preRaw;
       const approx = /[约逾超近]\s*$/.test(preTxt);
       const unit = m[5] || '';
       const a = usdValue(m[2], unit);
