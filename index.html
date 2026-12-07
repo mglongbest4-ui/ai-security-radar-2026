@@ -2062,10 +2062,144 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
 }
 
 /* ==========================================================================
+   VERSION ARCHIVE INDEX
+   我的情况 / AI 分析：先看「按日期版本目录」，点开某一期才进正文
+   ========================================================================== */
+.versions-wrap { display: flex; flex-direction: column; gap: 12px; }
+
+.ver-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 2px 4px 4px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink-3);
+}
+.ver-note .dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--crimson-bright);
+  flex: 0 0 auto;
+  margin-top: 8px;
+}
+
+.ver-card {
+  position: relative;
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  color: var(--ink);
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 22px;
+  border-radius: var(--r-lg);
+  cursor: pointer;
+  transition: transform 0.32s var(--ease-fluid), border-color 0.3s ease, box-shadow 0.32s ease, background 0.3s ease;
+}
+.ver-card:hover {
+  border-color: var(--crimson-line);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0.5px var(--lg-rim-top),
+    inset 0 -1px 0.5px var(--lg-rim-bot),
+    var(--lg-shadow-hover);
+}
+.ver-card:active { transform: translateY(0) scale(0.995); }
+.ver-card:focus-visible { outline: 2px solid var(--crimson-line); outline-offset: 3px; }
+
+.ver-date {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding-right: 16px;
+  border-right: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.ver-date .y { font-size: 10px; letter-spacing: 0.16em; color: var(--ink-3); }
+.ver-date .d { font-size: 25px; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; color: var(--crimson-bright); }
+.ver-date .w { font-size: 10px; letter-spacing: 0.1em; color: var(--ink-3); }
+
+.ver-main { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ver-title-row { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.ver-title { font-family: var(--font-display); font-size: 19px; font-weight: 600; line-height: 1.35; color: var(--ink); }
+.ver-chip {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  padding: 3px 8px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--crimson-line);
+  background: var(--crimson-soft);
+  color: var(--crimson-bright);
+  white-space: nowrap;
+}
+.ver-chip.plain { border-color: var(--line-2); background: var(--surface-subtle); color: var(--ink-3); }
+.ver-sum { margin: 0; font-size: 13.2px; line-height: 1.72; color: var(--ink-2); overflow-wrap: anywhere; }
+.ver-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.04em; color: var(--ink-3); }
+.ver-meta span { display: inline-flex; align-items: center; gap: 5px; }
+
+.ver-enter {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  padding: 7px 14px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-2);
+  background: var(--surface-subtle);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+  transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+.ver-enter svg { width: 14px; height: 14px; }
+.ver-card:hover .ver-enter { color: var(--crimson-bright); border-color: var(--crimson-line); background: var(--crimson-soft); }
+.ver-empty { padding: 40px 20px; text-align: center; color: var(--ink-3); font-size: 13.5px; }
+
+/* 版本目录 deck 抬头 */
+.sub-deck-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.sub-deck-head .sdh-k { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--crimson-bright); }
+.sub-deck-head .sdh-d { font-size: 12.5px; color: var(--ink-2); }
+
+/* 正文顶部 / 底部的「返回版本列表」按钮 */
+.ms-topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.ms-back {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-2);
+  background: var(--surface-subtle);
+  color: var(--ink-2);
+  font-size: 12.8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease, transform 0.25s var(--ease-fluid);
+}
+.ms-back svg { width: 14px; height: 14px; }
+.ms-back:hover { color: var(--crimson-bright); border-color: var(--crimson-line); background: var(--crimson-soft); transform: translateX(-2px); }
+.ms-topmeta { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.06em; color: var(--ink-3); }
+.ms-back-foot { display: flex; justify-content: flex-start; padding: 22px 0 0; margin-top: 10px; border-top: 1px solid var(--line); }
+
+@media (max-width: 760px) {
+  .ver-card { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px 17px; }
+  .ver-date { flex-direction: row; align-items: baseline; gap: 8px; padding: 0 0 9px; border-right: none; border-bottom: 1px solid var(--line); }
+  .ver-date .d { font-size: 18px; }
+  .ver-enter { justify-content: center; }
+}
+
+/* ==========================================================================
    PRINT STYLESHEET (Clean Executive Export for Reports)
    ========================================================================== */
 @media print {
-  .ambient-stage, .ws-header-wrap, .sub-deck, .toc-sidebar, .cmd-overlay, .read-progress { display: none !important; }
+  .ambient-stage, .ws-header-wrap, .sub-deck, .toc-sidebar, .cmd-overlay, .read-progress, .versions-wrap { display: none !important; }
   body { background: #fff !important; color: #111 !important; }
   .editorial-layout { display: block !important; }
   .manuscript { box-shadow: none !important; border: none !important; padding: 0 !important; background: #fff !important; }
@@ -2301,6 +2435,9 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
         <div id="glossary-body"></div>
         <div class="ws-foot-note" id="glossary-foot"></div>
       </div>
+
+      <!-- Mode D: Version Archive Index (我的情况 & AI 分析：按日期版本目录) -->
+      <div id="stage-versions" class="versions-wrap" style="display:none"></div>
 
       <!-- Mode C: Editorial Dossier Reader (我的情况 & AI 分析建议) -->
       <div id="stage-editorial" class="editorial-layout" style="display:none">
@@ -2732,8 +2869,9 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
     glossCat: '全部',
     glossHot: false,
     glossQ: '',
-    // Modules
-    modId: {"me":"me-v1","ai":"ai-v2"},   // 每个栏目默认打开的版本（构建时按 MODULES 最新一版生成）
+    // Modules（我的情况 / AI 分析：先看按日期版本目录，点开某一期才进正文）
+    modId: {"me":"me-v1","ai":"ai-v2"},   // 当前栏目选中的版本（构建时按 MODULES 最新一版生成）
+    docId: { me: null, ai: null }, // 已打开正文的版本 id；null = 停留在「按日期版本列表」
     // Active selection for split-view
     selId: null,
     currentItems: []
@@ -2826,6 +2964,14 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
     $('hc-me').textContent = meMods.length + ' 版档案';
     $('hc-ai').textContent = aiMods.length + ' 版研判';
 
+    // 首页卡片底部提示跟着最新版本走（以后新增日期版本不改代码也不会有旧日期）
+    const meLatest = moduleVersions('me')[0];
+    const aiLatest = moduleVersions('ai')[0];
+    const meMeta = $('hm-me-meta');
+    if (meMeta && meLatest) meMeta.textContent = `${meLatest.title} · ${sectionCount(meLatest.id)} 章节`;
+    const aiMeta = $('hm-ai-meta');
+    if (aiMeta && aiLatest) aiMeta.textContent = `${aiLatest.title} · ${sectionCount(aiLatest.id)} 章节`;
+
     $('hm-deals-meta').textContent = `披露总额 ${fmtMoney(TOTAL_CAPITAL_M)} · 国内 ${TOTAL_CN} 笔`;
     const pCnt = SIGNALS.filter(s => s.type === '政策').length;
     const rCnt = SIGNALS.filter(s => s.type === '研究').length;
@@ -2897,10 +3043,12 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
   /* ======================================================================
      6. VIEW & TAB NAVIGATION + HASH ROUTING
      ====================================================================== */
-  function updateHash(hash) {
+  function updateHash(hash, push) {
     try {
       if (window.location.hash !== hash) {
-        history.replaceState(null, '', hash);
+        // push 用于「版本目录 <-> 某一期正文」之间的跳转，让浏览器前进/后退能回得来
+        if (push) history.pushState(null, '', hash);
+        else history.replaceState(null, '', hash);
       }
     } catch (_) {}
   }
@@ -2943,23 +3091,45 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
   document.querySelectorAll('#primary-seg .seg-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const t = btn.getAttribute('data-tab');
-      if (state.tab === t && state.view === 'workspace') return;
+      // 点「我的情况 / AI 分析」永远先回到该栏目的日期版本目录，不直接铺开正文
+      if (t === 'me' || t === 'ai') state.docId[t] = null;
+      if (state.tab === t && state.view === 'workspace') {
+        if (t === 'me' || t === 'ai') showVersionList(t);
+        return;
+      }
       enterWorkspace(t);
     });
   });
 
   window.addEventListener('hashchange', () => applyRouteFromHash());
   function applyRouteFromHash() {
-    const h = (window.location.hash || '').replace(/^#/, '');
-    if (!h || h === 'home') {
+    const raw = (window.location.hash || '').replace(/^#/, '');
+    if (!raw || raw === 'home') {
       if (state.view !== 'home') goHome(true);
       return;
     }
-    if (h === 'signals/glossary') {
+    const parts = raw.split('/');
+    const tab = parts[0];
+    let sub = parts[1] || '';
+    try { sub = decodeURIComponent(sub); } catch (_) {}
+
+    if (tab === 'signals' && sub === 'glossary') {
       enterWorkspace('signals', { sigType: '行业术语', skipHash: true });
-    } else if (['deals', 'signals', 'me', 'ai'].includes(h)) {
-      enterWorkspace(h, { skipHash: true });
+      return;
     }
+    if (!['deals', 'signals', 'me', 'ai'].includes(tab)) return;
+
+    if (tab === 'me' || tab === 'ai') {
+      // #me / #ai 只到日期版本目录；#me/me-v1 才直接进那一期正文
+      if (sub && MODULES.some(m => m.id === sub && m.tab === tab)) {
+        state.docId[tab] = sub;
+        state.modId[tab] = sub;
+        enterWorkspace(tab, { skipHash: true });
+        return;
+      }
+      state.docId[tab] = null;
+    }
+    enterWorkspace(tab, { skipHash: true });
   }
 
   /* ======================================================================
@@ -2974,11 +3144,13 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
 
     const isEditorial = state.tab === 'me' || state.tab === 'ai';
     const isGloss = state.tab === 'signals' && state.sigType === '行业术语';
+    const docOpen = isEditorial && !!state.docId[state.tab];
 
     $('stage-split').style.display = (!isEditorial && !isGloss) ? '' : 'none';
     $('stage-glossary').classList.toggle('active', isGloss);
-    $('stage-editorial').style.display = isEditorial ? '' : 'none';
-    $('read-progress').classList.toggle('visible', isEditorial);
+    $('stage-versions').style.display = (isEditorial && !docOpen) ? '' : 'none';
+    $('stage-editorial').style.display = docOpen ? '' : 'none';
+    $('read-progress').classList.toggle('visible', docOpen);
 
     if (state.tab === 'deals') {
       renderDealsSecondaryDeck();
@@ -2989,7 +3161,8 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
       else renderSignalsList(opts.selectId);
     } else {
       renderEditorialSecondaryDeck();
-      renderEditorialModule(opts.scrollSec);
+      if (docOpen) renderEditorialModule(opts.scrollSec);
+      else renderVersionIndex();
     }
     refreshAllSliders();
   }
@@ -3652,18 +3825,100 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
      ====================================================================== */
   let tocObserver = null;
 
-  function renderEditorialSecondaryDeck() {
-    const versions = MODULES.filter(m => m.tab === state.tab).sort((a, b) => (a.date > b.date ? -1 : 1));
-    if (!versions.some(v => v.id === state.modId[state.tab]) && versions.length) {
-      state.modId[state.tab] = versions[0].id;
+  /* ---- 版本目录 <-> 某一期正文 的进出 ---- */
+  var SEC_COUNT_CACHE = {};
+
+  // 同一栏目下所有带日期的版本，永远「最新到最旧」
+  function moduleVersions(tab) {
+    return MODULES.filter(m => m.tab === tab).sort((a, b) => {
+      if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+      const av = a.version || '', bv = b.version || '';
+      return av === bv ? 0 : (av < bv ? 1 : -1);
+    });
+  }
+
+  function sectionCount(id) {
+    if (SEC_COUNT_CACHE[id] != null) return SEC_COUNT_CACHE[id];
+    const tpl = document.getElementById('tpl-' + id);
+    let n = 0;
+    if (tpl) {
+      const box = document.createElement('div');
+      box.innerHTML = tpl.innerHTML;
+      n = box.querySelectorAll('h3.sec').length;
     }
+    SEC_COUNT_CACHE[id] = n;
+    return n;
+  }
+
+  const tabLabel = (tab) => (tab === 'me' ? '我的情况' : 'AI 分析');
+
+  function openModuleVersion(tab, id, opts) {
+    opts = opts || {};
+    const mod = MODULES.find(m => m.id === id && m.tab === tab) || MODULES.find(m => m.id === id);
+    if (!mod) return;
+    state.docId[tab] = mod.id;
+    state.modId[tab] = mod.id;
+    if (state.view === 'workspace' && state.tab === tab) {
+      renderWorkspace({ scrollSec: opts.scrollSec });
+      refreshAllSliders();
+      if (!opts.skipScroll) window.scrollTo({ top: 0, behavior: 'instant' });
+    } else {
+      enterWorkspace(tab, { skipHash: true, scrollSec: opts.scrollSec, skipScroll: opts.skipScroll });
+    }
+    if (!opts.skipHash) updateHash('#' + tab + '/' + mod.id, true);
+  }
+
+  function showVersionList(tab, opts) {
+    opts = opts || {};
+    state.docId[tab] = null;
+    if (state.view === 'workspace' && state.tab === tab) {
+      renderWorkspace({});
+      refreshAllSliders();
+    } else {
+      enterWorkspace(tab, { skipHash: true });
+    }
+    if (!opts.skipHash) updateHash('#' + tab, true);
+    if (!opts.skipScroll) window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function renderEditorialSecondaryDeck() {
+    const versions = moduleVersions(state.tab);
     const activeVer = versions.find(v => v.id === state.modId[state.tab]) || versions[0];
+    const docOpen = !!state.docId[state.tab];
 
     $('ws-kpis').innerHTML = `
       <div class="kpi-chip"><span class="k">存档版本</span><span class="v crimson">${versions.length} 版</span></div>
       <div class="kpi-chip"><span class="k">最新日期</span><span class="v">${activeVer ? esc(activeVer.date) : '—'}</span></div>
     `;
 
+    if (!docOpen) {
+      // —— 版本目录模式：不展开任何正文 ——
+      $('sub-deck-top').innerHTML = `
+        <div class="sub-deck-head">
+          <span class="sdh-k">VERSION INDEX</span>
+          <span class="sdh-d">按日期倒序 · 共 ${versions.length} 个版本 · 点开任一日期才进入该版正文</span>
+        </div>
+        ${versions.length ? `<button type="button" class="lg-btn" id="btn-open-latest">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <span>读最新版</span>
+        </button>` : ''}
+      `;
+      $('sub-deck-bottom').innerHTML = `
+        <div style="font-size:12.5px;color:var(--ink-2);line-height:1.6">
+          <span style="font-family:var(--font-mono);color:var(--crimson-bright);margin-right:8px">ARCHIVE</span>
+          ${state.tab === 'me'
+            ? '「我的情况」会不断更新，每新增一次现状就多一个日期版本；先看目录，再选读哪一期。'
+            : '「AI 分析」每版对应一次研判，按日期留档；先看目录，再选读哪一期。'}
+        </div>
+      `;
+      const latestBtn = $('btn-open-latest');
+      if (latestBtn && versions.length) {
+        latestBtn.addEventListener('click', () => openModuleVersion(state.tab, versions[0].id));
+      }
+      return;
+    }
+
+    // —— 正文模式：保留版本切换与打印导出 ——
     $('sub-deck-top').innerHTML = `
       <div class="lg-seg" id="mod-ver-seg" role="tablist" aria-label="文档版本切换">
         <div class="glass-slider" aria-hidden="true"></div>
@@ -3688,14 +3943,58 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
 
     document.querySelectorAll('[data-mod-id]').forEach(b => {
       b.addEventListener('click', () => {
-        state.modId[state.tab] = b.getAttribute('data-mod-id');
-        renderEditorialSecondaryDeck();
-        renderEditorialModule();
-        refreshAllSliders();
+        openModuleVersion(state.tab, b.getAttribute('data-mod-id'));
       });
     });
     const printBtn = $('btn-print-doc');
     if (printBtn) printBtn.addEventListener('click', () => window.print());
+  }
+
+  /* 按日期版本目录：只有点开某一期，才进那一期正文 */
+  function renderVersionIndex() {
+    const versions = moduleVersions(state.tab);
+    const box = $('stage-versions');
+    if (!box) return;
+    if (!versions.length) {
+      box.innerHTML = '<div class="ver-empty">这个栏目还没有存档版本。</div>';
+      return;
+    }
+    box.innerHTML = `
+      <div class="ver-note">
+        <span class="dot"></span>
+        <span>共 ${versions.length} 个日期版本，按最新到最旧排列。点开某一期，才进入那一期的完整正文；正文页顶部和底部都可以返回这份目录。</span>
+      </div>
+      ${versions.map((v, i) => {
+        const p = v.date.split('-');
+        const n = sectionCount(v.id);
+        return `
+        <button type="button" class="ver-card lg-surface" data-ver-id="${esc(v.id)}">
+          <span class="ver-date">
+            <span class="y">${esc(p[0] || '')}</span>
+            <span class="d">${esc((p[1] || '') + '.' + (p[2] || ''))}</span>
+            <span class="w">${esc(v.version || v.date)}</span>
+          </span>
+          <span class="ver-main">
+            <span class="ver-title-row">
+              <span class="ver-title">${esc(v.title)}</span>
+              ${i === 0 ? '<span class="ver-chip">最新版</span>' : '<span class="ver-chip plain">历史版本</span>'}
+            </span>
+            <span class="ver-sum">${esc(v.summary)}</span>
+            <span class="ver-meta">
+              <span>${n} 章节</span>
+              <span>${esc(v.date)}</span>
+              <span>${esc(tabLabel(state.tab))}</span>
+            </span>
+          </span>
+          <span class="ver-enter">点击进入阅读
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </button>`;
+      }).join('')}
+    `;
+    box.querySelectorAll('[data-ver-id]').forEach(btn => {
+      btn.addEventListener('click', () => openModuleVersion(state.tab, btn.getAttribute('data-ver-id')));
+    });
   }
 
   function renderEditorialModule(scrollToSecIdx) {
@@ -3708,19 +4007,34 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
     const modMeta = MODULES.find(m => m.id === id);
 
     const ms = $('manuscript');
+    const versions = moduleVersions(state.tab);
+    const verIdx = versions.findIndex(v => v.id === id);
+    const backBtn = `<button type="button" class="ms-back" data-back-versions>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        <span>返回版本列表</span>
+      </button>`;
     ms.innerHTML = `
       <header class="ms-head">
+        <div class="ms-topbar">
+          ${backBtn}
+          <span class="ms-topmeta">${esc(tabLabel(state.tab))} · 第 ${verIdx >= 0 ? verIdx + 1 : 1} / ${versions.length} 个日期版本</span>
+        </div>
         <div class="ms-kicker">${state.tab === 'me' ? 'FACT BASELINE ARCHIVE · 口述事实基线' : 'STRATEGIC ADVISORY BRIEF · 深度研判报告'} · ${modMeta ? esc(modMeta.date) : ''}</div>
         <h2 class="ms-title">${esc(title)}</h2>
         <p class="ms-sub">${esc(subtitle)}</p>
       </header>
       <div class="ms-body">${tpl.innerHTML}</div>
+      <div class="ms-back-foot">${backBtn}</div>
       <div class="ws-foot-note">
         ${state.tab === 'me'
           ? '「我的情况」按日期记录口述事实，严格不掺杂主观推断。所有市场大盘数据均注明机构来源与统计年份。'
           : '「AI 分析建议」基于事实基线、政策法规与海外强对标形成可执行判断，留档便于持续复盘校准。'}
       </div>
     `;
+
+    ms.querySelectorAll('[data-back-versions]').forEach(b => {
+      b.addEventListener('click', () => showVersionList(state.tab));
+    });
 
     // Build dynamic TOC from h3.sec headings
     const headings = Array.from(ms.querySelectorAll('h3.sec'));
@@ -3947,8 +4261,8 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
       state.sigType = '行业术语'; state.glossCat = '全部'; state.glossHot = false; state.glossQ = item.term.split('（')[0];
       enterWorkspace('signals', { sigType: '行业术语' });
     } else if (item.kind === 'module') {
-      state.modId[item.tab] = item.modId;
-      enterWorkspace(item.tab, { scrollSec: item.secIdx });
+      // 全局搜索直接命中某期某章节：直接打开那一期正文并滚到目标章节（同样带「返回版本列表」）
+      openModuleVersion(item.tab, item.modId, { scrollSec: item.secIdx });
     }
   }
 
