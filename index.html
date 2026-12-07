@@ -2943,8 +2943,12 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
         continue;
       }
       const rmb = m[4] ? rmbRange(a, b) : rmbText(a);
-      if (!approx) out = out.replace(/\s+$/, '');
-      out += (approx ? '' : '约 ') + rmb + `（${orig}`;
+      out = out.replace(/\s+$/, '');
+      if (!approx) {
+        if (out && !/[\u4e00-\u9fff]$/.test(out)) out += ' ';
+        out += '约';
+      }
+      out += ' ' + rmb + `（${orig}`;
       if (str[end] === '（') {
         out += '，';
         end += 1;
