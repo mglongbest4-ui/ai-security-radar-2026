@@ -2950,7 +2950,7 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
       const rmb = m[4] ? rmbRange(a, b) : rmbText(a);
       out = out.replace(/\s+$/, '');
       if (!approx) {
-        if (out && !/[\u4e00-\u9fff]$/.test(out)) out += ' ';
+        if (out && !/[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]$/.test(out)) out += ' ';
         out += '约';
       }
       out += ' ' + rmb + `（${orig}`;
