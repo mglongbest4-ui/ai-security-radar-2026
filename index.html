@@ -2229,7 +2229,7 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
 
     <footer class="home-foot">
       <span>每条情报均保留官方或媒体原始出处，事实摘录与战略研判严格区分标注。</span>
-      <span class="mono">COVERAGE 2025.01 — 2026.12 · PRESS ⌘K TO SEARCH ALL</span>
+      <span class="mono">COVERAGE <span id="hm-coverage">—</span> · PRESS ⌘K TO SEARCH ALL</span>
     </footer>
   </section>
 
@@ -2814,6 +2814,8 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
     if (bmNote) bmNote.textContent = TOTAL_BM;
     const termNote = $('hm-terms-note');
     if (termNote) termNote.textContent = TOTAL_TERMS;
+    const coverEl = $('hm-coverage');
+    if (coverEl) coverEl.textContent = `${COVER_FROM.replace('-', '.')} — ${COVER_TO.replace('-', '.')}`;
     // ⌘K 检索台的索引计数也按真实数据算（投融资 + 动态 + 术语 + 章节）
     $('cmd-count').textContent = `全库 ${DEALS.length + SIGNALS.length + TOTAL_TERMS + MODULE_SECTIONS.length} 条索引就绪`;
 
