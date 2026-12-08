@@ -27,6 +27,8 @@
 
 ## 3. 页面结构
 
+**液态玻璃 2.0 光学层（2026-12-09 加）**：模板 `<style>` 末尾有一整段 `/* ==== LIQUID GLASS 2.0 START ==== */ … END ==== */` 的追加样式，只改视觉与动效、不动任何盒模型尺寸（所以 390×700 首屏数值一个都没变）。它做四件事：① 背景景深——`.ambient-stage` 上叠了朱砂（顶部）/ 暗红（右下）/ 琥珀（左下）三团光斑 + 一道「窗光」斜射 `.ambient-beam` + 四卡背后一整片冷暖 ` .ambient-deck-glow` + 四角压暗 `.ambient-vignette`，让玻璃后面真的有明暗和冷暖可折射；② 玻璃表面——45° 锥形渐变高光描边（`::before`，亮白在左上、暖反射在右下）+ 多层内阴影当透镜边缘 + 极细噪点（`::after` 里那条 SVG `feTurbulence` 底纹，opacity 0.16），文字全在 `z-index:1` 之上、永不进滤镜；③ 跟手高光——桌面端 JS 写 `--mx/--my`，卡片 `::after` 和按钮 `::after` 画指针跟随的镜面高光；④ 果冻动效——`--sp-jelly`（0.34,1.56,0.64,1 / 420ms）、`--sp-steady`（0.22,1.18,0.36,1 / 360ms）、`--sp-press`（按下 100ms），卡片按下 0.966、按钮 0.945、胶囊 0.94，弹窗用 `lgPopIn` 从 0.955 弹到 1。`.lg-refract` 是玻璃内的液态折射层（`filter: url(#lgWave)`，`<svg>` 定义在 `<body>` 开头），只在 ≥980px 且未开启「减弱动态效果」时显示，手机上不跑。降级规则在 `@media (prefers-reduced-motion: reduce)` 里：过冲全关、只留 0.15s 淡入淡出。改样式别删这两个标记之间的块，也别把滤镜挂到含文字的节点上。
+
 **首页（门户）**：站名「网安战略情报」（`<title>`、左上角品牌、`apple-mobile-web-app-title` 统一为此名；2026-12-08 晚由「AI 安全战略情报库」改名）。首页**不放大标题和导语**，从上到下只有：左上角品牌 + 右上「更新 / 全局检索 / 主题」三个按钮、**中间那枚红盾徽章**（就是 iPhone 桌面图标本身，圆形裁切 + 暗红辉光）、`EXECUTIVE ARCHIVE · 更新至 …` 胶囊、4 项统计条、四块液态玻璃卡片（投融资图谱 / 行业动态与术语 / 我的情况 / AI 分析建议）、**收底口号「铁血丹心，AI 护国」**（衬线字标 + 金红渐变 + 两侧细线，瓷白模式下改成深红金渐变保证对比度）。桌面端四卡一排，手机端（≤620px）改 **2×2 超紧凑**：卡内只留图标 + `ZONE 0X` + 数量徽章 + 标题 + 一行关键数据（长描述 `pc-desc` 与右下箭头在手机端隐藏、页脚隐藏），红盾缩到 82px，**iPhone 390×700 一打开就能看到红盾 + 四块卡 + 口号全部，不用下滑**（2026-12-08 23:38 实测：内容底边 681px / 视口 700px，横向 `scrollWidth` 390 = 视口宽，无溢出）。右上还有「更新」通知按钮：有当天新增没看过时亮红点角标（`+13`），点开是收件箱式推送日志——第一层只列日期（每天一条卡片，标明几条动态 / 几笔融资 / 几个术语），点某一天才展开当天明细，每条都能直达对应板块的详情或术语卡；看过最新一天就写进 localStorage（键 `aisec_updates_read`），红点消退，下一期有新日期再亮。手机端三个按钮收成一行、不横滑。统计条全由数据现算：核心收录 **264 条**（175+89）、披露资本 **约 4,784 亿元（$66.0B）**（只算填了金额的 155 笔）、中国项目 **30 笔**、强对标 **20 家**、「更新至 **2026.12.07**」（取全库最新条目日期，没有 12-08 的合格一手条目就不硬凑）。
 
 **红盾图标资源**（2026-12-08 23:00 那一版加）：原图 `research/assets/shield-logo-alt.png`（1254×1254，AI 生成并人工核过：无水印、无文字、盾牌居中），`research/make_icons.py` 从它裁中心 1000px 出全套——部署仓里的 `apple-touch-icon.png`（180）、`icon-192.png`、`icon-512.png`、`favicon.png`（64）、`manifest.webmanifest`（`name`/`short_name` = 网安战略情报，`display` standalone，底色 `#090608`）；网页里用的是 `research/assets/shield-emblem.webp`（512）与 `shield-crest.webp`（128），由 `build_page.py` 转成 base64 data URI 内联进单文件（`__SHIELD_EMBLEM__` / `__SHIELD_CREST__`），所以离线打开也有图、不多发请求。换图只要换 `shield-logo-alt.png` 再跑 `python3 research/make_icons.py`，然后重新构建。图标**不预切圆角**（iOS 自己用 squircle 裁，预切会留黑角）。
@@ -164,7 +166,7 @@ md5sum /tmp/live.html research/ai-security-2026.html
 
 第 5 步通常几十秒就 `built`；`errored` 一般是 `CNAME` 或 `.nojekyll` 被删、或 `index.html` 为空。第 6 步两个 MD5 必须一样、字节数等于本地；不一样多半是 CDN 还在回旧缓存，等一两分钟再测，别急着重推。
 
-当前线上基线（2026-12-08 23:38）：HTTP 200，**602,717 字节**，MD5 `5e930438f74da69756a358cf2ef33479`，与本地 `research/ai-security-2026.html` 一致（含首页红盾徽章、「铁血丹心，AI 护国」口号、「更新」通知栏与推送日志）。图标资源另行实测：`/apple-touch-icon.png` 36,037 字节 `image/png`、`/icon-192.png` 40,932、`/icon-512.png` 283,192、`/favicon.png` 5,626、`/manifest.webmanifest` `application/manifest+json`，全部 HTTP/2 200。
+当前线上基线（2026-12-09 01:15，液态玻璃 2.0）：HTTP 200，**644,176 字节**，MD5 `a858ef20b267afe9966c73f1db81eb2b`，与本地 `research/ai-security-2026.html` 一致。图标资源另行实测：`/apple-touch-icon.png` 36,037 字节 `image/png`、`/icon-192.png` 40,932、`/icon-512.png` 283,192、`/favicon.png` 5,626、`/manifest.webmanifest` `application/manifest+json`，全部 HTTP/2 200。
 
 ## 7. 每日自动更新
 
@@ -213,7 +215,7 @@ md5sum /tmp/live.html research/ai-security-2026.html
 7. **每条必须有一手出处**：`https://` 直链、实测 200（反爬 403 例外，见接手文档）。
 8. **事实与研判分开**：`claim` 是原文，`impact` 是判断，页面上必须标出来。
 
-## 10. 现状快照（2026-12-08 21:15 核过）
+## 10. 现状快照（2026-12-09 01:15 核过）
 
 | 项 | 值 |
 |---|---|
@@ -223,7 +225,7 @@ md5sum /tmp/live.html research/ai-security-2026.html
 | 已注册模块 | 2（`me-v1`、`ai-v2`，都是 2026-12-05） |
 | 外链 | 294 条 / 263 个唯一 URL / 143 个域名 |
 | 构建输出 | `deals 175 / signals 89 / terms 56 / modules 2 / updates 2`，cover `2025-01 → 2026-12` |
-| 页面 | 556,572 字节，MD5 `9a05a3be5d3892363ed50a35afc88bcc` |
+| 页面 | 644,176 字节，MD5 `a858ef20b267afe9966c73f1db81eb2b`（液态玻璃 2.0） |
 | 线上 | HTTP 200，字节与 MD5 与本地一致 |
 | 站点产物最新 commit | `9445f5f`（2026-12-08 13:57Z，「手机端收件箱按钮收成一行」） |
 

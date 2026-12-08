@@ -165,6 +165,7 @@ md5sum /tmp/live.html research/ai-security-2026.html
 9. **Google Fonts 直连国内首屏可能卡**：模板引了外链字体，弱网下首屏闪一下。改成本地字体会更快，但属改版范畴，先问他。
 10. **手机首页一屏全显（2026-12-08 晚定）**：首页删掉了大标题和导语；≤620px 卡片改 2×2、`pc-desc` / 右下箭头 / 页脚在手机端隐藏，统计条 2×2（`.m-k` 上、`.m-v` 下，每行 `white-space: nowrap`，否则「披露资本 4,784 亿元」会折字）。目标：iPhone 390×700 首屏看完四张卡（现有实测四卡底边 610px）。**别把这些样式改回单列或把长描述塞回手机端**，改完拿 390×700 量一次 `getBoundingClientRect().bottom`。
 11. **他名下另有一个公开仓库，曾把 `.env` 带进 git 历史**：处置状态需向他本人确认，接手者不要自行处理，也不要写进任何公开文档、报告或提交信息。
+12. **液态玻璃 2.0 的样式块（2026-12-09 加）**：`template_v2.html` 的 `<style>` 末尾夹在两个标记 `/* ==== LIQUID GLASS 2.0 START ==== */` 与 `/* ==== LIQUID GLASS 2.0 END ==== */` 之间，是整站玻璃质感与回弹动效的唯一入口——改观感只改这一段，别去动前面的旧规则（旧规则被它覆盖）。三条硬规矩：① **滤镜（`filter: url(#lgWave)`）只允许挂 `.lg-refract` 这种纯背景层**，挂到含文字的节点上中文小字就会糊；② 只改 `transform / opacity / box-shadow / background`，**不许改 padding、margin、border-width 和字号**，一改 390×700 首屏就会溢出（基线：内容底边 681px / 700）；③ `prefers-reduced-motion` 降级规则必须留着，过冲全关。
 
 ## 7. 验证清单（每次上线前勾一遍）
 

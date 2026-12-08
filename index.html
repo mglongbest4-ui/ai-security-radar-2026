@@ -2575,6 +2575,1012 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
   .manuscript { box-shadow: none !important; border: none !important; padding: 0 !important; background: #fff !important; }
   .ms-body, .ms-body td, .ms-body th, .ms-body p, .ms-body li { color: #111 !important; }
 }
+/* ==== LIQUID GLASS 2.0 START ==== */
+/* ==========================================================================
+   LIQUID GLASS 2.0 · 顶级液态玻璃光学升级（2026-12-09）
+   目标：真实背景景深 + 45° 高光描边 + 内部透镜 + 跟手镜面高光 + 果冻回弹
+   纪律：只动视觉层与动效层，不改 padding / margin / border-width / 字号，
+        390×700 首屏一屏全显、四卡、红盾、「铁血丹心，AI 护国」全部原样。
+   ========================================================================== */
+
+:root{
+  --sp-jelly:  cubic-bezier(0.34, 1.56, 0.64, 1);   /* 小件果冻回弹 · 420ms */
+  --sp-steady: cubic-bezier(0.22, 1.18, 0.36, 1);   /* 大容器稳重弹性 · 360ms */
+  --sp-press:  cubic-bezier(0.22, 0.9, 0.28, 1);    /* 按下阻尼 · 100ms */
+  --glass-blur: 22px;
+  --glass-sat: 200%;
+}
+
+/* --------------------------------------------------------------------------
+   1. 主题玻璃参数（颜色/高光/阴影），暗夜朱砂与瓷白朱红各一套
+   -------------------------------------------------------------------------- */
+html[data-theme="dark"]{
+  --glass-tint:      rgba(15, 13, 19, 0.30);
+  --glass-tint-deep: rgba(10, 8, 14, 0.50);
+  --glass-tint-hover:rgba(13, 11, 17, 0.24);
+  --glass-line:      rgba(255, 246, 250, 0.14);
+  --glass-line-hi:   rgba(255, 252, 254, 0.38);
+  --glass-spec:      rgba(255, 252, 254, 0.55);   /* 顶部受光内描边 */
+  --glass-spec-soft: rgba(255, 255, 255, 0.16);
+  --glass-warm:      rgba(255, 138, 122, 0.26);   /* 底部暖反射 */
+  --glass-crimson:   rgba(242, 67, 86, 0.40);
+}
+
+html[data-theme="light"]{
+  --glass-tint:      rgba(255, 255, 255, 0.30);
+  --glass-tint-deep: rgba(255, 255, 255, 0.48);
+  --glass-tint-hover:rgba(255, 255, 255, 0.52);
+  --glass-line:      rgba(255, 255, 255, 0.75);
+  --glass-line-hi:   rgba(255, 255, 255, 1);
+  --glass-spec:      rgba(255, 255, 255, 1);
+  --glass-spec-soft: rgba(255, 255, 255, 0.80);
+  --glass-warm:      rgba(196, 92, 92, 0.16);
+  --glass-crimson:   rgba(184, 24, 42, 0.30);
+}
+
+/* --------------------------------------------------------------------------
+   2. 背景景深：柔和流体光场。玻璃后面必须有明暗与冷暖，折射才看得出来
+   -------------------------------------------------------------------------- */
+.ambient-stage{
+  background:
+    radial-gradient(84% 60% at 50% 120%, rgba(186, 34, 54, 0.30) 0%, rgba(108, 14, 30, 0.10) 54%, transparent 78%),
+    radial-gradient(122% 100% at 50% -16%, rgba(96, 12, 30, 0.42) 0%, rgba(44, 8, 18, 0.16) 46%, transparent 72%),
+    linear-gradient(180deg, #090609 0%, #170A10 38%, #1C0B12 58%, #0A0508 100%);
+}
+html[data-theme="light"] .ambient-stage{
+  background:
+    radial-gradient(82% 60% at 50% 114%, rgba(212, 132, 120, 0.18) 0%, rgba(228, 168, 156, 0.07) 54%, transparent 78%),
+    radial-gradient(118% 92% at 8% -10%, rgba(255, 255, 255, 1) 0%, rgba(255, 250, 246, 0.62) 32%, transparent 64%),
+    linear-gradient(180deg, #FDFAF7 0%, #F8F2ED 44%, #F1E8E2 100%);
+}
+
+/* 光斑：朱砂（顶部）/ 暗红（右下）/ 琥珀（左下），正好落在四张卡背后 */
+.ambient-orb{ filter: blur(52px); }
+.ambient-orb.o1{
+  width: min(88vw, 1080px);
+  height: min(88vw, 1080px);
+  left: var(--ambient-x);
+  top: -42%;
+  background:
+    radial-gradient(circle at 50% 50%,
+      rgba(222, 36, 58, 0.38) 0%,
+      rgba(150, 18, 36, 0.20) 32%,
+      rgba(80, 8, 20, 0.07) 56%,
+      transparent 74%);
+}
+.ambient-orb.o2{
+  width: min(58vw, 720px);
+  height: min(58vw, 720px);
+  right: -14%;
+  bottom: 6%;
+  background:
+    radial-gradient(circle at 50% 50%,
+      rgba(198, 24, 46, 0.26) 0%,
+      rgba(126, 14, 32, 0.14) 40%,
+      transparent 74%);
+}
+.ambient-orb.o3{
+  width: min(54vw, 660px);
+  height: min(54vw, 660px);
+  left: -12%;
+  bottom: 4%;
+  background:
+    radial-gradient(circle at 50% 50%,
+      rgba(228, 168, 96, 0.22) 0%,
+      rgba(196, 108, 74, 0.12) 42%,
+      transparent 76%);
+}
+html[data-theme="light"] .ambient-orb.o1{
+  background:
+    radial-gradient(circle at 50% 50%,
+      rgba(230, 142, 146, 0.22) 0%,
+      rgba(240, 186, 178, 0.10) 38%,
+      rgba(248, 218, 208, 0.04) 60%,
+      transparent 76%);
+}
+html[data-theme="light"] .ambient-orb.o2{
+  background:
+    radial-gradient(circle at 50% 50%,
+      rgba(226, 128, 122, 0.16) 0%,
+      rgba(238, 176, 160, 0.07) 44%,
+      transparent 78%);
+}
+html[data-theme="light"] .ambient-orb.o3{
+  background:
+    radial-gradient(circle at 50% 50%,
+      rgba(238, 182, 122, 0.22) 0%,
+      rgba(244, 206, 168, 0.09) 46%,
+      transparent 78%);
+}
+
+/* 左上「窗光」斜向柔光：玻璃顶部高光靠它才有亮度可反射 */
+.ambient-beam{
+  position: absolute;
+  top: -16%;
+  left: -14%;
+  width: 96%;
+  height: 104%;
+  pointer-events: none;
+  background:
+    radial-gradient(44% 36% at 16% 4%, rgba(255, 240, 230, 0.16) 0%, rgba(255, 206, 194, 0.06) 40%, transparent 70%),
+    linear-gradient(203deg, rgba(255, 230, 220, 0.14) 0%, rgba(255, 194, 184, 0.045) 26%, transparent 46%);
+  filter: blur(40px);
+  mix-blend-mode: screen;
+  opacity: 0.95;
+}
+html[data-theme="light"] .ambient-beam{
+  background:
+    radial-gradient(44% 36% at 16% 4%, rgba(255, 255, 255, 1) 0%, rgba(255, 252, 250, 0.75) 36%, transparent 68%),
+    linear-gradient(202deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 249, 245, 0.34) 28%, transparent 50%);
+  mix-blend-mode: normal;
+  opacity: 0.92;
+}
+
+/* 四卡背后的一整片冷暖光：左边琥珀、右边朱砂，玻璃才有东西可折射 */
+.ambient-deck-glow{
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 132vw;
+  height: 74vh;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background:
+    radial-gradient(30% 44% at 16% 66%, rgba(246, 152, 96, 0.20) 0%, rgba(206, 110, 78, 0.12) 46%, transparent 72%),
+    radial-gradient(32% 50% at 44% 54%, rgba(214, 34, 56, 0.26) 0%, rgba(150, 18, 36, 0.10) 48%, transparent 74%),
+    radial-gradient(30% 46% at 70% 60%, rgba(226, 56, 74, 0.22) 0%, rgba(160, 20, 40, 0.09) 48%, transparent 74%),
+    radial-gradient(26% 40% at 90% 52%, rgba(140, 26, 64, 0.26) 0%, rgba(90, 14, 40, 0.10) 50%, transparent 76%),
+    radial-gradient(60% 80% at 50% 58%, rgba(255, 226, 214, 0.06) 0%, transparent 70%);
+  filter: blur(64px);
+  mix-blend-mode: screen;
+}
+html[data-theme="light"] .ambient-deck-glow{
+  background:
+    radial-gradient(30% 44% at 16% 66%, rgba(246, 196, 132, 0.30) 0%, rgba(250, 224, 194, 0.14) 48%, transparent 74%),
+    radial-gradient(32% 50% at 44% 54%, rgba(232, 150, 142, 0.34) 0%, rgba(246, 196, 188, 0.12) 48%, transparent 76%),
+    radial-gradient(30% 46% at 70% 60%, rgba(236, 158, 148, 0.30) 0%, rgba(248, 200, 192, 0.10) 48%, transparent 76%),
+    radial-gradient(26% 40% at 90% 52%, rgba(214, 150, 168, 0.26) 0%, rgba(236, 190, 200, 0.09) 50%, transparent 78%),
+    radial-gradient(60% 80% at 50% 58%, rgba(255, 255, 255, 0.62) 0%, transparent 70%);
+  mix-blend-mode: normal;
+}
+
+/* 四角压暗：中心亮、边缘沉，玻璃才有「厚度落在暗处」的立体感 */
+.ambient-vignette{
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(124% 100% at 50% 38%, transparent 34%, rgba(0, 0, 0, 0.52) 100%);
+}
+html[data-theme="light"] .ambient-vignette{
+  background: radial-gradient(124% 102% at 50% 36%, transparent 40%, rgba(142, 88, 80, 0.13) 100%);
+}
+
+.ambient-grid{ background-size: 76px 76px; }
+
+/* --------------------------------------------------------------------------
+   3. 玻璃基座：更清的模糊 + 更高饱和（让背后的颜色透上来）
+   -------------------------------------------------------------------------- */
+.portal-deck-wrap,
+.lg-portal-card,
+.lg-btn,
+.lg-seg,
+.upd-modal,
+.cmd-modal,
+.mobile-sheet,
+.sub-deck,
+.dossier-desktop,
+.toc-sidebar,
+.manuscript,
+.ver-card,
+.gloss-card,
+.entry-card,
+.edition-pill,
+.kpi-chip,
+.ws-header{
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(1.03) contrast(1.06);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(1.03) contrast(1.06);
+}
+html[data-theme="light"] .portal-deck-wrap,
+html[data-theme="light"] .lg-portal-card,
+html[data-theme="light"] .lg-btn,
+html[data-theme="light"] .lg-seg,
+html[data-theme="light"] .upd-modal,
+html[data-theme="light"] .cmd-modal,
+html[data-theme="light"] .mobile-sheet,
+html[data-theme="light"] .sub-deck,
+html[data-theme="light"] .dossier-desktop,
+html[data-theme="light"] .toc-sidebar,
+html[data-theme="light"] .manuscript,
+html[data-theme="light"] .ver-card,
+html[data-theme="light"] .gloss-card,
+html[data-theme="light"] .entry-card,
+html[data-theme="light"] .edition-pill,
+html[data-theme="light"] .kpi-chip,
+html[data-theme="light"] .ws-header{
+  backdrop-filter: blur(var(--glass-blur)) saturate(210%) brightness(1.02) contrast(1.01);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(210%) brightness(1.02) contrast(1.01);
+}
+
+/* --------------------------------------------------------------------------
+   4. 首页四张模块卡：干净表面 + 45° 高光描边 + 内层透镜 + 跟手镜面
+   -------------------------------------------------------------------------- */
+.lg-portal-card{
+  --mx: 50%;
+  --my: 6%;
+  border-color: var(--glass-line);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.030) 2.5%, rgba(255, 255, 255, 0) 10%),
+    linear-gradient(118deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.018) 16%, rgba(255, 255, 255, 0) 30%),
+    linear-gradient(162deg, rgba(255, 255, 255, 0.008) 0%, rgba(255, 255, 255, 0.000) 48%, rgba(226, 44, 66, 0.050) 82%, rgba(255, 132, 144, 0.024) 100%),
+    var(--glass-tint);
+  box-shadow:
+    /* 45° 高光描边：左上亮白、右下暖反射 */
+    inset 0 1px 0 var(--glass-spec),
+    inset 1px 0 0 rgba(255, 255, 255, 0.18),
+    inset -1px 0 0 rgba(255, 255, 255, 0.06),
+    inset 0 -1px 0 var(--glass-warm),
+    /* 透镜边缘的厚度与聚光 */
+    inset 0 0 0 1px rgba(255, 255, 255, 0.045),
+    inset 0 26px 30px -26px rgba(255, 255, 255, 0.16),
+    inset 0 -20px 28px -24px rgba(0, 0, 0, 0.55),
+    /* 落影：环境阴影 + 朱砂扩散 */
+    0 30px 56px -22px rgba(0, 0, 0, 0.78),
+    0 8px 20px -10px rgba(0, 0, 0, 0.46),
+    0 12px 32px -14px rgba(110, 8, 24, 0.38),
+    0 0 0 0.5px rgba(255, 206, 214, 0.06);
+  transition:
+    transform 0.42s var(--sp-jelly),
+    box-shadow 0.42s var(--sp-steady),
+    background 0.36s ease,
+    border-color 0.36s ease;
+}
+
+html[data-theme="light"] .lg-portal-card{
+  border-color: rgba(182, 150, 146, 0.30);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.66) 0%, rgba(255, 255, 255, 0.20) 3%, rgba(255, 255, 255, 0) 12%),
+    linear-gradient(118deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.14) 16%, rgba(255, 255, 255, 0) 32%),
+    radial-gradient(60% 44% at 96% 2%, rgba(206, 214, 226, 0.22) 0%, rgba(232, 236, 242, 0.08) 48%, transparent 74%),
+    linear-gradient(162deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 250, 248, 0.06) 46%, rgba(240, 188, 178, 0.18) 78%, rgba(226, 152, 142, 0.12) 100%),
+    var(--glass-tint);
+  box-shadow:
+    inset 0 1px 0 var(--glass-spec),
+    inset 1px 0 0 rgba(255, 255, 255, 0.95),
+    inset -1px 0 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 var(--glass-warm),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.50),
+    inset 0 30px 34px -30px rgba(255, 255, 255, 0.95),
+    inset 0 -24px 30px -26px rgba(150, 84, 80, 0.16),
+    0 26px 50px -20px rgba(96, 50, 46, 0.30),
+    0 8px 18px -8px rgba(120, 60, 56, 0.16),
+    0 0 0 0.5px rgba(255, 255, 255, 0.70);
+}
+
+/* 顶部/左上 45° 高光描边：锥形渐变 + 指针跟随亮弧 */
+.lg-portal-card::before{
+  inset: -1px;
+  padding: 1.5px;
+  border-radius: inherit;
+  background:
+    conic-gradient(from 206deg at 50% 50%,
+      rgba(255, 255, 255, 0.02) 0deg,
+      rgba(255, 255, 255, 0.72) 36deg,
+      rgba(255, 255, 255, 0.14) 92deg,
+      rgba(255, 255, 255, 0.03) 156deg,
+      rgba(255, 148, 160, 0.40) 226deg,
+      rgba(255, 255, 255, 0.26) 296deg,
+      rgba(255, 255, 255, 0.02) 360deg),
+    radial-gradient(300px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.85), transparent 58%);
+  opacity: 0.55;
+  transition: opacity 0.4s ease;
+}
+html[data-theme="light"] .lg-portal-card::before{
+  background:
+    conic-gradient(from 204deg at 50% 50%,
+      rgba(255, 255, 255, 0.35) 0deg,
+      rgba(255, 255, 255, 1) 36deg,
+      rgba(255, 255, 255, 0.70) 92deg,
+      rgba(255, 255, 255, 0.32) 158deg,
+      rgba(198, 92, 92, 0.32) 226deg,
+      rgba(255, 255, 255, 0.80) 298deg,
+      rgba(255, 255, 255, 0.35) 360deg),
+    radial-gradient(300px circle at var(--mx) var(--my), rgba(255, 255, 255, 1), transparent 58%);
+  opacity: 0.9;
+}
+
+/* 玻璃内表面：左上角一小片窗光 + 顶部薄雾 + 指针镜面 + 底部暖反光 */
+.lg-portal-card::after{
+  background:
+    radial-gradient(340px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0.055) 26%, transparent 58%),
+    radial-gradient(104px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.30) 0%, transparent 76%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 2.5%, transparent 9%),
+    radial-gradient(92% 40% at 50% 124%, rgba(255, 148, 158, 0.12) 0%, transparent 70%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.16'/%3E%3C/svg%3E");
+  background-size: auto, auto, auto, auto, 160px 160px;
+  opacity: 0.7;
+  transition: opacity 0.42s ease;
+}
+html[data-theme="light"] .lg-portal-card::after{
+  background:
+    radial-gradient(320px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.26) 26%, transparent 58%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.70) 0%, rgba(255, 255, 255, 0.18) 2.5%, transparent 10%),
+    radial-gradient(92% 40% at 50% 124%, rgba(206, 122, 118, 0.10) 0%, transparent 70%);
+  opacity: 0.92;
+}
+
+.lg-portal-card:hover,
+.lg-portal-card:focus-visible{
+  transform: translateY(-5px) scale(1.006);
+  border-color: var(--glass-crimson);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0.040) 2.5%, rgba(255, 255, 255, 0) 10%),
+    linear-gradient(118deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.028) 16%, rgba(255, 255, 255, 0) 30%),
+    linear-gradient(162deg, rgba(255, 255, 255, 0.012) 0%, rgba(255, 255, 255, 0.000) 48%, rgba(226, 44, 66, 0.075) 82%, rgba(255, 132, 144, 0.036) 100%),
+    var(--glass-tint-hover);
+  box-shadow:
+    inset 0 1px 0 var(--glass-spec),
+    inset 1px 0 0 rgba(255, 255, 255, 0.24),
+    inset -1px 0 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(255, 138, 122, 0.32),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    inset 0 30px 34px -28px rgba(255, 255, 255, 0.22),
+    inset 0 -22px 30px -24px rgba(0, 0, 0, 0.58),
+    0 36px 68px -24px rgba(0, 0, 0, 0.82),
+    0 10px 24px -10px rgba(0, 0, 0, 0.50),
+    0 16px 38px -12px rgba(186, 20, 40, 0.34),
+    0 0 0 0.5px rgba(255, 168, 182, 0.28);
+}
+.lg-portal-card:hover::before,
+.lg-portal-card:focus-visible::before{ opacity: 1; }
+.lg-portal-card:hover::after,
+.lg-portal-card:focus-visible::after{ opacity: 1; }
+.lg-portal-card:active{
+  transform: translateY(-1px) scale(0.966);
+  transition-duration: 0.11s, 0.11s, 0.11s, 0.11s;
+  transition-timing-function: var(--sp-press);
+}
+
+/* 图标与箭头也跟着弹 */
+.lg-portal-card:hover .pc-icon{ transform: scale(1.10); }
+.lg-portal-card:hover .pc-arrow{ transform: translateX(4px) scale(1.06); }
+.pc-icon{
+  transition: transform 0.42s var(--sp-jelly), background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.30), 0 4px 10px -6px rgba(0, 0, 0, 0.6);
+}
+.pc-arrow{ transition: transform 0.42s var(--sp-jelly), background 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
+
+/* 卡片里的计数徽章：小玻璃胶囊 */
+.pc-badge{
+  border-color: rgba(242, 67, 86, 0.46);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(220, 38, 59, 0.16));
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.34), 0 2px 8px -4px rgba(0, 0, 0, 0.6);
+}
+html[data-theme="light"] .pc-badge{
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(248, 220, 222, 0.85));
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 1), 0 2px 8px -4px rgba(150, 60, 60, 0.28);
+}
+
+/* --------------------------------------------------------------------------
+   5. 四卡所在的玻璃托盘（Selector Dock）
+   -------------------------------------------------------------------------- */
+.portal-deck-wrap{
+  border-color: var(--glass-line);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.040) 0%, rgba(255, 255, 255, 0.006) 26%, rgba(255, 60, 80, 0.028) 100%),
+    var(--glass-tint-deep);
+  box-shadow:
+    inset 0 1px 0.5px var(--glass-spec),
+    inset 1px 0 0 rgba(255, 255, 255, 0.10),
+    inset -1px 0 0 rgba(255, 255, 255, 0.04),
+    inset 0 -1px 1px var(--glass-warm),
+    inset 0 26px 40px -34px rgba(255, 255, 255, 0.14),
+    inset 0 -40px 56px -44px rgba(0, 0, 0, 0.50),
+    0 34px 80px -28px rgba(0, 0, 0, 0.66),
+    0 10px 30px -14px rgba(120, 10, 26, 0.38);
+}
+html[data-theme="light"] .portal-deck-wrap{
+  border-color: rgba(255, 255, 255, 0.85);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 252, 250, 0.20) 34%, rgba(252, 234, 232, 0.26) 100%),
+    var(--glass-tint);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 1),
+    inset 1px 0 0 rgba(255, 255, 255, 0.90),
+    inset -1px 0 0 rgba(255, 255, 255, 0.40),
+    inset 0 -1px 1.5px rgba(190, 110, 108, 0.14),
+    inset 0 24px 38px -34px rgba(255, 255, 255, 0.95),
+    0 26px 60px -26px rgba(96, 52, 48, 0.22),
+    0 8px 24px -14px rgba(120, 60, 56, 0.16);
+}
+
+/* --------------------------------------------------------------------------
+   6. 按钮 / 胶囊 / 分段控件：玻璃质感 + 按压缩放 + 果冻回弹
+   -------------------------------------------------------------------------- */
+.lg-btn{
+  border-color: var(--glass-line);
+  background:
+    radial-gradient(120% 150% at 18% -20%, rgba(255, 255, 255, 0.16) 0%, transparent 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.016) 52%, rgba(255, 255, 255, 0.040) 100%),
+    var(--glass-tint);
+  box-shadow:
+    inset 0 1px 0 var(--glass-spec),
+    inset 0 -1px 0 var(--glass-warm),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 12px 26px -14px rgba(0, 0, 0, 0.62),
+    0 2px 8px -4px rgba(0, 0, 0, 0.30);
+  transition:
+    transform 0.42s var(--sp-jelly),
+    box-shadow 0.32s ease,
+    background 0.3s ease,
+    border-color 0.3s ease,
+    color 0.2s ease;
+}
+html[data-theme="light"] .lg-btn{
+  border-color: rgba(255, 255, 255, 0.88);
+  background:
+    radial-gradient(120% 150% at 18% -20%, rgba(255, 255, 255, 1) 0%, transparent 62%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 251, 249, 0.44) 54%, rgba(255, 244, 242, 0.58) 100%),
+    var(--glass-tint);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 1),
+    inset 0 -1px 0.5px rgba(196, 120, 116, 0.16),
+    0 10px 22px -14px rgba(96, 52, 48, 0.30),
+    0 2px 6px -3px rgba(120, 60, 56, 0.16);
+}
+.lg-btn:hover{
+  transform: translateY(-2px) scale(1.012);
+  border-color: var(--glass-crimson);
+  background:
+    radial-gradient(120% 150% at 18% -20%, rgba(255, 255, 255, 0.22) 0%, transparent 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.026) 52%, rgba(255, 80, 100, 0.055) 100%),
+    var(--glass-tint-hover);
+  box-shadow:
+    inset 0 1px 0 var(--glass-spec),
+    inset 0 -1px 0 rgba(255, 138, 122, 0.30),
+    0 16px 32px -16px rgba(0, 0, 0, 0.66),
+    0 6px 16px -8px rgba(186, 20, 40, 0.34);
+}
+.lg-btn:active{
+  transform: translateY(0) scale(0.945);
+  transition-duration: 0.1s, 0.1s, 0.1s, 0.1s, 0.1s;
+  transition-timing-function: var(--sp-press);
+}
+
+/* 按钮上的跟手镜面高光（画在背景之上、文字之下） */
+.lg-btn{ isolation: isolate; }
+.lg-btn::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(90px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.26), transparent 72%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, transparent 58%);
+  opacity: 0.55;
+  transition: opacity 0.35s ease;
+}
+.lg-btn:hover::after{ opacity: 1; }
+html[data-theme="light"] .lg-btn::after{
+  background:
+    radial-gradient(90px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.92), transparent 74%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, transparent 60%);
+}
+
+/* 分段控件与筛选胶囊 */
+.lg-seg{
+  border-color: var(--glass-line);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.050) 0%, rgba(255, 255, 255, 0.010) 60%, rgba(255, 60, 80, 0.028) 100%),
+    var(--glass-tint-deep);
+  box-shadow:
+    inset 0 1px 0.5px var(--glass-spec),
+    inset 0 -1px 0.5px var(--glass-warm),
+    0 14px 30px -18px rgba(0, 0, 0, 0.60);
+}
+html[data-theme="light"] .lg-seg{
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 252, 250, 0.44) 60%, rgba(252, 236, 234, 0.48) 100%),
+    var(--glass-tint);
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+.lg-seg .glass-slider{
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(220, 38, 59, 0.26) 100%),
+    var(--crimson-soft);
+  border-color: rgba(255, 190, 198, 0.42);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.48),
+    inset 0 -1px 0.5px rgba(255, 146, 128, 0.34),
+    0 8px 20px -8px rgba(196, 24, 46, 0.46);
+  transition: transform 0.44s var(--sp-jelly), width 0.44s var(--sp-jelly), opacity 0.22s ease;
+}
+html[data-theme="light"] .lg-seg .glass-slider{
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(250, 226, 226, 0.92) 100%),
+    var(--crimson-soft);
+  border-color: rgba(184, 24, 42, 0.28);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 1),
+    inset 0 -1px 0.5px rgba(190, 110, 108, 0.16),
+    0 8px 18px -10px rgba(150, 60, 60, 0.38);
+}
+
+.lg-seg .seg-btn{
+  transition: color 0.22s ease, transform 0.4s var(--sp-jelly);
+}
+.lg-seg .seg-btn:active{ transform: scale(0.93); transition-duration: 0.1s; }
+
+.f-chip{
+  border-color: var(--glass-line);
+  background:
+    radial-gradient(120% 160% at 20% -30%, rgba(255, 255, 255, 0.12) 0%, transparent 62%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.040) 0%, rgba(255, 255, 255, 0.006) 100%),
+    var(--glass-tint);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.20),
+    0 6px 14px -10px rgba(0, 0, 0, 0.55);
+  transition:
+    transform 0.42s var(--sp-jelly),
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    color 0.2s ease;
+}
+html[data-theme="light"] .f-chip{
+  border-color: rgba(255, 255, 255, 0.80);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.90) 0%, rgba(255, 250, 249, 0.58) 100%),
+    var(--glass-tint);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 1),
+    0 5px 12px -9px rgba(120, 60, 56, 0.24);
+}
+.f-chip:hover{ transform: translateY(-1px); }
+.f-chip:active{ transform: scale(0.94); transition-duration: 0.1s; transition-timing-function: var(--sp-press); }
+.f-chip[aria-pressed="true"]{
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0.5px rgba(255, 146, 128, 0.24),
+    0 8px 18px -10px rgba(200, 24, 46, 0.40);
+}
+html[data-theme="light"] .f-chip[aria-pressed="true"]{
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 1),
+    0 8px 16px -10px rgba(150, 50, 60, 0.30);
+}
+
+/* 更新胶囊 */
+.edition-pill{
+  border-color: rgba(242, 67, 86, 0.46);
+  background:
+    radial-gradient(120% 150% at 18% -20%, rgba(255, 255, 255, 0.16) 0%, transparent 62%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.075) 0%, rgba(220, 38, 59, 0.14) 100%),
+    rgba(24, 10, 16, 0.26);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 238, 242, 0.46),
+    inset 0 -1px 0.5px rgba(255, 146, 128, 0.24),
+    0 10px 26px -14px rgba(160, 12, 32, 0.55);
+}
+html[data-theme="light"] .edition-pill{
+  border-color: rgba(184, 24, 42, 0.28);
+  background:
+    radial-gradient(120% 150% at 18% -20%, rgba(255, 255, 255, 1) 0%, transparent 64%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.90) 0%, rgba(252, 224, 226, 0.72) 100%);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 1),
+    0 8px 20px -12px rgba(150, 50, 60, 0.30);
+}
+
+/* 首页统计条：从两条裸线改成一片很淡的玻璃 */
+.hero-metrics{
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.040) 0%, rgba(255, 255, 255, 0.006) 62%, transparent 100%);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.14);
+}
+html[data-theme="light"] .hero-metrics{
+  border-color: rgba(255, 255, 255, 0.80);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 252, 250, 0.40) 100%);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 1), 0 6px 16px -14px rgba(120, 60, 56, 0.28);
+}
+
+/* --------------------------------------------------------------------------
+   7. 红盾：晶体镜片边框（不改变 82px / 桌面尺寸）
+   -------------------------------------------------------------------------- */
+.hero-emblem::after{
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  padding: 1.5px;
+  pointer-events: none;
+  background:
+    conic-gradient(from 200deg at 50% 50%,
+      rgba(255, 255, 255, 0.04) 0deg,
+      rgba(255, 255, 255, 0.62) 36deg,
+      rgba(255, 255, 255, 0.10) 110deg,
+      rgba(255, 140, 150, 0.40) 214deg,
+      rgba(255, 255, 255, 0.22) 300deg,
+      rgba(255, 255, 255, 0.04) 360deg);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0.85;
+}
+.hero-emblem-img{
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.28),
+    inset 0 -2px 8px rgba(0, 0, 0, 0.62),
+    0 0 0 1px rgba(255, 190, 198, 0.16),
+    0 0 34px rgba(220, 38, 59, 0.30),
+    0 16px 40px -12px rgba(120, 10, 24, 0.62);
+}
+html[data-theme="light"] .hero-emblem::after{
+  background:
+    conic-gradient(from 198deg at 50% 50%,
+      rgba(255, 255, 255, 0.35) 0deg,
+      rgba(255, 255, 255, 1) 34deg,
+      rgba(255, 255, 255, 0.45) 108deg,
+      rgba(198, 96, 96, 0.30) 212deg,
+      rgba(255, 255, 255, 0.80) 300deg,
+      rgba(255, 255, 255, 0.35) 360deg);
+  opacity: 0.95;
+}
+html[data-theme="light"] .hero-emblem-img{
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.30),
+    inset 0 -2px 8px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.75),
+    0 10px 30px -10px rgba(120, 60, 56, 0.34),
+    0 22px 48px -18px rgba(96, 52, 48, 0.24);
+}
+
+/* --------------------------------------------------------------------------
+   8. 二级页面：顶栏、筛选台、列表卡、术语卡、版本卡、详情面板
+   -------------------------------------------------------------------------- */
+.ws-header{
+  border-color: var(--glass-line);
+  background:
+    radial-gradient(120% 160% at 14% -30%, rgba(255, 255, 255, 0.14) 0%, transparent 58%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.008) 60%, rgba(255, 60, 80, 0.026) 100%),
+    var(--glass-tint-deep);
+  box-shadow:
+    inset 0 1px 0.5px var(--glass-spec),
+    inset 1px 0 0 rgba(255, 255, 255, 0.10),
+    inset 0 -1px 1px var(--glass-warm),
+    0 20px 44px -22px rgba(0, 0, 0, 0.62),
+    0 4px 14px -8px rgba(0, 0, 0, 0.40);
+}
+html[data-theme="light"] .ws-header{
+  border-color: rgba(255, 255, 255, 0.85);
+  background:
+    radial-gradient(120% 160% at 14% -30%, rgba(255, 255, 255, 1) 0%, transparent 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.90) 0%, rgba(255, 251, 249, 0.54) 100%);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 1),
+    0 16px 36px -22px rgba(96, 52, 48, 0.28);
+}
+
+.sub-deck,
+.dossier-desktop,
+.toc-sidebar,
+.manuscript,
+.ver-card,
+.gloss-card,
+.entry-card,
+.upd-modal,
+.cmd-modal,
+.mobile-sheet,
+.kpi-chip{
+  border-color: var(--glass-line);
+}
+html[data-theme="light"] .sub-deck,
+html[data-theme="light"] .dossier-desktop,
+html[data-theme="light"] .toc-sidebar,
+html[data-theme="light"] .manuscript,
+html[data-theme="light"] .ver-card,
+html[data-theme="light"] .gloss-card,
+html[data-theme="light"] .entry-card,
+html[data-theme="light"] .upd-modal,
+html[data-theme="light"] .cmd-modal,
+html[data-theme="light"] .mobile-sheet{
+  border-color: rgba(255, 255, 255, 0.82);
+}
+
+.sub-deck{
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.038) 0%, rgba(255, 255, 255, 0.006) 60%, rgba(255, 60, 80, 0.02) 100%),
+    var(--glass-tint-deep);
+  box-shadow:
+    inset 0 1px 0.5px var(--glass-spec),
+    inset 0 -1px 1px var(--glass-warm),
+    0 18px 40px -24px rgba(0, 0, 0, 0.58);
+}
+html[data-theme="light"] .sub-deck{
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 251, 249, 0.46) 100%);
+}
+
+.entry-card{
+  border-color: rgba(255, 246, 250, 0.10);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.034) 0%, rgba(255, 255, 255, 0.005) 48%, rgba(255, 60, 80, 0.020) 100%),
+    rgba(12, 9, 13, 0.26),
+    var(--glass-tint);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.16),
+    0 10px 24px -18px rgba(0, 0, 0, 0.60);
+  transition:
+    transform 0.42s var(--sp-jelly),
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+html[data-theme="light"] .entry-card{
+  border-color: rgba(255, 255, 255, 0.80);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 251, 250, 0.54) 100%);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 1),
+    0 8px 20px -16px rgba(120, 60, 56, 0.26);
+}
+.entry-card:hover{ transform: translateX(3px) scale(1.004); }
+.entry-card:active{ transform: scale(0.985); transition-duration: 0.1s; }
+
+.gloss-card,
+.ver-card{
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.036) 0%, rgba(255, 255, 255, 0.005) 52%, rgba(255, 60, 80, 0.020) 100%),
+    rgba(12, 9, 13, 0.30),
+    var(--glass-tint);
+  box-shadow:
+    inset 0 1px 0.5px var(--glass-spec-soft),
+    inset 0 -1px 1px rgba(255, 138, 122, 0.10),
+    0 16px 34px -22px rgba(0, 0, 0, 0.58);
+  transition:
+    transform 0.42s var(--sp-jelly),
+    border-color 0.25s ease,
+    box-shadow 0.3s ease,
+    background 0.25s ease;
+}
+html[data-theme="light"] .gloss-card,
+html[data-theme="light"] .ver-card{
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.90) 0%, rgba(255, 251, 250, 0.56) 100%);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 1),
+    0 12px 26px -20px rgba(120, 60, 56, 0.24);
+}
+.gloss-card:hover{ transform: translateY(-3px) scale(1.004); }
+.gloss-card:active{ transform: scale(0.986); transition-duration: 0.1s; }
+.ver-card:hover{ transform: translateY(-3px) scale(1.004); }
+.ver-card:active{ transform: scale(0.988); transition-duration: 0.1s; }
+
+/* 详情面板与正文：保持可读，只加一层很薄的玻璃边 */
+.dossier-desktop,
+.manuscript{
+  box-shadow:
+    inset 0 1px 0.5px var(--glass-spec),
+    inset 0 -1px 1px rgba(255, 138, 122, 0.10),
+    0 24px 56px -30px rgba(0, 0, 0, 0.62);
+}
+
+/* 详情面板里的图标按钮、返回按钮、来源按钮也吃果冻 */
+.dos-icon-btn,
+.upd-back,
+.upd-close,
+.src-btn,
+.ms-back,
+.cmd-esc,
+.toc-link,
+.upd-day,
+.upd-item,
+.cmd-item{
+  transition:
+    transform 0.42s var(--sp-jelly),
+    background 0.22s ease,
+    border-color 0.22s ease,
+    color 0.2s ease,
+    box-shadow 0.25s ease;
+}
+.dos-icon-btn:active,
+.upd-back:active,
+.upd-close:active,
+.src-btn:active,
+.ms-back:active,
+.cmd-esc:active{ transform: scale(0.93); transition-duration: 0.1s; }
+
+.upd-day{
+  border-color: rgba(255, 246, 250, 0.10);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.038) 0%, rgba(255, 255, 255, 0.005) 100%),
+    rgba(12, 9, 13, 0.22),
+    var(--glass-tint);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.16),
+    0 10px 22px -18px rgba(0, 0, 0, 0.58);
+}
+.upd-day:hover{ transform: translateY(-2px) scale(1.004); }
+.upd-day:active{ transform: scale(0.985); transition-duration: 0.1s; }
+.upd-item{ border-color: rgba(255, 246, 250, 0.09); }
+.upd-item:active{ transform: scale(0.99); transition-duration: 0.1s; }
+
+/* --------------------------------------------------------------------------
+   9. 弹窗 / 抽屉 / 命令面板：弹出用稳重弹性，关闭快速淡出
+   -------------------------------------------------------------------------- */
+.upd-modal,
+.cmd-modal{
+  background:
+    radial-gradient(120% 70% at 16% -18%, rgba(255, 255, 255, 0.09) 0%, transparent 56%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.040) 0%, rgba(255, 255, 255, 0.008) 52%, rgba(255, 60, 80, 0.022) 100%),
+    var(--sheet-bg);
+  box-shadow:
+    inset 0 1px 0.5px var(--glass-spec),
+    inset 0 -1px 1px rgba(255, 138, 122, 0.12),
+    0 40px 90px -30px rgba(0, 0, 0, 0.72),
+    0 0 0 0.5px rgba(255, 190, 200, 0.10);
+}
+html[data-theme="light"] .upd-modal,
+html[data-theme="light"] .cmd-modal{
+  background:
+    radial-gradient(120% 70% at 16% -18%, rgba(255, 255, 255, 1) 0%, transparent 58%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 250, 248, 0.84) 100%);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 1),
+    0 36px 80px -30px rgba(80, 40, 40, 0.34),
+    0 0 0 0.5px rgba(255, 255, 255, 0.70);
+}
+
+@keyframes lgPopIn{
+  from { opacity: 0; transform: translateY(18px) scale(0.955); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.upd-overlay.open .upd-modal{ animation: lgPopIn 0.38s var(--sp-steady) both; }
+.cmd-overlay.open .cmd-modal{ animation: lgPopIn 0.34s var(--sp-steady) both; }
+
+.mobile-sheet{
+  background:
+    radial-gradient(120% 60% at 20% -10%, rgba(255, 255, 255, 0.09) 0%, transparent 58%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.040) 0%, rgba(255, 255, 255, 0.006) 60%, rgba(255, 60, 80, 0.022) 100%),
+    var(--sheet-bg);
+  box-shadow:
+    inset 0 1px 0.5px var(--glass-spec),
+    0 -24px 70px -18px rgba(0, 0, 0, 0.60);
+}
+html[data-theme="light"] .mobile-sheet{
+  background:
+    radial-gradient(120% 60% at 20% -10%, rgba(255, 255, 255, 1) 0%, transparent 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 250, 248, 0.86) 100%);
+}
+body.sheet-open .mobile-sheet{
+  transition: transform 0.4s var(--sp-steady);
+}
+.sheet-backdrop{ transition: opacity 0.28s ease; }
+
+/* --------------------------------------------------------------------------
+   10. 手机端：轻量化。关掉重阴影与桌面 hover，保证 60fps 与首屏尺寸
+   -------------------------------------------------------------------------- */
+@media (max-width: 620px){
+  .hero-metrics{ border-radius: 18px; }
+}
+@media (max-width: 979px){
+  .lg-portal-card{ --glass-blur: 18px; }
+  .lg-portal-card::before{ opacity: 0.5; }
+  .lg-portal-card::after{ opacity: 0.58; }
+  .lg-portal-card:active{ transform: translateY(0) scale(0.955); }
+  .portal-deck-wrap{ --glass-blur: 18px; }
+  .lg-btn{ --glass-blur: 16px; }
+  .lg-btn:hover{ transform: none; }
+  .lg-btn:active{ transform: scale(0.94); }
+  .f-chip:hover{ transform: none; }
+  .gloss-card:hover,
+  .ver-card:hover,
+  .upd-day:hover{ transform: none; }
+  .upd-modal,
+  .cmd-modal{
+    box-shadow:
+      inset 0 1px 0.5px var(--glass-spec),
+      0 26px 60px -24px rgba(0, 0, 0, 0.66);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   11. 无障碍降级：关掉过冲弹性与流光，只留快速淡入淡出
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce){
+  .ambient-beam{ opacity: 0.6; }
+  .lg-portal-card,
+  .lg-btn,
+  .f-chip,
+  .entry-card,
+  .gloss-card,
+  .ver-card,
+  .upd-day,
+  .upd-item,
+  .dos-icon-btn,
+  .upd-back,
+  .upd-close,
+  .src-btn,
+  .ms-back,
+  .cmd-esc,
+  .lg-seg .seg-btn,
+  .lg-seg .glass-slider{
+    transition: opacity 0.15s linear, background 0.15s linear, border-color 0.15s linear !important;
+  }
+  .lg-portal-card:hover,
+  .lg-portal-card:focus-visible,
+  .lg-btn:hover,
+  .f-chip:hover,
+  .entry-card:hover,
+  .gloss-card:hover,
+  .ver-card:hover,
+  .upd-day:hover{ transform: none !important; }
+  .lg-portal-card:active,
+  .lg-btn:active,
+  .f-chip:active,
+  .entry-card:active,
+  .gloss-card:active,
+  .ver-card:active{ transform: none !important; }
+  .upd-overlay.open .upd-modal,
+  .cmd-overlay.open .cmd-modal{ animation: fadeFast 0.15s linear both; }
+  body.sheet-open .mobile-sheet{ transition: opacity 0.15s linear; }
+  .ambient-orb{ animation: none !important; }
+}
+
+/* --------------------------------------------------------------------------
+   12. 玻璃内部的液态折射层（仅桌面端，只作用于背景层，文字永不进滤镜）
+   -------------------------------------------------------------------------- */
+.lg-refract{ display: none; }
+@media (min-width: 980px) and (prefers-reduced-motion: no-preference){
+  .lg-refract{
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0.62;
+    mix-blend-mode: screen;
+    background:
+      radial-gradient(42% 34% at 14% 6%, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.06) 46%, transparent 72%),
+      radial-gradient(34% 28% at 86% 94%, rgba(255, 196, 186, 0.22) 0%, transparent 74%),
+      radial-gradient(26% 20% at 58% 30%, rgba(255, 255, 255, 0.12) 0%, transparent 76%),
+      linear-gradient(108deg, rgba(255, 255, 255, 0.07) 0%, transparent 28%);
+    filter: url(#lgWave);
+    transition: opacity 0.45s ease;
+  }
+  .lg-portal-card:hover .lg-refract,
+  .portal-deck-wrap:hover .lg-refract{ opacity: 0.78; }
+  html[data-theme="light"] .lg-refract{
+    mix-blend-mode: normal;
+    opacity: 0.55;
+    background:
+      radial-gradient(42% 34% at 14% 6%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.22) 48%, transparent 74%),
+      radial-gradient(34% 28% at 86% 94%, rgba(255, 206, 196, 0.55) 0%, transparent 76%),
+      radial-gradient(26% 20% at 58% 30%, rgba(255, 255, 255, 0.35) 0%, transparent 78%),
+      linear-gradient(108deg, rgba(255, 255, 255, 0.30) 0%, transparent 30%);
+  }
+}
+
+/* ==== LIQUID GLASS 2.0 END ==== */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 </style>
 </head>
 <body>
@@ -2584,9 +3590,22 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
   <div class="ambient-orb o1"></div>
   <div class="ambient-orb o2"></div>
   <div class="ambient-orb o3"></div>
+  <div class="ambient-deck-glow"></div>
+  <div class="ambient-beam"></div>
   <div class="ambient-grid"></div>
   <div class="ambient-grain"></div>
+  <div class="ambient-vignette"></div>
 </div>
+
+<!-- Liquid Glass 液态折射滤镜：只作用于背景伪层，文字永不进滤镜 -->
+<svg class="lg-svg-defs" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none">
+  <defs>
+    <filter id="lgWave" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.005 0.012" numOctaves="2" seed="9" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
 
 <!-- Reading Progress Indicator -->
 <div class="read-progress" id="read-progress" aria-hidden="true">
@@ -2652,8 +3671,10 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
 
       <!-- 4-Zone Liquid Glass Selector Dock -->
       <nav class="portal-deck-wrap" aria-label="核心功能区域选择">
+        <span class="lg-refract" aria-hidden="true"></span>
         <div class="portal-grid">
           <button class="lg-portal-card" type="button" data-enter="deals" data-orb-x="20%">
+            <span class="lg-refract" aria-hidden="true"></span>
             <div class="pc-head">
               <span class="pc-idx-wrap">
                 <span class="pc-icon" aria-hidden="true">
@@ -2674,6 +3695,7 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
           </button>
 
           <button class="lg-portal-card" type="button" data-enter="signals" data-orb-x="40%">
+            <span class="lg-refract" aria-hidden="true"></span>
             <div class="pc-head">
               <span class="pc-idx-wrap">
                 <span class="pc-icon" aria-hidden="true">
@@ -2694,6 +3716,7 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
           </button>
 
           <button class="lg-portal-card" type="button" data-enter="me" data-orb-x="62%">
+            <span class="lg-refract" aria-hidden="true"></span>
             <div class="pc-head">
               <span class="pc-idx-wrap">
                 <span class="pc-icon" aria-hidden="true">
@@ -2714,6 +3737,7 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
           </button>
 
           <button class="lg-portal-card" type="button" data-enter="ai" data-orb-x="82%">
+            <span class="lg-refract" aria-hidden="true"></span>
             <div class="pc-head">
               <span class="pc-idx-wrap">
                 <span class="pc-icon" aria-hidden="true">
@@ -3478,6 +4502,41 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
     $('nav-n-ai').textContent = aiMods.length;
   }
 
+  /* ======================================================================
+     4b. LIQUID GLASS OPTICS · 指针跟随镜面高光（桌面端）
+     只写 CSS 变量 --mx / --my，高光由 CSS 伪层画，文字始终在更高层级
+     ====================================================================== */
+  function initGlassSheen() {
+    const hoverable = window.matchMedia('(hover: hover) and (pointer: fine)');
+    if (!hoverable.matches) return;
+    const selector = [
+      '.lg-portal-card', '.lg-btn', '.f-chip', '.entry-card', '.gloss-card',
+      '.ver-card', '.edition-pill', '.upd-day', '.upd-item', '.ws-header'
+    ].join(',');
+    const bind = (el) => {
+      if (el.dataset.sheenBound === '1') return;
+      el.dataset.sheenBound = '1';
+      let raf = 0;
+      let px = 0, py = 0;
+      el.addEventListener('pointermove', (e) => {
+        const rect = el.getBoundingClientRect();
+        px = ((e.clientX - rect.left) / rect.width) * 100;
+        py = ((e.clientY - rect.top) / rect.height) * 100;
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          el.style.setProperty('--mx', px.toFixed(1) + '%');
+          el.style.setProperty('--my', py.toFixed(1) + '%');
+        });
+      }, { passive: true });
+    };
+    const scan = () => document.querySelectorAll(selector).forEach(bind);
+    scan();
+    /* 动态渲染的列表卡（时间线、术语、版本、收件箱）出现后再绑一次 */
+    const mo = new MutationObserver(() => { if (!mo.timer) mo.timer = setTimeout(() => { mo.timer = 0; scan(); }, 240); });
+    mo.observe(document.body, { childList: true, subtree: true });
+  }
+
   function initLiquidGlassOptics() {
     document.querySelectorAll('.lg-portal-card').forEach(card => {
       card.addEventListener('pointermove', (e) => {
@@ -3499,6 +4558,7 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
         enterWorkspace(target);
       });
     });
+    initGlassSheen();
   }
 
   /* ======================================================================
