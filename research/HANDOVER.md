@@ -50,9 +50,9 @@ python3 -c "import json;f=lambda p:json.load(open('research/'+p,encoding='utf-8'
 | `research/ai-security-glossary.json` | 术语库，`meta` + `categories` + `terms` | 可以，字段名固定 |
 | `research/ai-security-updates.json` | 首页「更新」通知的推送日志，`meta` + `updates`（日期/摘要/id） | 可以，只在最前面追加当天一条 |
 | `research/modules/*.html` | 「我的情况」「AI 分析」正文片段 | 可以，只加不删 |
-| `research/template_v2.html` | 4,534 行 v2 UI 模板，用户自己改过 | **只读**，见第 3 节 |
+| `research/template_v2.html` | 4,595 行 v2 UI 模板，用户自己改过 | **只读**，见第 3 节 |
 | `research/build_page.py` | 199 行构建脚本 | 只在加模块时动 `MODULES` |
-| `research/ai-security-2026.html` | 构建产物，556,572 字节 | 只由脚本生成，不手改 |
+| `research/ai-security-2026.html` | 构建产物，559,072 字节 | 只由脚本生成，不手改 |
 | `.deploy-gh-pages/` | 部署仓 clone（`index.html`、`CNAME`、`.nojekyll`、`research/*.md`） | 只放产物，提交前看清 diff |
 | `scheduled-actions/📡-每日更新-ai-安全雷达站/` | 每日任务定义 `action.md` | 改之前先问 |
 | `research/modules/ai-analysis-2026-12-05-v1.html`、`-v2.html` | 早期版本，**未注册、不上线** | 别删别当现役 |
@@ -158,7 +158,8 @@ md5sum /tmp/live.html research/ai-security-2026.html
 7. **首页几处日期/数字曾被写死**：他在 2026-12-08 的改版里有几处是硬编码，已改成现算。**做法：凡是统计值都必须来自数据变量**，别在 HTML 里写「175」「53」这种数字。
 8. **`⌘K` 搜索曾不重置「★ 强对标」筛选**：在强对标筛选下点开一条非强对标项目，列表被筛住、详情打不开。修复逻辑在 `renderCmdResults` 跳转前清空全部筛选，别回退。
 9. **Google Fonts 直连国内首屏可能卡**：模板引了外链字体，弱网下首屏闪一下。改成本地字体会更快，但属改版范畴，先问他。
-10. **他名下另有一个公开仓库，曾把 `.env` 带进 git 历史**：处置状态需向他本人确认，接手者不要自行处理，也不要写进任何公开文档、报告或提交信息。
+10. **手机首页一屏全显（2026-12-08 晚定）**：首页删掉了大标题和导语；≤620px 卡片改 2×2、`pc-desc` / 右下箭头 / 页脚在手机端隐藏，统计条 2×2（`.m-k` 上、`.m-v` 下，每行 `white-space: nowrap`，否则「披露资本 4,784 亿元」会折字）。目标：iPhone 390×700 首屏看完四张卡（现有实测四卡底边 610px）。**别把这些样式改回单列或把长描述塞回手机端**，改完拿 390×700 量一次 `getBoundingClientRect().bottom`。
+11. **他名下另有一个公开仓库，曾把 `.env` 带进 git 历史**：处置状态需向他本人确认，接手者不要自行处理，也不要写进任何公开文档、报告或提交信息。
 
 ## 7. 验证清单（每次上线前勾一遍）
 
@@ -169,6 +170,7 @@ md5sum /tmp/live.html research/ai-security-2026.html
 - [ ] 首页「更新」按钮有红点/`+N`（有未看的当天推送时），点开先只列日期，点某一天才展开明细，点明细能跳到对应条目；手机 390px 下三个按钮一行、无横向滚动
 - [ ] 新增条目在页面上能展开，三段（事实 / 研判 / 出处）齐全，外链能点开
 - [ ] 首页「更新至」= 库内最新条目日期，没有硬凑当天
+- [ ] 手机 390×700 一打开：顶栏 + 更新胶囊 + 4 项统计 + 4 张模块卡全部在首屏；「披露资本 4,784 亿元（$66.0B）」不折字、无横向滚动
 - [ ] `gh api …/pages` 为 `built`，`curl` HTTP 200、字节与 MD5 与本地一致
 - [ ] `git status` 里只有该提交的文件，没有临时页面、日志、备份
 
