@@ -1203,6 +1203,13 @@ html[data-theme="light"] .hs-text {
   .hero-metrics { padding: 13px 8px; gap: 10px 8px; }
   .lg-portal-card { min-height: 162px; }
 }
+/* 矮屏（老机型，或 Safari 地址栏展开后的可见高度）：再压一档，仍然一屏看完 */
+@media (max-width: 620px) and (max-height: 680px) {
+  .home-center { padding: 2px 0 0; }
+  .hero-emblem { width: 68px; }
+  .lg-portal-card { min-height: 124px; }
+  .hero-slogan { margin-top: 0; }
+}
 
 /* ==========================================================================
    VIEW 2: WORKSPACE TOP FLOATING LIQUID GLASS HEADER
