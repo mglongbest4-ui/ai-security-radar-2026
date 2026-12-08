@@ -1,0 +1,218 @@
+# AI 安全 2025–2026 投融资与战略动态 · 项目说明
+
+一句话：这是一份「AI 安全赛道的钱和事」的活档案——175 笔投融资、89 条行业动态、56 条行业术语，外加两份按日期存档的长文（公司现状、AI 分析），做成一个单文件网页，每天北京时间 08:00 自动更新上线。
+
+- 网址：<https://ai.neomingze.ccwu.cc/> · 仓库：`mglongbest4-ui/ai-security-radar-2026`（public，默认 `main`，站点走 `gh-pages`）
+- 本文数字核对时间：2026-12-08 21:15。都跑命令或读文件核过；核不到的写「待确认」，不编。
+
+## 1. 凭什么值得看
+
+- **能点开原文**：每条动态、每笔融资、每个术语都带一手出处，国内和海外分开标。龙哥的验收标准就一句「内容我会去看原文的」。
+- **事实和判断分开**：每条动态固定三段——事实摘录（claim）、我们的研判（impact）、原始出处；研判不算原文事实，页面上分开标。
+- **不裁剪**：库里有几条放几条。★ 强对标是打标，不是把其他案例筛掉。
+- **金额不预换算**：JSON 按一手公告原币种写（`US$20M`、`约 US$250M`、`数千万元人民币`），换算交给页面 JS，汇率只有一个常量。
+
+## 2. 线上跑在哪
+
+| 环节 | 实际情况 |
+|---|---|
+| 页面 | 纯静态单文件 HTML，无后端无数据库；数据全部内嵌，前端 JS 渲染 |
+| 托管 | GitHub Pages，源分支 `gh-pages`（仓库根目录），Pages 状态 `built` |
+| 域名 | `ai.neomingze.ccwu.cc`，CNAME 指 GitHub Pages，Cloudflare 开橙云（Proxied） |
+| HTTPS | 证书由 Cloudflare 边缘签（`Full` 模式）；GitHub 侧 `https_enforced: false`，发链接一律用 `https://` |
+| `main` 分支 | 也放站点产物（`index.html`、`CNAME`、`.nojekyll`），另加本目录两份文档 |
+| 本地部署目录 | `/workspace/.deploy-gh-pages`（就是该仓库的 clone，推送都从这里发） |
+
+`main` 和 `gh-pages` 推同一个 `index.html`：Pages 只认 `gh-pages`，而日常提交习惯走 `main`；只推一边会「推了没生效」，所以两边一起推。
+
+## 3. 页面结构
+
+**首页（门户）**：四块液态玻璃卡片（投融资图谱 / 行业动态与术语 / 我的情况 / AI 分析建议），顶栏 `⌘K` 全局检索，右上切「暗夜朱砂 ↔ 瓷白朱红」两套配色（存 localStorage）。统计条全由数据现算：核心收录 **264 条**（175+89）、披露资本 **约 4,784 亿元（$66.0B）**（只算填了金额的 155 笔）、中国项目 **30 笔**、强对标 **20 家**、「更新至 **2026.12.07**」（取全库最新条目日期，没有 12-08 的合格一手条目就不硬凑）。
+
+**投融资（ZONE 01）**：175 笔按日期倒序，左列表右详情，桌面端 ↑/↓ 切换。二级筛选 `全部项目 175 / ★ 强对标 20 / 国内项目 30 / 海外项目 145`，另有轮次、年份筛选和搜索。轮次分布：A 轮 60、并购 31、种子 25、B 轮 22、C 轮及以后 17、战略投资 12、天使 7、种子轮 1（「种子」与「种子轮」两种写法并存，合计 175）。地区（`region`）：美国 73、以色列 41、中国 30、欧洲 12、以色列/美国 7、英国 4、其他 3 等。金额显示为人民币为主、括号备注原美元（`约 1.45 亿元（US$20M）`），本来就是人民币的原样显示。详情固定几块：一句话是什么、做了什么、团队、投资方、金额/估值、出处；打了 ★ 的多一栏「强对标战略定位」。
+
+**行业动态（ZONE 02）**：89 条（2026 年 58、2025 年 31），四个**平级**标签 `政策 26 / 研究 24 / 新闻 26 / 观点 13`，再加 `行业术语速查 56`。新闻和术语不是压在时间线上方的折叠框，是同一层级的切换标签——2026-12-07 龙哥明确纠过。每条三段：事实摘录、影响/怎么用（标为研判）、出处；双出处显示「打开原文（一手）」+「另一出处」。
+
+**行业术语**：56 条 / 6 组 / 34 条标 `hot`（近期高频），大白话，每条带可点开的定义页或原文；可按组筛、只看高频、搜中英文名与释义。
+
+| 分组 id | 名称 | 条数 | 这组是干嘛的 |
+|---|---|---|---|
+| `identity` | 身份、权限与管控 | 13 | 卖护栏、卖管控时绕不开的词 |
+| `offense` | 传统攻防与实战 | 11 | 投标、护网、跟客户安全部聊天天天出现的词 |
+| `attack` | 攻防与漏洞 | 10 | 客户问「这算不算真被打了」时先分清这些 |
+| `aisec` | AI 模型与内容安全 | 9 | 模型自己被打、被偷、被灌脏数据时的词 |
+| `product` | 安全产品与运营 | 7 | 招标参数和客户机房门牌上念得出来的产品名 |
+| `gov` | 中国合规与政策 | 6 | 政企招标文件里真正会写进去的条款 |
+
+**我的情况 / AI 分析（ZONE 03 / 04）**：版本制。点进去先出日期版本目录（日期 + 摘要 + 章节数），点某一期才进正文；正文顶部和底部都有「← 返回版本列表」，默认不把最新版铺在入口。
+
+| 栏目 | 注册 id | 日期 | 正文文件 | 规模 |
+|---|---|---|---|---|
+| 我的情况 | `me-v1` | 2026-12-05 | `research/modules/me-2026-12-05-v1.html` | 10 章节（公司、两地布局、融资计划、三阶段路线图、现状、客户与收费、壁垒、关键人、市场口径、还没定的） |
+| AI 分析 | `ai-v2` | 2026-12-05 | `research/modules/ai-analysis-2026-12-05.html` | 9 块（五条硬结论、融资前置校准、政策窗口与攻防实证、SKU 与防外包化、现金流与两地分工、竞争格局、16 家强对标、0→1 路径、逐家可抄动作） |
+
+规矩：「我的情况」只写他口述的事实，不掺推断；「AI 分析」不复述草稿，要从政府/企业/大模型厂商三类客户反推，去案例库找同类项目逐家写「做了什么 / 值得借鉴 / 怎么落地」。分析里不写风险清单、不写资质路线图、不写「人均」。
+
+**路由**：空或 `#home` 门户；`#deals` 投融资；`#signals` 动态（默认全部）；`#signals/glossary` 术语；`#me` / `#ai` 版本目录；`#me/me-v1`、`#ai/ai-v2` 直接进正文。
+
+## 4. 数据文件与字段
+
+四份主数据都是**纯 JSON 数组**（没有 meta 段），只有术语库带 `meta` 和 `categories`。
+
+| 文件 | 条数 | 作用 |
+|---|---|---|
+| `ai-security-2025-deals.json` / `-2026-deals.json` | 73 / 102 | 2025、2026 年投融资与并购 |
+| `ai-security-2025-signals.json` / `-2026-signals.json` | 31 / 58 | 2025、2026 年行业动态 |
+| `ai-security-glossary.json` | 56 条术语 / 6 组 | 术语库（含 `meta.updated`、`meta.count`） |
+| `modules/*.html` | 4 个文件 / 2 个已注册 | 我的情况、AI 分析正文片段 |
+
+**deals 字段**：
+
+| 字段 | 含义 |
+|---|---|
+| `id` / `date` | 短 id（`d062`）/ 一手公告日期 `YYYY-MM-DD`，不是转载日期 |
+| `company` / `country` / `region` | 公司名 / 国家 / 地区分组；`country === '中国'` 就是「国内项目」 |
+| `round` | 种子/天使/A轮/B轮/C轮及以后/战略投资/并购 |
+| `amount` | **原文金额原样**：`US$20M`、`US$140M`、`数千万元人民币`，未披露写 `未披露` |
+| `amount_usd_m` | 折成百万美元的数字，**只用于合计与排序**；人民币金额也要折在这里；未披露可缺省 |
+| `valuation` | 估值，未披露写 `未披露` |
+| `investors` | 字符串数组，领投加「（领投）」 |
+| `one_liner` / `description` / `team` | 一句话是什么 / 做了什么怎么卖、客户是谁 / 团队背景 |
+| `source_url` / `source_urls` | 一手出处；可选多出处数组，页面全部显示成可点外链 |
+| `confidence` | `verified`（读过原文正文）/ `reported`（只拿到媒体转述） |
+| `benchmark` / `benchmark_tag` / `benchmark_role` | 可选；打标进「★ 强对标」，最后一栏写它对标我们哪一阶段、能抄什么 |
+
+真实例子（截断）：`{"id":"d062","date":"2026-12-07","company":"Kora Security","country":"以色列","region":"以色列","round":"种子轮","amount":"US$20M","amount_usd_m":20,"valuation":"未披露","one_liner":"派自己的工程师驻场，帮安全团队现搭并运营 AI 智能体的公司，成立 4 个月就拿到 2,000 万美元种子轮", … "source_url":"https://www.calcalistech.com/ctechnews/article/rj2ejmng7l","source_urls":[…siliconangle…],"confidence":"verified"}`；另一条 `{"id":"d003","company":"Method Security","round":"B轮","amount":"US$140M","amount_usd_m":140,"valuation":"US$1.4B","benchmark":true,"benchmark_tag":"强对标","benchmark_role":"★ BP 首页必选 · 战略与估值锚点：服务美国网络司令部与太空军…"}`
+
+**signals 字段**：
+
+| 字段 | 含义 |
+|---|---|
+| `id` / `date` | `s037` 或 `s-2025-1208-ncsc-prompt` / 事件日期 |
+| `type` | 四选一：`政策` / `研究` / `新闻` / `观点`；安全事件和日常新闻统一 `新闻` |
+| `title` / `org` | 标题（一句话把事说完）/ 涉事机构，可带背景括注 |
+| `claim` | 事实摘录：原文到底说了什么（可 400+ 字） |
+| `impact` | 研判：对做政企/AI 安全有什么用的判断，是分析不是事实 |
+| `is_analysis` | 布尔，标记 `impact` 是分析；目前 89 条全 `true` |
+| `source_url` / `source_urls` | 一手出处；8 条用了多出处数组 |
+| `confidence` | `verified` / `reported` |
+
+例子（截断）：`{"id":"s037","date":"2026-12-05","type":"新闻","title":"OpenAI 与 Anthropic 联合声明：未发布模型发现了互联网加密的底层弱点，两家把 PQC 迁移提前到 2027 上半年","org":"OpenAI、Anthropic（联合声明；背景是 2026-12-02 美国政府 ONCD/NSA/CISA 联合声明）","claim":"…","impact":"对做政企的：客户手里的「加密合规」不再只是等保过一过…","is_analysis":true,"source_url":"https://openai.com/index/joint-statement-recent-advances-cryptography/","source_urls":[…cisa.gov…],"confidence":"verified"}`
+
+**术语库**：
+
+```json
+{"meta":{"title":"行业术语","subtitle":"大白话速查","updated":"2026-12-08","count":56,"note":"…"},
+ "categories":[{"id":"attack","name":"攻防与漏洞","hint":"…"}, …],
+ "terms":[{"id":"mcp","term":"MCP（模型上下文协议）","en":"Model Context Protocol","cat":"attack",
+           "hot":true,"plain":"是什么…","use":"对政企/安全有啥用…","src":"https://modelcontextprotocol.io/…"}, …]}
+```
+
+字段名**固定** `id / term / en / cat / hot / plain / use / src`。页面要的 `categories[].terms` 由 `build_page.py` 的 `glossary_for_page()` 转出来，别在 JSON 里自己改成页面结构。
+
+**口径**：`amount` 永远照原文，`amount_usd_m` 才是数字，两个都写，合计排序只在数字上做。合计只累加有 `amount_usd_m` 的 155 笔 → US$65,988.8M，页面显示约 4,784 亿元（$66.0B）；这是**披露总额**，不是赛道规模。有估值 27 笔，20 笔金额未披露，别写成「全部披露」。`confidence` 不要混用：`verified` 是打开过原文正文，`reported` 只是媒体转述。
+
+## 5. 构建链路
+
+```
+research/template_v2.html (4,126 行，v2 UI，只放占位符)
+  + 四份 deals/signals JSON (175 + 89) + glossary.json (56) + modules/*.html (2 个已注册)
+        ↓  python3 research/build_page.py
+research/ai-security-2026.html  (单文件，536,589 字节)
+```
+
+`build_page.py`（162 行）干七件事：① 合并四份主数据、按 `date` 倒序；② 算覆盖区间 `2025-01` → `2026-12` 和 `YEARS` = `2025–2026`；③ 把术语扁平 `terms[].cat` 转成 `categories[].terms` 并算总数；④ 从 `MODULES` 注册表生成模块列表、默认打开哪一版、每个模块的 `<template>` 片段；⑤ 替换 7 个占位符 `__DEALS_JSON__`、`__SIGNALS_JSON__`、`__MODULES_JSON__`、`__GLOSSARY_JSON__`、`__MODULE_TEMPLATES__`、`__DEFAULT_MODULES__`、`__YEARS__`（模板里出现 3 次）；⑥ **保护**：替换完再查一遍，只要还剩一个 `__XXX__` 就 `SystemExit` 报错退出，不产出半成品；⑦ 打印统计行对账。
+
+现在的统计行：
+
+```
+written: research/ai-security-2026.html | html bytes: 536589 | deals: 175 | signals: 89 | terms: 56 | modules: 2 | cover: 2025-01 → 2026-12 | years: 2025–2026
+```
+
+首页的「更新至」「N 家强对标」「N 条术语」「全库 N 条索引就绪」「COVERAGE」「披露资本」「国内 N 笔」全是 JS 按内嵌数据现算，模板里没有写死的数字。每天只加 JSON、重跑构建，统计自己就对。
+
+## 6. 部署链路
+
+```
+python3 research/build_page.py                                   # 1 构建
+cp research/*.html .deploy-gh-pages/index.html                   # 2 放进部署仓
+cd .deploy-gh-pages && git add index.html && git commit -m "…"   # 3 提交
+git push origin main && git push origin main:gh-pages            # 4 两条分支一起推
+gh api repos/mglongbest4-ui/ai-security-radar-2026/pages         # 5 轮询到 status: built
+curl -sL https://ai.neomingze.ccwu.cc/ -o /tmp/live.html         # 6 核对
+md5sum /tmp/live.html research/ai-security-2026.html
+```
+
+第 5 步通常几十秒就 `built`；`errored` 一般是 `CNAME` 或 `.nojekyll` 被删、或 `index.html` 为空。第 6 步两个 MD5 必须一样、字节数等于本地；不一样多半是 CDN 还在回旧缓存，等一两分钟再测，别急着重推。
+
+当前线上基线（2026-12-08 21:15）：HTTP 200，**536,589 字节**，MD5 `e6cfb701cb2f31b2fdcf68e381550d3d`，与本地 `research/ai-security-2026.html` 一致。
+
+## 7. 每日自动更新
+
+- 位置 `scheduled-actions/📡-每日更新-ai-安全雷达站/`（`action.md` 57 行是完整作业指导）
+- 每天北京时间 08:00（`flexible: true`，机器按 UTC 00:04 触发），下次 2026-12-09
+- 流程：检索 24–48 小时 → `web_fetch` 核实一手原文 → 与四份数据去重 → 分流入 deals / signals → 补术语 → 构建 → 推 main + gh-pages → 轮询 `built` → curl 对字节
+- 汇报：有新增一两句（几条新闻、几笔融资、几个术语 + 网址）；没新增静默 `[silent]`；失败说清卡在哪
+- 最近一次：2026-12-08 08:04，新增 7 条动态、3 笔融资/并购、3 条术语，数据 172/82/53 → 175/89/56，线上 536,589 字节一致
+
+## 8. 信息源清单（按库内真实外链统计）
+
+口径：deals 与 signals 的 `source_url` + `source_urls` 全拉出来，共 **294 条外链条目、263 个唯一 URL、143 个不同域名**。下表数字是「出现在多少条记录里」（同一条记录同域名只算一次），57 就是 57 条情报拿它当出处。次数不等于可信度，但能看出实际靠谁吃饭。
+
+**一手官方（公司博客 / 复盘 / 公告）**：crowdstrike.com 7（攻防实证、攻击链复盘、收购公告）、anthropic.com 4、openai.com 3、cyera.com 3、straiker.ai 3、invariantlabs.ai 3、aboutamazon.com 3、f5.com 3、paloaltonetworks.com 2、checkpoint.com 2、sentinelone.com 2、proofpoint.com 2、grayswan.ai 2、noma.security 2；hex.pm 1、perplexity.ai 1、status.perplexity.com 1、status.pipedream.com 1（事故复盘与状态页，最硬的一手）；saviynt.com、snyk.io、tenable.com、fortinet.com、redhat.com、a10networks.com、blogs.cisco.com、catonetworks.com、cloud.google.com、zscaler.com、ir.zscaler.com、newsroom.servicenow.com、blog.7ai.com、osler.com 各 1（融资/并购公告、法务解读、公司新闻室）。
+
+**监管、政策与标准**：cac.gov.cn 4（网信办，中国 AI 合规原始口径）、digital-strategy.ec.europa.eu 3、ec.europa.eu 2（AI 法案、CRA 细则）、whitehouse.gov 2（行政令、ONCD 口径）、cnciipa.com 2（行业联盟站，登公安与国标类新规原文与解读）、labs.cloudsecurityalliance.org 2、gartner.com 2（预测，引用要注明不是事实）、nist.gov 1、csrc.nist.gov 1、enisa.europa.eu 1、euvd.enisa.europa.eu 1、cisa.gov 1、nsa.gov 1、ic3.gov 1、ncsc.gov.uk 1、gov.cn 1、npc.gov.cn 1。
+
+**漏洞与代码库**：github.com 4（release 说明和 Security Advisory，很多漏洞没 CVE 编号只能看这里）、cve.org 1、vulncheck.com 1、bughunters.google.com 1、apiiro.com 1。
+
+**权威与行业媒体**：securityweek.com **57**（全库第一信源，融资/并购/政策/事件都覆盖，转载少、日期准，最适合当「今天有没有这事」的索引）、bleepingcomputer.com 3、cnbc.com 3、thehackernews.com 2（核对时优先找它引用的原始报告）、siliconangle.com 2、stdaily.com 2（科技日报，中国官方科技口径）、infosecurity-magazine.com 1、helpnetsecurity.com 1、fortune.com 1、thenextweb.com 1、japantimes.co.jp 1、zaobao.com.sg 1（联合早报，东南亚/中国政策）、ithome.com 1、cls.cn 1、news.southcn.com 1、tech.cnr.cn 1、legal.gmw.cn 1（中文报道只当线索，回查原文）。
+
+**融资媒体与公告分发**：prnewswire.com 10（一手新闻稿，金额投资方最全，但注意「公司自报」）、news.pedaily.cn 6、vc.pedaily.cn 5（投资界，中国融资最全，回查公司公告）、calcalistech.com 6（以色列安全公司几乎都在这里首发：Kora、QIZ、Kritt）、globenewswire.com 4、eu.36kr.com 4、163.com 3、finance.sina.com.cn 3、businesswire.com 2、news.qq.com 2、gunder.com 2（投资方/公关代理发的客户融资稿）、techcrunch.com 1、streetinsider.com 1、chinaventure.com.cn 1、einpresswire.com 1。
+
+**中文行业媒体与长尾**：secrss.com、anquan419.com、qianxin.com、leadsec.com.cn、cyberserval.cn、ijiwei.com、chaincatcher.com、geiqia.com、startup.aliyun.com、eagleyun.com、theaiinsider.tech、insidersfeed.com、runtimewire.com、research.etr.ai、newsroom.ibm.com、research.ibm.com、blogs.microsoft.com、microsoft.com、simonwillison.net 等；剩下 **103 个域名各只出现 1 次**（公司官网、地方媒体、垂直博客），碰到就用，不作常规信源。
+
+**需要排掉的二手翻炒站**：
+
+| 站点 | 情况 | 怎么判 |
+|---|---|---|
+| `vestinger.com` | 2026-12-08 一天三条全是旧闻：MIND 7,200 万美元 B 轮（实际 2026-09-18）、Cyera 6 亿/120 亿估值（2026-09-22）、Daylight 8,000 万美元 B 轮（2026-11-12）。库里 0 条，正是排掉的结果 | 拿标题去搜原始日期 |
+| `aimaoxian.com` | 首跑就发现两篇假「中国新规」，疑似 AI 编造。库里 0 条 | 查不到官方原文就不收 |
+| 各类中文内容站 | 会把 1–3 个月前的并购/融资换标题重发 | 原文早于 48 小时窗口就不收 |
+
+判断只有一条：**别信页面上的日期，拿标题去搜原始发布日**。超出 48 小时窗口、或官方站点查不到对应公告，一律不收；转载站只用来找线索，入库的是它引用的那一手链接。
+
+补充：计划里点名过的 `nvd.nist.gov`、`govinfosecurity.com`、`dart.fss.or.kr`、`nhncloud.com`、`bauer-kahan.asmdc.org`、`scmp.com` 目前库里外链数都是 **0**——要么被后来的清理换掉了，要么从没入库。找源时可以用，别以为已经收录。
+
+## 9. 硬口径
+
+1. **只收资讯类**：不做线下活动、沙龙、会议推荐、课程广告。
+2. **投融资只进 deals**：融资/并购新闻不在 signals 重复出现。
+3. **安全事件和日常新闻统一标 `新闻`**：不新造「事件」标签（原名就叫「事件」，2026-12-07 改的）。
+4. **标签平级**：政策 / 研究 / 新闻 / 观点 + 行业术语，不做折叠层级。
+5. **更新至 = 库内最新条目日期**，不硬凑当天。
+6. **金额不预换算**：JSON 存原币种，页面按 `USD_TO_RMB = 7.25` 折算，改汇率只改这一个常量。
+7. **每条必须有一手出处**：`https://` 直链、实测 200（反爬 403 例外，见接手文档）。
+8. **事实与研判分开**：`claim` 是原文，`impact` 是判断，页面上必须标出来。
+
+## 10. 现状快照（2026-12-08 21:15 核过）
+
+| 项 | 值 |
+|---|---|
+| 投融资 | 175 笔（2025 年 73 + 2026 年 102），强对标 20，国内 30 |
+| 行业动态 | 89 条（2025 年 31 + 2026 年 58）；政策 26 / 研究 24 / 新闻 26 / 观点 13 |
+| 行业术语 | 56 条 / 6 组 / 34 条高频 |
+| 已注册模块 | 2（`me-v1`、`ai-v2`，都是 2026-12-05） |
+| 外链 | 294 条 / 263 个唯一 URL / 143 个域名 |
+| 构建输出 | `deals 175 / signals 89 / terms 56 / modules 2`，cover `2025-01 → 2026-12` |
+| 页面 | 536,589 字节，MD5 `e6cfb701cb2f31b2fdcf68e381550d3d` |
+| 线上 | HTTP 200，字节与 MD5 与本地一致 |
+| 仓库最新 commit | `7da4bf2`（2026-12-08 00:12Z，「来源链接把一手原文排前面」） |
+
+## 11. 还开着的事
+
+- **小程序同步停了**：App 内小程序 `5482cc4d-0ebf-4054-aea1-4c3dc4d1c5ce` 有 100 条不同外链上限，停在 2026-12-06 那一版，下线还是精简等他定。网页版不受限。
+- **待补录 4 笔融资**：Corma（约 1.25 亿美元 A 轮）、Hardshell（500 万美元种子）、Cloudflare 收购 Varlock、来源存疑的 Glow。
+- **待补录 3 条情报**：Atos ARTEX 拉美报告、NYT 报道中国关联黑客攻 CIA 非密系统/NCIC/农业部、Bloomberg 报道欧盟拟查 OpenAI/Anthropic。
+- **Cloudflare 的 Always Use HTTPS 没开**：`http://` 仍直接 200 不跳，发链接统一用 `https://`。
+
+维护操作、踩坑记录、验证清单见 `research/HANDOVER.md`。

@@ -1,0 +1,187 @@
+# 接手文档 · AI 安全 2025–2026 投融资与战略动态
+
+写给下一个接手的 AI。这份不是介绍，是交接单：怎么跑、哪里会炸、哪些东西动了会出事。项目全貌见 `research/PROJECT.md`，本文只讲「怎么干活」。
+
+流水线一句话：**改 JSON → 跑 `build_page.py` → 复制到部署仓 → 推 main + gh-pages → 等 Pages built → curl 对字节**。没有别的魔法。
+
+## 0. 三十秒版
+
+- 线上：<https://ai.neomingze.ccwu.cc/>，纯静态单文件，536,589 字节，MD5 `e6cfb701cb2f31b2fdcf68e381550d3d`（2026-12-08 21:15）
+- 数据：`research/` 下四份 deals/signals JSON（175 / 89）+ 术语（56）+ `modules/*.html`（2 个已注册）
+- 构建：`python3 research/build_page.py`，输出统计行必须等于 `deals 175 | signals 89 | terms 56 | modules 2`
+- 部署仓：`/workspace/.deploy-gh-pages`，远端 `mglongbest4-ui/ai-security-radar-2026`，最新 commit `7da4bf2`
+- 每日 08:00 自动跑：`scheduled-actions/📡-每日更新-ai-安全雷达站/`，别手动改它的 schedule
+
+## 1. 五分钟上手
+
+```bash
+cd /workspace
+python3 research/build_page.py /tmp/t.html    # 先试跑，不覆盖正式页面
+python3 research/build_page.py               # 确认没问题再写正式文件
+```
+
+期望输出（2026-12-08 实测）：
+
+```
+written: research/ai-security-2026.html | html bytes: 536589 | deals: 175 | signals: 89 | terms: 56 | modules: 2 | cover: 2025-01 → 2026-12 | years: 2025–2026
+```
+
+对着四件事看：
+
+1. `deals 175 / signals 89 / terms 56` 是否等于 JSON 实际条数；
+2. `modules 2` 是否等于 `build_page.py` 里 `MODULES` 的条数；
+3. `cover` 是否为 `2025-01 → 2026-12`（随最新条目日期变）；
+4. 有没有抛 `未替换的占位符: __XXX__`——抛了就是模板或脚本被改坏，别往下走。
+
+想看条数自己数一遍：
+
+```bash
+python3 -c "import json;f=lambda p:json.load(open('research/'+p,encoding='utf-8'));print(len(f('ai-security-2025-deals.json'))+len(f('ai-security-2026-deals.json')),len(f('ai-security-2025-signals.json'))+len(f('ai-security-2026-signals.json')),len(f('ai-security-glossary.json')['terms']))"
+```
+
+条数对得上才碰部署。对不上先查是不是少读了一份 JSON，或 `MODULES` 里新加的版本没放正文文件。
+
+## 2. 目录地图
+
+| 路径 | 是什么 | 能不能改 |
+|---|---|---|
+| `research/ai-security-2025-deals.json`、`-2026-deals.json` | 投融资/并购，纯数组 | 可以，只追加 |
+| `research/ai-security-2025-signals.json`、`-2026-signals.json` | 行业动态，纯数组 | 可以，只追加 |
+| `research/ai-security-glossary.json` | 术语库，`meta` + `categories` + `terms` | 可以，字段名固定 |
+| `research/modules/*.html` | 「我的情况」「AI 分析」正文片段 | 可以，只加不删 |
+| `research/template_v2.html` | 4,126 行 v2 UI 模板，用户自己改过 | **只读**，见第 3 节 |
+| `research/build_page.py` | 162 行构建脚本 | 只在加模块时动 `MODULES` |
+| `research/ai-security-2026.html` | 构建产物，536,589 字节 | 只由脚本生成，不手改 |
+| `.deploy-gh-pages/` | 部署仓 clone（`index.html`、`CNAME`、`.nojekyll`、`research/*.md`） | 只放产物，提交前看清 diff |
+| `scheduled-actions/📡-每日更新-ai-安全雷达站/` | 每日任务定义 `action.md` | 改之前先问 |
+| `research/modules/ai-analysis-2026-12-05-v1.html`、`-v2.html` | 早期版本，**未注册、不上线** | 别删别当现役 |
+
+提醒：目录里 4 个模块文件只有 2 个被 `MODULES` 引用（`me-2026-12-05-v1.html`、`ai-analysis-2026-12-05.html`）。判断哪份上线只看注册表，不要看文件名里的 v1/v2。
+
+## 3. 绝对不能碰的
+
+1. **模板里的数字和日期**：`template_v2.html` 只放占位符和 JS 逻辑，首页的「更新至」「N 家强对标」「N 条术语」「披露资本」全是现算。往模板里写死任何统计数字，第二天自动更新就露馅。
+2. **手机端胶囊不要横滑**：筛选栏（顶部标签、轮次/年份/动态类型/术语分组）在手机宽度必须 `flex-wrap` 紧凑换行、滑块隐藏。**不要把 `overflow-x: auto` 加回这些容器**——龙哥明确说过不要左右滑动。
+3. **不要预先换算金额**：JSON 的 `amount` 照原文（美元、人民币、`未披露`），换算只在页面里按 `USD_TO_RMB = 7.25` 做。改汇率只改模板里那一个常量。
+4. **不要改术语字段名**：`id / term / en / cat / hot / plain / use / src`，转换是构建脚本的活。改字段名 = 术语页整块空白。
+5. **不要重写渲染逻辑来加一期版本**：加版本 = `MODULES` 加一行 + 放一个 HTML 文件，够了。
+6. **不要往 `gh-pages` 推文档或源码**：那个分支只放 `index.html`、`CNAME`、`.nojekyll`，多任何文件都会触发站点重建甚至 404。
+7. **不要用 `git add -A` 推部署仓**：只 `git add index.html`（或明确点名文件），避免把临时页面、测试产物带上线。
+
+## 4. 日常操作手册
+
+### A. 加一条行业动态
+
+1. 用 `web_fetch` 打开候选原文，确认**发布日期在 48 小时内**、正文能读到、链接是 `https://`。
+2. 和四份 JSON 的 `title`、`company`、`source_url` 比对去重（同一事件换个说法也算重复）。
+3. 往 `research/ai-security-2026-signals.json` **数组开头**插一条（页面对 `date` 排序，位置不影响，但开头好读）：
+
+```json
+{"id":"s0xx","date":"2026-12-08","type":"新闻","title":"一句话把事说完",
+ "org":"机构（可带背景括注）","claim":"原文说了什么，只写事实，不掺判断",
+ "impact":"对做政企/AI 安全怎么用，是判断","is_analysis":true,
+ "source_url":"https://…一手链接","source_urls":["https://…第二出处"],"confidence":"verified"}
+```
+
+`type` 只能 `政策` / `研究` / `新闻` / `观点`；安全事件一律 `新闻`。没有一手正文就写 `"confidence":"reported"`，别硬标 `verified`。
+
+### B. 加一笔投融资
+
+往 `research/ai-security-2026-deals.json` 插一条，最少这些字段：
+
+```json
+{"id":"d0xx","date":"2026-12-08","company":"公司名","country":"美国","region":"美国",
+ "round":"A轮","amount":"US$40M","amount_usd_m":40,"valuation":"未披露",
+ "investors":["某某（领投）"],"one_liner":"一句话是什么",
+ "description":"做了什么、怎么卖、客户是谁","team":"团队背景",
+ "source_url":"https://…","confidence":"verified"}
+```
+
+`amount` 用原币种原文；人民币金额也要填 `amount_usd_m`（按当天口径折算），否则进不了合计。投融资**只进 deals**，不要在 signals 里再写一条。
+
+### C. 加术语
+
+1. 从当天新条目里挑真正会被客户问到的词，先和 `glossary.json` 的 `term`、`en` 去重。
+2. 追加到 `terms`：`cat` 必须用已有分组 id（`attack / offense / product / identity / aisec / gov`）；`plain` 说「是什么」，`use` 说「对政企/AI 安全有啥用」，各 1–2 句大白话；`src` 要实测 200。
+3. 同时把 `meta.count` 改成实际条数（`meta.updated` 改成当天）。这两项不参与页面统计，但对外文档会引用。
+
+### D. 加一期「我的情况 / AI 分析」
+
+1. 正文写进 `research/modules/me-2026-12-08.html`（或 `ai-analysis-2026-12-08.html`），用片段格式：`<h3 class="sec"><span class="idx">01</span>标题</h3>` + 段落，不要 `<html>/<body>`。
+2. 在 `build_page.py` 的 `MODULES` 加一行：`{"id":"me-v2","tab":"me","date":"2026-12-08","version":"","title":"2026-12-08 现状","kicker":"…","summary":"…","file":"research/modules/me-2026-12-08.html"}`。
+3. 日期新的自动排最上、成为「最新版」；`id` 里带版本号但页面不显示版本对比，旧版保留。
+
+## 5. 构建 → 部署 → 验证
+
+```bash
+cd /workspace
+python3 research/build_page.py                                     # 统计行对账
+grep -c '__' research/ai-security-2026.html                        # 必须是 0
+cp research/ai-security-2026.html .deploy-gh-pages/index.html
+cd .deploy-gh-pages
+git status --short                                                 # 只该有 index.html
+git add index.html && git commit -m "每日更新 2026-12-09：…"
+git fetch origin && git status -sb                                 # 确认没落后远端
+git push origin main && git push origin main:gh-pages
+gh api repos/mglongbest4-ui/ai-security-radar-2026/pages --jq '.status'   # 轮询到 built
+curl -sL https://ai.neomingze.ccwu.cc/ -o /tmp/live.html -w '%{http_code} %{size_download}\n'
+md5sum /tmp/live.html research/ai-security-2026.html
+```
+
+- Pages `errored`：先查 `CNAME`、`.nojekyll` 还在不在，再看 `index.html` 是否为空。
+- 字节/MD5 不一致：等 1–2 分钟重测（CDN 回旧缓存），别立刻重推。
+- 推完 `git pull --rebase` 再干活，避免把龙哥手动推的改动冲掉；**永远不要 `push --force`**。
+
+## 6. 踩过的坑（现象 → 正确做法）
+
+1. **中文站把旧闻翻炒成新闻**：2026-12-08 一天排掉 6 条——CrowdStrike 收购 Fiddler（US$400M）/Dreadnode（US$95M）实为 11-03；Cyera 4 亿实为 09-22；公安部三所「智信」实为 10-28；Salt Security「MCP OAuth 一键接管」原文 12-01；DoorDash「AI 工具攻破」12-03/04；Afwind 收 Agis US$30M 原文 9-23。**做法：拿标题搜原始发布日，超 48 小时不入库**，别信页面日期。
+2. **`perplexity.ai`、`techcrunch.com` 对 curl 返回 403**：反爬，不是死链。用浏览器打开正文确认可读即可收录；拿不准就换一手公告当 `source_url`，把 403 链接放 `source_urls`。
+3. **术语 JSON 被改结构**：曾有人把 `cat` 改成嵌套分类，页面术语整块空白。**做法：保持 `id/term/en/cat/hot/plain/use/src`，转换交给 `glossary_for_page()`**。
+4. **新模块不显示**：九成是没在 `MODULES` 注册，或 `file` 路径写错。构建不会报错，只是列表里没它——看统计行的 `modules` 数。
+5. **小程序外链上限**：App 内小程序 `5482cc4d-0ebf-4054-aea1-4c3dc4d1c5ce` 限制 100 条不同外链，已停在 2026-12-06 那一版。网页版全量收录不受影响；要不要下线或精简，**等龙哥定**，别自行改。
+6. **用户自己改 UI 后会发回新 HTML**：不能直接把他的文件当模板上线，否则每天 08:00 会用旧模板覆盖。**做法：把新 UI 的结构、CSS、交互合进 `template_v2.html`，数据仍走占位符**，然后核对条数、外链、JS 引用元素一个不少。
+7. **首页几处日期/数字曾被写死**：他在 2026-12-08 的改版里有几处是硬编码，已改成现算。**做法：凡是统计值都必须来自数据变量**，别在 HTML 里写「175」「53」这种数字。
+8. **`⌘K` 搜索曾不重置「★ 强对标」筛选**：在强对标筛选下点开一条非强对标项目，列表被筛住、详情打不开。修复逻辑在 `renderCmdResults` 跳转前清空全部筛选，别回退。
+9. **Google Fonts 直连国内首屏可能卡**：模板引了外链字体，弱网下首屏闪一下。改成本地字体会更快，但属改版范畴，先问他。
+10. **他名下另有一个公开仓库，曾把 `.env` 带进 git 历史**：处置状态需向他本人确认，接手者不要自行处理，也不要写进任何公开文档、报告或提交信息。
+
+## 7. 验证清单（每次上线前勾一遍）
+
+- [ ] `python3 research/build_page.py` 统计行 = JSON 实际条数（deals / signals / terms / modules）
+- [ ] 四份主数据能被 `json.load` 解析，无尾逗号、无 BOM
+- [ ] 生成的 HTML 里 `grep -c '__'` = 0（无残留占位符）
+- [ ] 内嵌四块 JSON（DEALS / SIGNALS / MODULES / GLOSSARY）都能在浏览器控制台 parse
+- [ ] 新增条目在页面上能展开，三段（事实 / 研判 / 出处）齐全，外链能点开
+- [ ] 首页「更新至」= 库内最新条目日期，没有硬凑当天
+- [ ] `gh api …/pages` 为 `built`，`curl` HTTP 200、字节与 MD5 与本地一致
+- [ ] `git status` 里只有该提交的文件，没有临时页面、日志、备份
+
+## 8. 交接边界
+
+推 GitHub、改定时任务、动他的账号，都是要动他东西的动作。按他选的「仅在需要时询问」：**可以准备到只差点一下，但要他点头才做**。
+
+- 可以直接做：读数据、写 JSON、跑构建、查原文、核对线上、写文档草稿。
+- 要先问：推 `main` / `gh-pages`、改 `action.md` 或 schedule、改模板样式、删条目、动小程序。
+- 花钱、打电话、登他账号：一律先问，准备好方案和风险再说。
+- 他改 UI、发文件过来时：先核对数据一条不丢、外链一条不少，再合进模板；别抢着替他改样式。
+
+## 9. 口径小词典
+
+| 词 | 意思 |
+|---|---|
+| 强对标（★） | `benchmark: true`，对标我们某一阶段、能抄动作的案例，目前 20 家 |
+| 披露总额 | 只累加有 `amount_usd_m` 的 155 笔 → US$65,988.8M ≈ 4,784 亿元，不是赛道规模 |
+| `verified` / `reported` | 打开过原文正文 / 只有媒体转述 |
+| `is_analysis` | `impact` 是研判不是事实；89 条全 `true` |
+| 「更新至」 | 全库最新条目日期（今天 2026.12.07），不是构建日期 |
+| 平级标签 | 政策 / 研究 / 新闻 / 观点 / 行业术语同层级切换，不是上下级折叠 |
+| 未披露 | 金额或估值没有公开数字，写 `未披露`，不要留空、不要估 |
+
+## 10. 还没定的事（别自作主张）
+
+- 小程序下线还是精简（100 条外链上限，停在 2026-12-06）。
+- 待补录 4 笔融资：Corma 约 1.25 亿美元 A 轮、Hardshell 500 万美元种子、Cloudflare 收购 Varlock、来源存疑的 Glow。
+- 待补录 3 条情报：Atos ARTEX 拉美报告、NYT 中国关联黑客攻 CIA 非密系统/NCIC/农业部、Bloomberg 欧盟拟查 OpenAI/Anthropic。
+- Cloudflare 的 Always Use HTTPS 没开，`http://` 仍返回 200；发链接统一 `https://`。
+
+摸不准就去看 `research/PROJECT.md` 的栏目与字段说明；还摸不准，把现状、证据和两个备选方案一起交给主智能体，让龙哥拍板。
