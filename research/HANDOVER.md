@@ -6,10 +6,10 @@
 
 ## 0. 三十秒版
 
-- 线上：<https://ai.neomingze.ccwu.cc/>，纯静态单文件，556,572 字节，MD5 `9a05a3be5d3892363ed50a35afc88bcc`（2026-12-08 22:00）
+- 线上：<https://ai.neomingze.ccwu.cc/>，纯静态单文件，602,717 字节，MD5 `5e930438f74da69756a358cf2ef33479`（2026-12-08 23:38）
 - 数据：`research/` 下四份 deals/signals JSON（175 / 89）+ 术语（56）+ 推送日志 `ai-security-updates.json`（2 期）+ `modules/*.html`（2 个已注册）
 - 构建：`python3 research/build_page.py`，输出统计行必须等于 `deals 175 | signals 89 | terms 56 | modules 2 | updates 2`
-- 部署仓：`/workspace/.deploy-gh-pages`，远端 `mglongbest4-ui/ai-security-radar-2026`，站点产物最新 commit `9445f5f`
+- 部署仓：`/workspace/.deploy-gh-pages`，远端 `mglongbest4-ui/ai-security-radar-2026`，站点产物最新 commit `ec978ed`
 - 每日 08:00 自动跑：`scheduled-actions/📡-每日更新-ai-安全雷达站/`，别手动改它的 schedule
 
 ## 1. 五分钟上手
@@ -23,7 +23,7 @@ python3 research/build_page.py               # 确认没问题再写正式文件
 期望输出（2026-12-08 实测）：
 
 ```
-written: research/ai-security-2026.html | html bytes: 556572 | deals: 175 | signals: 89 | terms: 56 | modules: 2 | updates: 2 | cover: 2025-01 → 2026-12 | years: 2025–2026
+written: research/ai-security-2026.html | html bytes: 602717 | deals: 175 | signals: 89 | terms: 56 | modules: 2 | updates: 2 | cover: 2025-01 → 2026-12 | years: 2025–2026
 ```
 
 对着四件事看：
@@ -50,10 +50,13 @@ python3 -c "import json;f=lambda p:json.load(open('research/'+p,encoding='utf-8'
 | `research/ai-security-glossary.json` | 术语库，`meta` + `categories` + `terms` | 可以，字段名固定 |
 | `research/ai-security-updates.json` | 首页「更新」通知的推送日志，`meta` + `updates`（日期/摘要/id） | 可以，只在最前面追加当天一条 |
 | `research/modules/*.html` | 「我的情况」「AI 分析」正文片段 | 可以，只加不删 |
-| `research/template_v2.html` | 4,595 行 v2 UI 模板，用户自己改过 | **只读**，见第 3 节 |
-| `research/build_page.py` | 199 行构建脚本 | 只在加模块时动 `MODULES` |
-| `research/ai-security-2026.html` | 构建产物，559,072 字节 | 只由脚本生成，不手改 |
-| `.deploy-gh-pages/` | 部署仓 clone（`index.html`、`CNAME`、`.nojekyll`、`research/*.md`） | 只放产物，提交前看清 diff |
+| `research/template_v2.html` | 4,690 行 v2 UI 模板，用户自己改过 | **只读**，见第 3 节 |
+| `research/build_page.py` | 216 行构建脚本 | 只在加模块时动 `MODULES` |
+| `research/make_icons.py` | 92 行图标脚本，从红盾原图出全套尺寸 | 换 logo 时改源图再跑它 |
+| `research/assets/` | 红盾源图与网页用图（`shield-logo-alt.png` 源图、`shield-logo.png` 1024、`shield-emblem.webp` 512 首页徽章、`shield-crest.webp` 128 左上角） | 可以，换图先换 `shield-logo-alt.png` |
+| `research/preview/` | 各尺寸实测截图（390×700 / 390×844 / 1440×900，暗夜与瓷白） | 可以，每次改 UI 后重拍 |
+| `research/ai-security-2026.html` | 构建产物，602,717 字节 | 只由脚本生成，不手改 |
+| `.deploy-gh-pages/` | 部署仓 clone（`index.html`、`apple-touch-icon.png`、`icon-192/512.png`、`favicon.png`、`manifest.webmanifest`、`CNAME`、`.nojekyll`、`research/*.md`） | 只放产物，提交前看清 diff |
 | `scheduled-actions/📡-每日更新-ai-安全雷达站/` | 每日任务定义 `action.md` | 改之前先问 |
 | `research/modules/ai-analysis-2026-12-05-v1.html`、`-v2.html` | 早期版本，**未注册、不上线** | 别删别当现役 |
 
@@ -134,7 +137,7 @@ python3 research/build_page.py                                     # 统计行�
 grep -c '__' research/ai-security-2026.html                        # 必须是 0
 cp research/ai-security-2026.html .deploy-gh-pages/index.html
 cd .deploy-gh-pages
-git status --short                                                 # 只该有 index.html
+git status --short                                                 # 平时只该有 index.html
 git add index.html && git commit -m "每日更新 2026-12-09：…"
 git fetch origin && git status -sb                                 # 确认没落后远端
 git push origin main && git push origin main:gh-pages
@@ -157,6 +160,8 @@ md5sum /tmp/live.html research/ai-security-2026.html
 6. **用户自己改 UI 后会发回新 HTML**：不能直接把他的文件当模板上线，否则每天 08:00 会用旧模板覆盖。**做法：把新 UI 的结构、CSS、交互合进 `template_v2.html`，数据仍走占位符**，然后核对条数、外链、JS 引用元素一个不少。
 7. **首页几处日期/数字曾被写死**：他在 2026-12-08 的改版里有几处是硬编码，已改成现算。**做法：凡是统计值都必须来自数据变量**，别在 HTML 里写「175」「53」这种数字。
 8. **`⌘K` 搜索曾不重置「★ 强对标」筛选**：在强对标筛选下点开一条非强对标项目，列表被筛住、详情打不开。修复逻辑在 `renderCmdResults` 跳转前清空全部筛选，别回退。
+9. **iPhone 桌面图标不生效**：iOS 只认 `href` 指向**真实 PNG 文件路径**的 `<link rel="apple-touch-icon" sizes="180x180">`（data URI、webp、SVG 都不行），而且必须 180×180、**不透明、不预切圆角**（iOS 自己用 squircle 裁，预切会在四角留黑边）。页面上展示的徽章才是 base64 webp 内联；图标文件必须随 `index.html` 一起待在部署仓根目录，否则「添加到主屏幕」会回退成网页缩略图。改完用 `curl -sI https://ai.neomingze.ccwu.cc/apple-touch-icon.png` 看 `200 + image/png`。
+10. **换红盾图的正确顺序**：`research/assets/shield-logo-alt.png` 换图 → `python3 research/make_icons.py`（自动裁中心 1000px、出 180/192/512/64 与两张内联 webp、写 manifest）→ `python3 research/build_page.py` → 把 `index.html` 和五个图标文件一起提交推送。只换其中一步会出现「首页是新盾、桌面图标还是旧盾」。
 9. **Google Fonts 直连国内首屏可能卡**：模板引了外链字体，弱网下首屏闪一下。改成本地字体会更快，但属改版范畴，先问他。
 10. **手机首页一屏全显（2026-12-08 晚定）**：首页删掉了大标题和导语；≤620px 卡片改 2×2、`pc-desc` / 右下箭头 / 页脚在手机端隐藏，统计条 2×2（`.m-k` 上、`.m-v` 下，每行 `white-space: nowrap`，否则「披露资本 4,784 亿元」会折字）。目标：iPhone 390×700 首屏看完四张卡（现有实测四卡底边 610px）。**别把这些样式改回单列或把长描述塞回手机端**，改完拿 390×700 量一次 `getBoundingClientRect().bottom`。
 11. **他名下另有一个公开仓库，曾把 `.env` 带进 git 历史**：处置状态需向他本人确认，接手者不要自行处理，也不要写进任何公开文档、报告或提交信息。

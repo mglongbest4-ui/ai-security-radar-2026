@@ -27,7 +27,9 @@
 
 ## 3. 页面结构
 
-**首页（门户）**：站名「网安战略情报」（`<title>`、左上角品牌、`apple-mobile-web-app-title` 统一为此名；2026-12-08 晚由「AI 安全战略情报库」改名）。首页**不放大标题和导语**，从上到下只有：左上角品牌 + 右上「更新 / 全局检索 / 主题」三个按钮、`EXECUTIVE ARCHIVE · 更新至 …` 胶囊、4 项统计条、四块液态玻璃卡片（投融资图谱 / 行业动态与术语 / 我的情况 / AI 分析建议）。桌面端四卡一排，手机端（≤620px）改 **2×2 超紧凑**：卡内只留图标 + `ZONE 0X` + 数量徽章 + 标题 + 一行关键数据（长描述 `pc-desc` 与右下箭头在手机端隐藏、页脚隐藏），**iPhone 390×700 一打开就能看到全部四块，不用下滑**。右上还有「更新」通知按钮：有当天新增没看过时亮红点角标（`+13`），点开是收件箱式推送日志——第一层只列日期（每天一条卡片，标明几条动态 / 几笔融资 / 几个术语），点某一天才展开当天明细，每条都能直达对应板块的详情或术语卡；看过最新一天就写进 localStorage（键 `aisec_updates_read`），红点消退，下一期有新日期再亮。手机端三个按钮收成一行、不横滑。统计条全由数据现算：核心收录 **264 条**（175+89）、披露资本 **约 4,784 亿元（$66.0B）**（只算填了金额的 155 笔）、中国项目 **30 笔**、强对标 **20 家**、「更新至 **2026.12.07**」（取全库最新条目日期，没有 12-08 的合格一手条目就不硬凑）。
+**首页（门户）**：站名「网安战略情报」（`<title>`、左上角品牌、`apple-mobile-web-app-title` 统一为此名；2026-12-08 晚由「AI 安全战略情报库」改名）。首页**不放大标题和导语**，从上到下只有：左上角品牌 + 右上「更新 / 全局检索 / 主题」三个按钮、**中间那枚红盾徽章**（就是 iPhone 桌面图标本身，圆形裁切 + 暗红辉光）、`EXECUTIVE ARCHIVE · 更新至 …` 胶囊、4 项统计条、四块液态玻璃卡片（投融资图谱 / 行业动态与术语 / 我的情况 / AI 分析建议）、**收底口号「铁血丹心，AI 护国」**（衬线字标 + 金红渐变 + 两侧细线，瓷白模式下改成深红金渐变保证对比度）。桌面端四卡一排，手机端（≤620px）改 **2×2 超紧凑**：卡内只留图标 + `ZONE 0X` + 数量徽章 + 标题 + 一行关键数据（长描述 `pc-desc` 与右下箭头在手机端隐藏、页脚隐藏），红盾缩到 82px，**iPhone 390×700 一打开就能看到红盾 + 四块卡 + 口号全部，不用下滑**（2026-12-08 23:38 实测：内容底边 681px / 视口 700px，横向 `scrollWidth` 390 = 视口宽，无溢出）。右上还有「更新」通知按钮：有当天新增没看过时亮红点角标（`+13`），点开是收件箱式推送日志——第一层只列日期（每天一条卡片，标明几条动态 / 几笔融资 / 几个术语），点某一天才展开当天明细，每条都能直达对应板块的详情或术语卡；看过最新一天就写进 localStorage（键 `aisec_updates_read`），红点消退，下一期有新日期再亮。手机端三个按钮收成一行、不横滑。统计条全由数据现算：核心收录 **264 条**（175+89）、披露资本 **约 4,784 亿元（$66.0B）**（只算填了金额的 155 笔）、中国项目 **30 笔**、强对标 **20 家**、「更新至 **2026.12.07**」（取全库最新条目日期，没有 12-08 的合格一手条目就不硬凑）。
+
+**红盾图标资源**（2026-12-08 23:00 那一版加）：原图 `research/assets/shield-logo-alt.png`（1254×1254，AI 生成并人工核过：无水印、无文字、盾牌居中），`research/make_icons.py` 从它裁中心 1000px 出全套——部署仓里的 `apple-touch-icon.png`（180）、`icon-192.png`、`icon-512.png`、`favicon.png`（64）、`manifest.webmanifest`（`name`/`short_name` = 网安战略情报，`display` standalone，底色 `#090608`）；网页里用的是 `research/assets/shield-emblem.webp`（512）与 `shield-crest.webp`（128），由 `build_page.py` 转成 base64 data URI 内联进单文件（`__SHIELD_EMBLEM__` / `__SHIELD_CREST__`），所以离线打开也有图、不多发请求。换图只要换 `shield-logo-alt.png` 再跑 `python3 research/make_icons.py`，然后重新构建。图标**不预切圆角**（iOS 自己用 squircle 裁，预切会留黑角）。
 
 **投融资（ZONE 01）**：175 笔按日期倒序，左列表右详情，桌面端 ↑/↓ 切换。二级筛选 `全部项目 175 / ★ 强对标 20 / 国内项目 30 / 海外项目 145`，另有轮次、年份筛选和搜索。轮次分布：A 轮 60、并购 31、种子 25、B 轮 22、C 轮及以后 17、战略投资 12、天使 7、种子轮 1（「种子」与「种子轮」两种写法并存，合计 175）。地区（`region`）：美国 73、以色列 41、中国 30、欧洲 12、以色列/美国 7、英国 4、其他 3 等。金额显示为人民币为主、括号备注原美元（`约 1.45 亿元（US$20M）`），本来就是人民币的原样显示。详情固定几块：一句话是什么、做了什么、团队、投资方、金额/估值、出处；打了 ★ 的多一栏「强对标战略定位」。
 
@@ -129,19 +131,20 @@
 ## 5. 构建链路
 
 ```
-research/template_v2.html (4,534 行，v2 UI，只放占位符)
+research/template_v2.html (4,690 行，v2 UI，只放占位符)
   + 四份 deals/signals JSON (175 + 89) + glossary.json (56)
   + updates.json (2 期推送) + modules/*.html (2 个已注册)
+  + assets/shield-emblem.webp + assets/shield-crest.webp（红盾内联图）
         ↓  python3 research/build_page.py
-research/ai-security-2026.html  (单文件，556,572 字节)
+research/ai-security-2026.html  (单文件，602,717 字节)
 ```
 
-`build_page.py`（199 行）干八件事：① 合并四份主数据、按 `date` 倒序；② 算覆盖区间 `2025-01` → `2026-12` 和 `YEARS` = `2025–2026`；③ 把术语扁平 `terms[].cat` 转成 `categories[].terms` 并算总数（每条带上 `id`，供通知面板跳转）；④ 从 `MODULES` 注册表生成模块列表、默认打开哪一版、每个模块的 `<template>` 片段；⑤ 读 `ai-security-updates.json`，校验里面的 id 真实存在、按日期倒序、缺了就告警并过滤；⑥ 替换 8 个占位符 `__DEALS_JSON__`、`__SIGNALS_JSON__`、`__MODULES_JSON__`、`__GLOSSARY_JSON__`、`__UPDATES_JSON__`、`__MODULE_TEMPLATES__`、`__DEFAULT_MODULES__`、`__YEARS__`（模板里出现 3 次）；⑦ **保护**：替换完再查一遍，只要还剩一个 `__XXX__` 就 `SystemExit` 报错退出，不产出半成品；⑧ 打印统计行对账。
+`build_page.py`（216 行）干九件事：① 合并四份主数据、按 `date` 倒序；② 算覆盖区间 `2025-01` → `2026-12` 和 `YEARS` = `2025–2026`；③ 把术语扁平 `terms[].cat` 转成 `categories[].terms` 并算总数（每条带上 `id`，供通知面板跳转）；④ 从 `MODULES` 注册表生成模块列表、默认打开哪一版、每个模块的 `<template>` 片段；⑤ 读 `ai-security-updates.json`，校验里面的 id 真实存在、按日期倒序、缺了就告警并过滤；⑥ 把两张红盾 webp 读成 base64 data URI；⑦ 替换 10 个占位符 `__DEALS_JSON__`、`__SIGNALS_JSON__`、`__MODULES_JSON__`、`__GLOSSARY_JSON__`、`__UPDATES_JSON__`、`__MODULE_TEMPLATES__`、`__DEFAULT_MODULES__`、`__SHIELD_EMBLEM__`、`__SHIELD_CREST__`、`__YEARS__`（模板里出现 3 次）；⑧ **保护**：替换完再查一遍，只要还剩一个 `__XXX__` 就 `SystemExit` 报错退出，不产出半成品；⑨ 打印统计行对账。
 
 现在的统计行：
 
 ```
-written: research/ai-security-2026.html | html bytes: 556572 | deals: 175 | signals: 89 | terms: 56 | modules: 2 | updates: 2 | cover: 2025-01 → 2026-12 | years: 2025–2026
+written: research/ai-security-2026.html | html bytes: 602717 | deals: 175 | signals: 89 | terms: 56 | modules: 2 | updates: 2 | cover: 2025-01 → 2026-12 | years: 2025–2026
 ```
 
 首页的「更新至」「N 家强对标」「N 条术语」「全库 N 条索引就绪」「COVERAGE」「披露资本」「国内 N 笔」全是 JS 按内嵌数据现算，模板里没有写死的数字。每天只加 JSON、重跑构建，统计自己就对。
@@ -150,7 +153,8 @@ written: research/ai-security-2026.html | html bytes: 556572 | deals: 175 | sign
 
 ```
 python3 research/build_page.py                                   # 1 构建
-cp research/*.html .deploy-gh-pages/index.html                   # 2 放进部署仓
+cp research/ai-security-2026.html .deploy-gh-pages/index.html    # 2 放进部署仓
+# 换红盾图时才需要：python3 research/make_icons.py（同时生成图标与内联图）
 cd .deploy-gh-pages && git add index.html && git commit -m "…"   # 3 提交
 git push origin main && git push origin main:gh-pages            # 4 两条分支一起推
 gh api repos/mglongbest4-ui/ai-security-radar-2026/pages         # 5 轮询到 status: built
@@ -160,7 +164,7 @@ md5sum /tmp/live.html research/ai-security-2026.html
 
 第 5 步通常几十秒就 `built`；`errored` 一般是 `CNAME` 或 `.nojekyll` 被删、或 `index.html` 为空。第 6 步两个 MD5 必须一样、字节数等于本地；不一样多半是 CDN 还在回旧缓存，等一两分钟再测，别急着重推。
 
-当前线上基线（2026-12-08 22:20）：HTTP 200，**559,072 字节**，MD5 `b4536ad2a76c9cacddbf989b434d5ec6`，与本地 `research/ai-security-2026.html` 一致（含首页「更新」通知栏与推送日志）。
+当前线上基线（2026-12-08 23:38）：HTTP 200，**602,717 字节**，MD5 `5e930438f74da69756a358cf2ef33479`，与本地 `research/ai-security-2026.html` 一致（含首页红盾徽章、「铁血丹心，AI 护国」口号、「更新」通知栏与推送日志）。图标资源另行实测：`/apple-touch-icon.png` 36,037 字节 `image/png`、`/icon-192.png` 40,932、`/icon-512.png` 283,192、`/favicon.png` 5,626、`/manifest.webmanifest` `application/manifest+json`，全部 HTTP/2 200。
 
 ## 7. 每日自动更新
 
