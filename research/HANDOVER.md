@@ -137,14 +137,22 @@ python3 research/build_page.py                                     # 统计行�
 grep -c '__' research/ai-security-2026.html                        # 必须是 0
 cp research/ai-security-2026.html .deploy-gh-pages/index.html
 cd .deploy-gh-pages
-git status --short                                                 # 平时只该有 index.html
-git add index.html && git commit -m "每日更新 2026-12-09：…"
 git fetch origin && git status -sb                                 # 确认没落后远端
-git push origin main && git push origin main:gh-pages
+git add index.html && git commit -m "每日更新 2026-12-09：…"
+git push origin main                                               # main 上多一个 README.md，留给仓库首页
+git branch -f gh-site origin/gh-pages                              # gh-pages 只收站点文件
+git checkout gh-site
+git checkout main -- index.html
+git commit -m "每日更新 2026-12-09：…"
+git push origin gh-site:gh-pages
+git checkout main && git branch -D gh-site
 gh api repos/mglongbest4-ui/ai-security-radar-2026/pages --jq '.status'   # 轮询到 built
 curl -sL https://ai.neomingze.ccwu.cc/ -o /tmp/live.html -w '%{http_code} %{size_download}\n'
 md5sum /tmp/live.html research/ai-security-2026.html
 ```
+
+- **不要再 `git push origin main:gh-pages`**：仓库根 `README.md` 只属于 `main`，`gh-pages` 根目录就是网站，一条命令推过去会让线上多出 `/README.md`。推完用 `curl -s -o /dev/null -w '%{http_code}' https://ai.neomingze.ccwu.cc/README.md` 确认是 404。
+- 两边都改 `index.html` 时，`gh-site` 那条分支上的 `git commit` 是拿 `main` 的 index.html 覆盖一版；如果文件没变（与 gh-pages 一致）则无东西可提交，直接跳过 gh-pages 推送即可。
 
 - Pages `errored`：先查 `CNAME`、`.nojekyll` 还在不在，再看 `index.html` 是否为空。
 - 字节/MD5 不一致：等 1–2 分钟重测（CDN 回旧缓存），别立刻重推。
