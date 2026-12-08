@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080506">
-<title>AI 安全战略情报库 · 2025–2026 投融资与行业动态</title>
+<title>网安战略情报 · 2025–2026 投融资与行业动态</title>
+<meta name="apple-mobile-web-app-title" content="网安战略情报">
+<meta name="application-name" content="网安战略情报">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- 字体异步加载：media="print" 让浏览器不把它当首屏阻塞资源，加载完成后 onload 再切回 all。
@@ -694,7 +696,7 @@ html[data-view="workspace"] #view-workspace { display: block; }
   align-items: center;
   text-align: center;
   margin: auto 0;
-  padding: clamp(24px, 5vh, 52px) 0 clamp(22px, 4vh, 42px);
+  padding: clamp(18px, 3.6vh, 38px) 0 clamp(16px, 3vh, 30px);
 }
 
 .edition-pill {
@@ -712,7 +714,7 @@ html[data-view="workspace"] #view-workspace { display: block; }
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--crimson-bright);
-  margin-bottom: 22px;
+  margin-bottom: 18px;
 }
 .edition-dot {
   width: 6px;
@@ -727,35 +729,18 @@ html[data-view="workspace"] #view-workspace { display: block; }
   50%      { opacity: 0.45; transform: scale(0.8); }
 }
 
-.hero-h1 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(28px, 4.9vw, 64px);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
-  color: var(--ink);
-}
-.hero-h1 .nowrap { white-space: nowrap; }
-.hero-h1 .yr {
-  font-family: var(--font-serif-en);
-  font-style: italic;
-  font-weight: 600;
-  background: linear-gradient(135deg, var(--crimson-bright) 0%, var(--crimson) 60%, var(--gold) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  padding: 0 4px;
-}
-
-.hero-lead {
-  margin: 18px auto 0;
-  max-width: 720px;
-  font-size: clamp(14px, 1.3vw, 15.5px);
-  line-height: 1.78;
-  color: var(--ink-2);
-  text-wrap: balance;
+/* 仅供屏幕阅读器 / SEO 的标题（视觉上不占位） */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* Quiet Hairline Metrics Ribbon */
@@ -765,7 +750,7 @@ html[data-view="workspace"] #view-workspace { display: block; }
   justify-content: center;
   flex-wrap: wrap;
   gap: 8px 22px;
-  margin-top: 24px;
+  margin-top: 20px;
   padding: 10px 22px;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
@@ -774,13 +759,16 @@ html[data-view="workspace"] #view-workspace { display: block; }
   color: var(--ink-2);
   font-variant-numeric: tabular-nums;
 }
-.hero-metrics .m-item { display: inline-flex; align-items: baseline; gap: 7px; }
+.hero-metrics .m-item { display: inline-flex; align-items: baseline; gap: 7px; white-space: nowrap; }
+.hero-metrics .m-v { display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap; }
 .hero-metrics .m-val { color: var(--ink); font-weight: 600; font-size: 13px; }
 .hero-metrics .m-val.accent { color: var(--crimson-bright); }
+.hero-metrics .m-unit { font-size: 11.5px; color: var(--ink-2); }
 .hero-metrics .m-note { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .hero-metrics .m-sep { width: 3px; height: 3px; border-radius: 50%; background: var(--crimson-line); }
 
-@media (max-width: 580px) {
+/* 手机端：统计条 2×2，标签在上、数值在下，每行都不许折字 */
+@media (max-width: 620px) {
   .brand-sub { display: none; }
   .home-actions .kbd { display: none; }
   .home-actions { flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
@@ -790,11 +778,22 @@ html[data-view="workspace"] #view-workspace { display: block; }
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     width: 100%;
-    gap: 10px 14px;
-    padding: 12px 14px;
-    text-align: center;
+    gap: 7px 8px;
+    padding: 9px 8px;
+    margin-top: 12px;
   }
-  .hero-metrics .m-item { justify-content: center; }
+  .hero-metrics .m-item {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    min-width: 0;
+  }
+  .hero-metrics .m-k { font-size: 10px; letter-spacing: 0.04em; color: var(--ink-3); }
+  .hero-metrics .m-v { gap: 4px; }
+  .hero-metrics .m-val { font-size: 14px; }
+  .hero-metrics .m-unit { font-size: 10.5px; }
+  .hero-metrics .m-note { font-size: 9px; }
   .hero-metrics .m-sep { display: none; }
 }
 
@@ -835,8 +834,8 @@ html[data-view="workspace"] #view-workspace { display: block; }
   appearance: none;
   text-align: left;
   width: 100%;
-  min-height: 228px;
-  padding: 24px 22px 22px;
+  min-height: 196px;
+  padding: 20px 20px 18px;
   border-radius: var(--r-lg);
   border: 1px solid var(--line-2);
   background: var(--lg-bg);
@@ -957,7 +956,7 @@ html[data-view="workspace"] #view-workspace { display: block; }
   font-variant-numeric: tabular-nums;
 }
 
-.pc-body { margin-top: 24px; flex: 1; }
+.pc-body { margin-top: 16px; flex: 1; }
 .pc-title {
   margin: 0;
   font-family: var(--font-display);
@@ -976,8 +975,8 @@ html[data-view="workspace"] #view-workspace { display: block; }
 }
 
 .pc-foot {
-  margin-top: 22px;
-  padding-top: 13px;
+  margin-top: 16px;
+  padding-top: 11px;
   border-top: 1px solid var(--line);
   display: flex;
   align-items: center;
@@ -1024,6 +1023,61 @@ html[data-view="workspace"] #view-workspace { display: block; }
   color: var(--ink-3);
 }
 .home-foot .mono { font-family: var(--font-mono); font-size: 11px; }
+
+/* ==========================================================================
+   手机首屏（iPhone 390×~700）：顶栏 + 更新 pill + 4 项指标 + 4 个模块卡一屏全显
+   卡片改 2×2 超紧凑：只留 图标 / ZONE / 徒章 / 标题 / 一行关键数据，长描述收起
+   ========================================================================== */
+@media (max-width: 620px) {
+  #view-home { padding: 12px 12px 14px; }
+  .home-top { gap: 8px; }
+  .brand-lockup { gap: 8px; }
+  .brand-crest { width: 28px; height: 28px; border-radius: 8px; }
+  .brand-crest svg { width: 15px; height: 15px; }
+  .brand-title { font-size: 13.5px; letter-spacing: 0.02em; }
+  .home-center { padding: 12px 0 0; }
+  .edition-pill {
+    margin-bottom: 0;
+    padding: 5px 12px;
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    max-width: 100%;
+    white-space: nowrap;
+  }
+  .portal-deck-wrap {
+    margin-top: 14px;
+    padding: 8px;
+    border-radius: calc(var(--r-lg) + 4px);
+  }
+  .portal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .lg-portal-card {
+    min-height: 148px;
+    padding: 13px 12px 12px;
+    border-radius: 16px;
+  }
+  .lg-portal-card:hover, .lg-portal-card:focus-visible { transform: none; }
+  .pc-head { gap: 6px; }
+  .pc-idx-wrap { gap: 6px; min-width: 0; }
+  .pc-icon { width: 24px; height: 24px; border-radius: 7px; }
+  .pc-icon svg { width: 12px; height: 12px; }
+  .pc-idx { font-size: 8.5px; letter-spacing: 0.06em; }
+  .pc-badge { font-size: 9px; padding: 2px 6px; letter-spacing: 0; }
+  .pc-body { margin-top: 10px; }
+  .pc-title { font-size: 15.5px; line-height: 1.3; letter-spacing: 0; }
+  .pc-desc { display: none; }
+  .pc-foot { margin-top: 8px; padding-top: 7px; gap: 4px; }
+  .pc-meta { font-size: 8.5px; letter-spacing: 0; }
+  .pc-arrow { width: 18px; height: 18px; }
+  .pc-arrow svg { width: 10px; height: 10px; }
+  .home-foot { display: none; }
+}
+
+@media (max-width: 380px) {
+  .hero-metrics .m-k { font-size: 9.5px; }
+  .hero-metrics .m-val { font-size: 13px; }
+  .hero-metrics .m-note { font-size: 8.5px; }
+  .pc-title { font-size: 14px; }
+}
 
 /* ==========================================================================
    VIEW 2: WORKSPACE TOP FLOATING LIQUID GLASS HEADER
@@ -2458,7 +2512,7 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
           </svg>
         </div>
         <div class="brand-text">
-          <span class="brand-title">AI 安全战略情报库</span>
+          <span class="brand-title">网安战略情报</span>
           <span class="brand-sub">Strategic Cyber Intelligence · 2025–2026</span>
         </div>
       </div>
@@ -2487,17 +2541,16 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
         <span>EXECUTIVE ARCHIVE · 更新至 <span id="hm-updated">—</span></span>
       </div>
 
-      <h1 class="hero-h1"><span class="nowrap">AI 安全</span> <span class="yr nowrap">2025–2026</span> <span class="nowrap">投融资与战略动态</span></h1>
-      <p class="hero-lead">全景追踪全球与国内 AI 安全资本图谱、政策与攻防动态、企业现状基线及战略研判。<br>点击下方任意液态玻璃区域进入二级工作台。</p>
+      <h1 class="sr-only">网安战略情报 · 2025–2026 投融资与战略动态</h1>
 
       <div class="hero-metrics" aria-label="情报库核心统计">
-        <span class="m-item">核心收录 <span class="m-val accent" id="hm-total">—</span> 条</span>
+        <span class="m-item"><span class="m-k">核心收录</span><span class="m-v"><span class="m-val accent" id="hm-total">—</span><span class="m-unit">条</span></span></span>
         <span class="m-sep" aria-hidden="true"></span>
-        <span class="m-item">披露资本 <span class="m-val" id="hm-capital">—</span><span class="m-note" id="hm-capital-usd"></span></span>
+        <span class="m-item"><span class="m-k">披露资本</span><span class="m-v"><span class="m-val" id="hm-capital">—</span><span class="m-note" id="hm-capital-usd"></span></span></span>
         <span class="m-sep" aria-hidden="true"></span>
-        <span class="m-item">中国项目 <span class="m-val" id="hm-cn">—</span></span>
+        <span class="m-item"><span class="m-k">中国项目</span><span class="m-v"><span class="m-val" id="hm-cn">—</span></span></span>
         <span class="m-sep" aria-hidden="true"></span>
-        <span class="m-item">强对标案例 <span class="m-val" id="hm-bm">—</span></span>
+        <span class="m-item"><span class="m-k">强对标案例</span><span class="m-v"><span class="m-val" id="hm-bm">—</span></span></span>
       </div>
 
       <!-- 4-Zone Liquid Glass Selector Dock -->
