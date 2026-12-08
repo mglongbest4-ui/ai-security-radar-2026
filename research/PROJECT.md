@@ -27,7 +27,7 @@
 
 ## 3. 页面结构
 
-**首页（门户）**：四块液态玻璃卡片（投融资图谱 / 行业动态与术语 / 我的情况 / AI 分析建议），顶栏 `⌘K` 全局检索，右上切「暗夜朱砂 ↔ 瓷白朱红」两套配色（存 localStorage）。统计条全由数据现算：核心收录 **264 条**（175+89）、披露资本 **约 4,784 亿元（$66.0B）**（只算填了金额的 155 笔）、中国项目 **30 笔**、强对标 **20 家**、「更新至 **2026.12.07**」（取全库最新条目日期，没有 12-08 的合格一手条目就不硬凑）。
+**首页（门户）**：四块液态玻璃卡片（投融资图谱 / 行业动态与术语 / 我的情况 / AI 分析建议），顶栏 `⌘K` 全局检索，右上切「暗夜朱砂 ↔ 瓷白朱红」两套配色（存 localStorage）。右上还有「更新」通知按钮：有当天新增没看过时亮红点角标（`+13`），点开是收件箱式推送日志——第一层只列日期（每天一条卡片，标明几条动态 / 几笔融资 / 几个术语），点某一天才展开当天明细，每条都能直达对应板块的详情或术语卡；看过最新一天就写进 localStorage（键 `aisec_updates_read`），红点消退，下一期有新日期再亮。手机端三个按钮收成一行、不横滑。统计条全由数据现算：核心收录 **264 条**（175+89）、披露资本 **约 4,784 亿元（$66.0B）**（只算填了金额的 155 笔）、中国项目 **30 笔**、强对标 **20 家**、「更新至 **2026.12.07**」（取全库最新条目日期，没有 12-08 的合格一手条目就不硬凑）。
 
 **投融资（ZONE 01）**：175 笔按日期倒序，左列表右详情，桌面端 ↑/↓ 切换。二级筛选 `全部项目 175 / ★ 强对标 20 / 国内项目 30 / 海外项目 145`，另有轮次、年份筛选和搜索。轮次分布：A 轮 60、并购 31、种子 25、B 轮 22、C 轮及以后 17、战略投资 12、天使 7、种子轮 1（「种子」与「种子轮」两种写法并存，合计 175）。地区（`region`）：美国 73、以色列 41、中国 30、欧洲 12、以色列/美国 7、英国 4、其他 3 等。金额显示为人民币为主、括号备注原美元（`约 1.45 亿元（US$20M）`），本来就是人民币的原样显示。详情固定几块：一句话是什么、做了什么、团队、投资方、金额/估值、出处；打了 ★ 的多一栏「强对标战略定位」。
 
@@ -57,13 +57,14 @@
 
 ## 4. 数据文件与字段
 
-四份主数据都是**纯 JSON 数组**（没有 meta 段），只有术语库带 `meta` 和 `categories`。
+四份主数据都是**纯 JSON 数组**（没有 meta 段），术语库带 `meta` 和 `categories`，首页推送日志 `ai-security-updates.json` 带 `meta` 和 `updates` 数组。
 
 | 文件 | 条数 | 作用 |
 |---|---|---|
 | `ai-security-2025-deals.json` / `-2026-deals.json` | 73 / 102 | 2025、2026 年投融资与并购 |
 | `ai-security-2025-signals.json` / `-2026-signals.json` | 31 / 58 | 2025、2026 年行业动态 |
 | `ai-security-glossary.json` | 56 条术语 / 6 组 | 术语库（含 `meta.updated`、`meta.count`） |
+| `ai-security-updates.json` | 2 期推送 | 首页「更新」通知的推送日志（日期 + 一句话摘要 + 新增条目 id） |
 | `modules/*.html` | 4 个文件 / 2 个已注册 | 我的情况、AI 分析正文片段 |
 
 **deals 字段**：
@@ -110,23 +111,37 @@
 
 字段名**固定** `id / term / en / cat / hot / plain / use / src`。页面要的 `categories[].terms` 由 `build_page.py` 的 `glossary_for_page()` 转出来，别在 JSON 里自己改成页面结构。
 
+**首页更新通知（`ai-security-updates.json`）**：
+
+```json
+{"meta":{"title":"更新通知 · 每日推送日志","updated":"2026-12-08","note":"…"},
+ "updates":[
+   {"date":"2026-12-08","summary":"一句话说清今天新增了什么",
+    "deals":["d062","d063","d064"],
+    "signals":["s052","s053","s054","s055","s056","s057","s058"],
+    "glossary":["cbom","spel-injection","totp-seed"]}, …]}
+```
+
+只存 `date`、一句话 `summary` 和三类条目的 `id` 列表，**不复制正文**；页面按 id 从 `DEALS` / `SIGNALS` / `GLOSSARY` 实时取标题、人民币金额、分类并生成跳转。`updates` 按 `date` 倒序，每天有新增就在最前面插一条，没新增不加。`build_page.py` 会校验每个 id 是否真实存在，缺了就打印「引用的… id 不存在，已过滤」并把它滤掉——构建日志出现这行，回去改 id。
+
 **口径**：`amount` 永远照原文，`amount_usd_m` 才是数字，两个都写，合计排序只在数字上做。合计只累加有 `amount_usd_m` 的 155 笔 → US$65,988.8M，页面显示约 4,784 亿元（$66.0B）；这是**披露总额**，不是赛道规模。有估值 27 笔，20 笔金额未披露，别写成「全部披露」。`confidence` 不要混用：`verified` 是打开过原文正文，`reported` 只是媒体转述。
 
 ## 5. 构建链路
 
 ```
-research/template_v2.html (4,126 行，v2 UI，只放占位符)
-  + 四份 deals/signals JSON (175 + 89) + glossary.json (56) + modules/*.html (2 个已注册)
+research/template_v2.html (4,534 行，v2 UI，只放占位符)
+  + 四份 deals/signals JSON (175 + 89) + glossary.json (56)
+  + updates.json (2 期推送) + modules/*.html (2 个已注册)
         ↓  python3 research/build_page.py
-research/ai-security-2026.html  (单文件，536,589 字节)
+research/ai-security-2026.html  (单文件，556,572 字节)
 ```
 
-`build_page.py`（162 行）干七件事：① 合并四份主数据、按 `date` 倒序；② 算覆盖区间 `2025-01` → `2026-12` 和 `YEARS` = `2025–2026`；③ 把术语扁平 `terms[].cat` 转成 `categories[].terms` 并算总数；④ 从 `MODULES` 注册表生成模块列表、默认打开哪一版、每个模块的 `<template>` 片段；⑤ 替换 7 个占位符 `__DEALS_JSON__`、`__SIGNALS_JSON__`、`__MODULES_JSON__`、`__GLOSSARY_JSON__`、`__MODULE_TEMPLATES__`、`__DEFAULT_MODULES__`、`__YEARS__`（模板里出现 3 次）；⑥ **保护**：替换完再查一遍，只要还剩一个 `__XXX__` 就 `SystemExit` 报错退出，不产出半成品；⑦ 打印统计行对账。
+`build_page.py`（199 行）干八件事：① 合并四份主数据、按 `date` 倒序；② 算覆盖区间 `2025-01` → `2026-12` 和 `YEARS` = `2025–2026`；③ 把术语扁平 `terms[].cat` 转成 `categories[].terms` 并算总数（每条带上 `id`，供通知面板跳转）；④ 从 `MODULES` 注册表生成模块列表、默认打开哪一版、每个模块的 `<template>` 片段；⑤ 读 `ai-security-updates.json`，校验里面的 id 真实存在、按日期倒序、缺了就告警并过滤；⑥ 替换 8 个占位符 `__DEALS_JSON__`、`__SIGNALS_JSON__`、`__MODULES_JSON__`、`__GLOSSARY_JSON__`、`__UPDATES_JSON__`、`__MODULE_TEMPLATES__`、`__DEFAULT_MODULES__`、`__YEARS__`（模板里出现 3 次）；⑦ **保护**：替换完再查一遍，只要还剩一个 `__XXX__` 就 `SystemExit` 报错退出，不产出半成品；⑧ 打印统计行对账。
 
 现在的统计行：
 
 ```
-written: research/ai-security-2026.html | html bytes: 536589 | deals: 175 | signals: 89 | terms: 56 | modules: 2 | cover: 2025-01 → 2026-12 | years: 2025–2026
+written: research/ai-security-2026.html | html bytes: 556572 | deals: 175 | signals: 89 | terms: 56 | modules: 2 | updates: 2 | cover: 2025-01 → 2026-12 | years: 2025–2026
 ```
 
 首页的「更新至」「N 家强对标」「N 条术语」「全库 N 条索引就绪」「COVERAGE」「披露资本」「国内 N 笔」全是 JS 按内嵌数据现算，模板里没有写死的数字。每天只加 JSON、重跑构建，统计自己就对。
@@ -145,15 +160,15 @@ md5sum /tmp/live.html research/ai-security-2026.html
 
 第 5 步通常几十秒就 `built`；`errored` 一般是 `CNAME` 或 `.nojekyll` 被删、或 `index.html` 为空。第 6 步两个 MD5 必须一样、字节数等于本地；不一样多半是 CDN 还在回旧缓存，等一两分钟再测，别急着重推。
 
-当前线上基线（2026-12-08 21:15）：HTTP 200，**536,589 字节**，MD5 `e6cfb701cb2f31b2fdcf68e381550d3d`，与本地 `research/ai-security-2026.html` 一致。
+当前线上基线（2026-12-08 22:00）：HTTP 200，**556,572 字节**，MD5 `9a05a3be5d3892363ed50a35afc88bcc`，与本地 `research/ai-security-2026.html` 一致（含首页「更新」通知栏与推送日志）。
 
 ## 7. 每日自动更新
 
 - 位置 `scheduled-actions/📡-每日更新-ai-安全雷达站/`（`action.md` 57 行是完整作业指导）
 - 每天北京时间 08:00（`flexible: true`，机器按 UTC 00:04 触发），下次 2026-12-09
-- 流程：检索 24–48 小时 → `web_fetch` 核实一手原文 → 与四份数据去重 → 分流入 deals / signals → 补术语 → 构建 → 推 main + gh-pages → 轮询 `built` → curl 对字节
+- 流程：检索 24–48 小时 → `web_fetch` 核实一手原文 → 与四份数据去重 → 分流入 deals / signals → 补术语 → **在 `ai-security-updates.json` 插一条当日推送记录** → 构建 → 推 main + gh-pages → 轮询 `built` → curl 对字节
 - 汇报：有新增一两句（几条新闻、几笔融资、几个术语 + 网址）；没新增静默 `[silent]`；失败说清卡在哪
-- 最近一次：2026-12-08 08:04，新增 7 条动态、3 笔融资/并购、3 条术语，数据 172/82/53 → 175/89/56，线上 536,589 字节一致
+- 最近一次：2026-12-08 08:04，新增 7 条动态、3 笔融资/并购、3 条术语，数据 172/82/53 → 175/89/56，线上 536,589 字节一致；当天的推送记录已补入 `ai-security-updates.json`（12-08 共 13 条、12-07 共 10 条）
 
 ## 8. 信息源清单（按库内真实外链统计）
 
@@ -203,10 +218,10 @@ md5sum /tmp/live.html research/ai-security-2026.html
 | 行业术语 | 56 条 / 6 组 / 34 条高频 |
 | 已注册模块 | 2（`me-v1`、`ai-v2`，都是 2026-12-05） |
 | 外链 | 294 条 / 263 个唯一 URL / 143 个域名 |
-| 构建输出 | `deals 175 / signals 89 / terms 56 / modules 2`，cover `2025-01 → 2026-12` |
-| 页面 | 536,589 字节，MD5 `e6cfb701cb2f31b2fdcf68e381550d3d` |
+| 构建输出 | `deals 175 / signals 89 / terms 56 / modules 2 / updates 2`，cover `2025-01 → 2026-12` |
+| 页面 | 556,572 字节，MD5 `9a05a3be5d3892363ed50a35afc88bcc` |
 | 线上 | HTTP 200，字节与 MD5 与本地一致 |
-| 站点产物最新 commit | `7da4bf2`（2026-12-08 00:12Z，「来源链接把一手原文排前面」）；之后只加过文档，不动站点 |
+| 站点产物最新 commit | `9445f5f`（2026-12-08 13:57Z，「手机端收件箱按钮收成一行」） |
 
 ## 11. 还开着的事
 

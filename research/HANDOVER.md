@@ -6,10 +6,10 @@
 
 ## 0. 三十秒版
 
-- 线上：<https://ai.neomingze.ccwu.cc/>，纯静态单文件，536,589 字节，MD5 `e6cfb701cb2f31b2fdcf68e381550d3d`（2026-12-08 21:15）
-- 数据：`research/` 下四份 deals/signals JSON（175 / 89）+ 术语（56）+ `modules/*.html`（2 个已注册）
-- 构建：`python3 research/build_page.py`，输出统计行必须等于 `deals 175 | signals 89 | terms 56 | modules 2`
-- 部署仓：`/workspace/.deploy-gh-pages`，远端 `mglongbest4-ui/ai-security-radar-2026`，站点产物最新 commit `7da4bf2`
+- 线上：<https://ai.neomingze.ccwu.cc/>，纯静态单文件，556,572 字节，MD5 `9a05a3be5d3892363ed50a35afc88bcc`（2026-12-08 22:00）
+- 数据：`research/` 下四份 deals/signals JSON（175 / 89）+ 术语（56）+ 推送日志 `ai-security-updates.json`（2 期）+ `modules/*.html`（2 个已注册）
+- 构建：`python3 research/build_page.py`，输出统计行必须等于 `deals 175 | signals 89 | terms 56 | modules 2 | updates 2`
+- 部署仓：`/workspace/.deploy-gh-pages`，远端 `mglongbest4-ui/ai-security-radar-2026`，站点产物最新 commit `9445f5f`
 - 每日 08:00 自动跑：`scheduled-actions/📡-每日更新-ai-安全雷达站/`，别手动改它的 schedule
 
 ## 1. 五分钟上手
@@ -23,13 +23,13 @@ python3 research/build_page.py               # 确认没问题再写正式文件
 期望输出（2026-12-08 实测）：
 
 ```
-written: research/ai-security-2026.html | html bytes: 536589 | deals: 175 | signals: 89 | terms: 56 | modules: 2 | cover: 2025-01 → 2026-12 | years: 2025–2026
+written: research/ai-security-2026.html | html bytes: 556572 | deals: 175 | signals: 89 | terms: 56 | modules: 2 | updates: 2 | cover: 2025-01 → 2026-12 | years: 2025–2026
 ```
 
 对着四件事看：
 
 1. `deals 175 / signals 89 / terms 56` 是否等于 JSON 实际条数；
-2. `modules 2` 是否等于 `build_page.py` 里 `MODULES` 的条数；
+2. `modules 2` 是否等于 `build_page.py` 里 `MODULES` 的条数；`updates 2` 是否等于 `ai-security-updates.json` 里 `updates` 的条数；
 3. `cover` 是否为 `2025-01 → 2026-12`（随最新条目日期变）；
 4. 有没有抛 `未替换的占位符: __XXX__`——抛了就是模板或脚本被改坏，别往下走。
 
@@ -48,10 +48,11 @@ python3 -c "import json;f=lambda p:json.load(open('research/'+p,encoding='utf-8'
 | `research/ai-security-2025-deals.json`、`-2026-deals.json` | 投融资/并购，纯数组 | 可以，只追加 |
 | `research/ai-security-2025-signals.json`、`-2026-signals.json` | 行业动态，纯数组 | 可以，只追加 |
 | `research/ai-security-glossary.json` | 术语库，`meta` + `categories` + `terms` | 可以，字段名固定 |
+| `research/ai-security-updates.json` | 首页「更新」通知的推送日志，`meta` + `updates`（日期/摘要/id） | 可以，只在最前面追加当天一条 |
 | `research/modules/*.html` | 「我的情况」「AI 分析」正文片段 | 可以，只加不删 |
-| `research/template_v2.html` | 4,126 行 v2 UI 模板，用户自己改过 | **只读**，见第 3 节 |
-| `research/build_page.py` | 162 行构建脚本 | 只在加模块时动 `MODULES` |
-| `research/ai-security-2026.html` | 构建产物，536,589 字节 | 只由脚本生成，不手改 |
+| `research/template_v2.html` | 4,534 行 v2 UI 模板，用户自己改过 | **只读**，见第 3 节 |
+| `research/build_page.py` | 199 行构建脚本 | 只在加模块时动 `MODULES` |
+| `research/ai-security-2026.html` | 构建产物，556,572 字节 | 只由脚本生成，不手改 |
 | `.deploy-gh-pages/` | 部署仓 clone（`index.html`、`CNAME`、`.nojekyll`、`research/*.md`） | 只放产物，提交前看清 diff |
 | `scheduled-actions/📡-每日更新-ai-安全雷达站/` | 每日任务定义 `action.md` | 改之前先问 |
 | `research/modules/ai-analysis-2026-12-05-v1.html`、`-v2.html` | 早期版本，**未注册、不上线** | 别删别当现役 |
@@ -67,6 +68,7 @@ python3 -c "import json;f=lambda p:json.load(open('research/'+p,encoding='utf-8'
 5. **不要重写渲染逻辑来加一期版本**：加版本 = `MODULES` 加一行 + 放一个 HTML 文件，够了。
 6. **不要往 `gh-pages` 推文档或源码**：那个分支只放 `index.html`、`CNAME`、`.nojekyll`，多任何文件都会触发站点重建甚至 404。
 7. **不要用 `git add -A` 推部署仓**：只 `git add index.html`（或明确点名文件），避免把临时页面、测试产物带上线。
+8. **推送日志只加 id、不抄正文**：`ai-security-updates.json` 里只写 `date` / 一句话 `summary` / 三类 `id` 列表。把正文复制进去，第二天改数据就得改两处；引用了不存在的 id，构建会打「引用的… id 不存在，已过滤」，只会滤掉那条，不会报错。
 
 ## 4. 日常操作手册
 
@@ -111,6 +113,19 @@ python3 -c "import json;f=lambda p:json.load(open('research/'+p,encoding='utf-8'
 2. 在 `build_page.py` 的 `MODULES` 加一行：`{"id":"me-v2","tab":"me","date":"2026-12-08","version":"","title":"2026-12-08 现状","kicker":"…","summary":"…","file":"research/modules/me-2026-12-08.html"}`。
 3. 日期新的自动排最上、成为「最新版」；`id` 里带版本号但页面不显示版本对比，旧版保留。
 
+### E. 记一条首页推送通知（当天有新增就做）
+
+往 `research/ai-security-updates.json` 的 `updates` 数组**最前面**插入一条：
+
+```json
+{"date":"2026-12-09","summary":"一句话说清今天新增了什么（大白话，别堆黑话）",
+ "deals":["d065"],"signals":["s059","s060"],"glossary":["新术语id"]}
+```
+
+- `deals` / `signals` / `glossary` 里只放 **id**（术语 id 是 `glossary.json` 里 `terms[].id`），顺序随意；某一类没有就写 `[]` 或省掉。
+- 首页「更新」按钮的红点 = 最新一条的日期比用户看过的那天新；总数 = 三类 id 条数之和。点开看过最新一天，红点自动消退，不用管。
+- 当天一条都没新增就不插记录；不要为了凑红点写空记录。
+
 ## 5. 构建 → 部署 → 验证
 
 ```bash
@@ -150,7 +165,8 @@ md5sum /tmp/live.html research/ai-security-2026.html
 - [ ] `python3 research/build_page.py` 统计行 = JSON 实际条数（deals / signals / terms / modules）
 - [ ] 四份主数据能被 `json.load` 解析，无尾逗号、无 BOM
 - [ ] 生成的 HTML 里 `grep -c '__'` = 0（无残留占位符）
-- [ ] 内嵌四块 JSON（DEALS / SIGNALS / MODULES / GLOSSARY）都能在浏览器控制台 parse
+- [ ] 内嵌五块 JSON（DEALS / SIGNALS / MODULES / GLOSSARY / UPDATES）都能在浏览器控制台 parse
+- [ ] 首页「更新」按钮有红点/`+N`（有未看的当天推送时），点开先只列日期，点某一天才展开明细，点明细能跳到对应条目；手机 390px 下三个按钮一行、无横向滚动
 - [ ] 新增条目在页面上能展开，三段（事实 / 研判 / 出处）齐全，外链能点开
 - [ ] 首页「更新至」= 库内最新条目日期，没有硬凑当天
 - [ ] `gh api …/pages` 为 `built`，`curl` HTTP 200、字节与 MD5 与本地一致
