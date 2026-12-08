@@ -6,10 +6,10 @@
 
 ## 0. 三十秒版
 
-- 线上：<https://ai.neomingze.ccwu.cc/>，纯静态单文件，602,717 字节，MD5 `5e930438f74da69756a358cf2ef33479`（2026-12-08 23:38）
+- 线上：<https://ai.neomingze.ccwu.cc/>，纯静态单文件，657,397 字节，MD5 `a59d3e97dd87f062fb7968473486d1e0`（2026-12-09 03:40，「今日情报速览条」版）
 - 数据：`research/` 下四份 deals/signals JSON（175 / 89）+ 术语（56）+ 推送日志 `ai-security-updates.json`（2 期）+ `modules/*.html`（2 个已注册）
 - 构建：`python3 research/build_page.py`，输出统计行必须等于 `deals 175 | signals 89 | terms 56 | modules 2 | updates 2`
-- 部署仓：`/workspace/.deploy-gh-pages`，远端 `mglongbest4-ui/ai-security-radar-2026`，站点产物最新 commit `ec978ed`
+- 部署仓：`/workspace/.deploy-gh-pages`，远端 `mglongbest4-ui/ai-security-radar-2026`；仓库根 `README.md` 只放 `main`，**别撒到 `gh-pages` 网站根目录**
 - 每日 08:00 自动跑：`scheduled-actions/📡-每日更新-ai-安全雷达站/`，别手动改它的 schedule
 
 ## 1. 五分钟上手
@@ -20,10 +20,10 @@ python3 research/build_page.py /tmp/t.html    # 先试跑，不覆盖正式页�
 python3 research/build_page.py               # 确认没问题再写正式文件
 ```
 
-期望输出（2026-12-08 实测）：
+期望输出（2026-12-09 实测）：
 
 ```
-written: research/ai-security-2026.html | html bytes: 602717 | deals: 175 | signals: 89 | terms: 56 | modules: 2 | updates: 2 | cover: 2025-01 → 2026-12 | years: 2025–2026
+written: research/ai-security-2026.html | html bytes: 657397 | deals: 175 | signals: 89 | terms: 56 | modules: 2 | updates: 2 | cover: 2025-01 → 2026-12 | years: 2025–2026
 ```
 
 对着四件事看：
@@ -165,7 +165,9 @@ md5sum /tmp/live.html research/ai-security-2026.html
 9. **Google Fonts 直连国内首屏可能卡**：模板引了外链字体，弱网下首屏闪一下。改成本地字体会更快，但属改版范畴，先问他。
 10. **手机首页一屏全显（2026-12-08 晚定）**：首页删掉了大标题和导语；≤620px 卡片改 2×2、`pc-desc` / 右下箭头 / 页脚在手机端隐藏，统计条 2×2（`.m-k` 上、`.m-v` 下，每行 `white-space: nowrap`，否则「披露资本 4,784 亿元」会折字）。目标：iPhone 390×700 首屏看完四张卡（现有实测四卡底边 610px）。**别把这些样式改回单列或把长描述塞回手机端**，改完拿 390×700 量一次 `getBoundingClientRect().bottom`。
 11. **他名下另有一个公开仓库，曾把 `.env` 带进 git 历史**：处置状态需向他本人确认，接手者不要自行处理，也不要写进任何公开文档、报告或提交信息。
-12. **液态玻璃 2.0 的样式块（2026-12-09 加）**：`template_v2.html` 的 `<style>` 末尾夹在两个标记 `/* ==== LIQUID GLASS 2.0 START ==== */` 与 `/* ==== LIQUID GLASS 2.0 END ==== */` 之间，是整站玻璃质感与回弹动效的唯一入口——改观感只改这一段，别去动前面的旧规则（旧规则被它覆盖）。三条硬规矩：① **滤镜（`filter: url(#lgWave)`）只允许挂 `.lg-refract` 这种纯背景层**，挂到含文字的节点上中文小字就会糊；② 只改 `transform / opacity / box-shadow / background`，**不许改 padding、margin、border-width 和字号**，一改 390×700 首屏就会溢出（基线：内容底边 681px / 700）；③ `prefers-reduced-motion` 降级规则必须留着，过冲全关。
+12. **液态玻璃 2.0 的样式块（2026-12-09 加）**：`template_v2.html` 的 `<style>` 末尾夹在两个标记 `/* ==== LIQUID GLASS 2.0 START ==== */` 与 `/* ==== LIQUID GLASS 2.0 END ==== */` 之间，是整站玻璃质感与回弹动效的唯一入口——改观感只改这一段，别去动前面的旧规则（旧规则被它覆盖）。三条硬规矩：① **滤镜（`filter: url(#lgWave)`）只允许挂 `.lg-refract` 这种纯背景层**，挂到含文字的节点上中文小字就会糊；② 只改 `transform / opacity / box-shadow / background`，**不许改 padding、margin、border-width 和字号**，一改 390×700 首屏就会溢出（基线：内容底边 686px / 700）；③ `prefers-reduced-motion` 降级规则必须留着，过冲全关。
+13. **首页不许再垂直居中（2026-12-09 定）**：`#view-home` 一旦用回 `justify-content: space-between` 加 `.home-center { margin: auto 0 }`，iPhone 15/16 Pro Max 这种长屏顶上就会空出一大块（龙哥真机截图 `IMG_4651` 的原问题）。现在的做法是 `flex-start` + 主视觉里 4 个 `.hc-gap` 弹性留白（`max-height: 30px`）把多余高度平摊到四道缝里。**调布局时别把 .hc-gap 删了或把 max-height 放大到 40px 以上**，否则又会在某一处堆出黑空。
+14. **今日情报速览条（2026-12-09 加）**：首页顶栏正下方的 `#intel-brief`，文案全部由 `initIntelBrief()` 从 `UPDATES[0]` 现算（日期 / 新增条数 / 当天第一条动态标题），**千万不要把它写成写死文案**，否则每日 08:00 加了新数据它不会变。改推送日志的 `summary` 不会影响速览条（它优先用当天第一条行业动态标题），所以当天有动态时「重点」以动态标题为准。没有推送记录时它自己隐藏（`bar.hidden = true`），不需要手动删节点。
 
 ## 7. 验证清单（每次上线前勾一遍）
 
@@ -176,7 +178,9 @@ md5sum /tmp/live.html research/ai-security-2026.html
 - [ ] 首页「更新」按钮有红点/`+N`（有未看的当天推送时），点开先只列日期，点某一天才展开明细，点明细能跳到对应条目；手机 390px 下三个按钮一行、无横向滚动
 - [ ] 新增条目在页面上能展开，三段（事实 / 研判 / 出处）齐全，外链能点开
 - [ ] 首页「更新至」= 库内最新条目日期，没有硬凑当天
-- [ ] 手机 390×700 一打开：顶栏 + 更新胶囊 + 4 项统计 + 4 张模块卡全部在首屏；「披露资本 4,784 亿元（$66.0B）」不折字、无横向滚动
+- [ ] 手机 390×700 一打开：顶栏 + 速览条 + 红盾 + 更新胶囊 + 4 项统计 + 4 张模块卡 + 口号全部在首屏（基线：口号底边 686px）；「披露资本 4,784 亿元（$66.0B）」不折字、无横向滚动
+- [ ] 首页速览条显示的是 `UPDATES[0]` 那一天（日期 / 条数 / 重点标题），点一下直接落到当天明细；把 UPDATES 清空后它整条消失、不留空框
+- [ ] 顶栏与红盾之间没有大块空档（393×852 实测 12px，改完拿 `getBoundingClientRect()` 量一次）
 - [ ] `gh api …/pages` 为 `built`，`curl` HTTP 200、字节与 MD5 与本地一致
 - [ ] `git status` 里只有该提交的文件，没有临时页面、日志、备份
 
