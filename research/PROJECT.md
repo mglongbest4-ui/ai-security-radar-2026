@@ -206,7 +206,7 @@ md5sum /tmp/live.html research/ai-security-2026.html
 | 构建输出 | `deals 175 / signals 89 / terms 56 / modules 2`，cover `2025-01 → 2026-12` |
 | 页面 | 536,589 字节，MD5 `e6cfb701cb2f31b2fdcf68e381550d3d` |
 | 线上 | HTTP 200，字节与 MD5 与本地一致 |
-| 仓库最新 commit | `7da4bf2`（2026-12-08 00:12Z，「来源链接把一手原文排前面」） |
+| 站点产物最新 commit | `7da4bf2`（2026-12-08 00:12Z，「来源链接把一手原文排前面」）；之后只加过文档，不动站点 |
 
 ## 11. 还开着的事
 

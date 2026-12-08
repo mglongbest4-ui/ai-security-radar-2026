@@ -9,7 +9,7 @@
 - 线上：<https://ai.neomingze.ccwu.cc/>，纯静态单文件，536,589 字节，MD5 `e6cfb701cb2f31b2fdcf68e381550d3d`（2026-12-08 21:15）
 - 数据：`research/` 下四份 deals/signals JSON（175 / 89）+ 术语（56）+ `modules/*.html`（2 个已注册）
 - 构建：`python3 research/build_page.py`，输出统计行必须等于 `deals 175 | signals 89 | terms 56 | modules 2`
-- 部署仓：`/workspace/.deploy-gh-pages`，远端 `mglongbest4-ui/ai-security-radar-2026`，最新 commit `7da4bf2`
+- 部署仓：`/workspace/.deploy-gh-pages`，远端 `mglongbest4-ui/ai-security-radar-2026`，站点产物最新 commit `7da4bf2`
 - 每日 08:00 自动跑：`scheduled-actions/📡-每日更新-ai-安全雷达站/`，别手动改它的 schedule
 
 ## 1. 五分钟上手
