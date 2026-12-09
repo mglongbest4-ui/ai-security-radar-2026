@@ -179,6 +179,8 @@ md5sum /tmp/live.html research/ai-security-2026.html
 
 15. **VISUAL V4 装饰层（2026-12-09 13:10 加，已整段取代 V3）**：`template_v2.html` 的 `<style>` 最末尾夹在 `/* ==== VISUAL V4 … START ==== */` 与 `/* ==== VISUAL V4 END ==== */` 之间，是首页装饰的唯一入口（旧的 VISUAL V3 段落已经整段替换掉，模板里不再有两套装饰规则）。四条硬规矩：① **一个盒模型尺寸都不许改**，包括 padding / margin / border-width / 字号 / 栅格；390×700 基线是口号底边 686px、`scrollWidth` 390，改完拿 `tmp/shoot_v4.py` 量一次；② **`.hero-emblem` 是 `z-index:-1`**，光环、暗池、雷达才能从速览条和胶囊的玻璃后面透出来；改回 `z-index:auto` 环就会压字；③ 光环由「`.ef-orbit`（-14° 椭圆）+ `.ef-orbit-ring`（SVG 描边渐变）+ `.ef-spark` 星点 + `.ef-orbit-dash` 虚线外轨」四件组成，**任何一件的宽度超过 300% 都会在窄屏撑出横向滚动**（`.ef-pool` 曾是 430%，在 393 宽撑到 399、430 宽撑到 443，已收到 296%）；④ 四张卡图案一律 `pointer-events:none`、`z-index:0`、各自带方向遮罩，文字层 `z-index:1`，**别把图案挪进 `.pc-body` 或提高层级**，也别去掉遮罩——去掉就会压标题和页脚；二级页面用 `html[data-view="workspace"]` 把光纤降两档，改的时候别删这条。
 
+16. **本机没有 Playwright 的系统库（2026-12-09 遇到）**：新容器里 `chromium_headless_shell` 会报 `libnspr4.so: cannot open shared object file`。已经预装了一套到 `/workspace/.browserlibs`（Debian trixie 的 deb 解包 + Noto CJK 字体），截图脚本 `tmp/shoot_v4.py`、`tmp/dbglayers` 系列都先 `import pwenv` 设好 `LD_LIBRARY_PATH` / `FONTCONFIG_FILE` / `PLAYWRIGHT_BROWSERS_PATH` 再启动；换机器后若又报缺库，照 `tmp/pwenv.py` 里的变量重建即可，别去 apt 装（容器里是普通用户、也没有 sources.list）。
+
 ## 7. 验证清单（每次上线前勾一遍）
 
 - [ ] `python3 research/build_page.py` 统计行 = JSON 实际条数（deals / signals / terms / modules）
