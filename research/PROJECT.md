@@ -172,7 +172,7 @@ md5sum /tmp/live.html research/ai-security-2026.html
 
 第 5 步通常几十秒就 `built`；`errored` 一般是 `CNAME` 或 `.nojekyll` 被删、或 `index.html` 为空。第 6 步两个 MD5 必须一样、字节数等于本地；不一样多半是 CDN 还在回旧缓存，等一两分钟再测，别急着重推。
 
-当前线上基线（2026-12-09 13:1x，VISUAL V4）：HTTP 200，**737,277 字节**，MD5 `03c143ccd3353a14c30e7541bf7036c4`，与本地 `research/ai-security-2026.html` 一致。图标资源另行实测：`/apple-touch-icon.png` 36,037 字节 `image/png`、`/icon-192.png` 40,932、`/icon-512.png` 283,192、`/favicon.png` 5,626、`/manifest.webmanifest` `application/manifest+json`，全部 HTTP/2 200。
+当前线上基线（2026-12-09 13:1x，VISUAL V4）：HTTP 200，**737,277 字节**，MD5 `e4acf8ce97847616dd13fa69e1bcf3a6`，与本地 `research/ai-security-2026.html` 一致。图标资源另行实测：`/apple-touch-icon.png` 36,037 字节 `image/png`、`/icon-192.png` 40,932、`/icon-512.png` 283,192、`/favicon.png` 5,626、`/manifest.webmanifest` `application/manifest+json`，全部 HTTP/2 200。
 
 ## 7. 每日自动更新
 
@@ -231,7 +231,7 @@ md5sum /tmp/live.html research/ai-security-2026.html
 | 已注册模块 | 2（`me-v1`、`ai-v2`，都是 2026-12-05） |
 | 外链 | 294 条 / 263 个唯一 URL / 143 个域名 |
 | 构建输出 | `deals 177 / signals 98 / terms 59 / modules 2 / updates 3`，cover `2025-01 → 2026-12` |
-| 页面 | 737,277 字节，MD5 `03c143ccd3353a14c30e7541bf7036c4`（液态玻璃 2.0 + 速览条 + VISUAL V4 装饰层） |
+| 页面 | 737,277 字节，MD5 `e4acf8ce97847616dd13fa69e1bcf3a6`（液态玻璃 2.0 + 速览条 + VISUAL V4 装饰层） |
 | 线上 | HTTP 200，字节与 MD5 与本地一致 |
 | 站点产物最新 commit | 见 git log（2026-12-09 13:1x「首页视觉 V4：光纤数据流光束 + 三维椭圆光环 + 精密锁定仪 + 极客卡片暗纹」） |
 

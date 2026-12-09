@@ -6,7 +6,7 @@
 
 ## 0. 三十秒版
 
-- 线上：<https://ai.neomingze.ccwu.cc/>，纯静态单文件，737,277 字节，MD5 `03c143ccd3353a14c30e7541bf7036c4`（2026-12-09 13:10，首页 VISUAL V4 装饰升级版）
+- 线上：<https://ai.neomingze.ccwu.cc/>，纯静态单文件，737,277 字节，MD5 `e4acf8ce97847616dd13fa69e1bcf3a6`（2026-12-09 13:10，首页 VISUAL V4 装饰升级版）
 - 数据：`research/` 下四份 deals/signals JSON（177 / 98）+ 术语（59）+ 推送日志 `ai-security-updates.json`（3 期）+ `modules/*.html`（2 个已注册）
 - 构建：`python3 research/build_page.py`，输出统计行必须等于 `deals 177 | signals 98 | terms 59 | modules 2 | updates 3`
 - 部署仓：`/workspace/.deploy-gh-pages`，远端 `mglongbest4-ui/ai-security-radar-2026`；仓库根 `README.md` 只放 `main`，**别撒到 `gh-pages` 网站根目录**
