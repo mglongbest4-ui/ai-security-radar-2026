@@ -6,9 +6,9 @@
 
 ## 0. 三十秒版
 
-- 线上：<https://ai.neomingze.ccwu.cc/>，纯静态单文件，657,706 字节，MD5 `3476dccdd6cc537792fb09a762a98b36`（2026-12-09 03:40，「今日情报速览条」版）
-- 数据：`research/` 下四份 deals/signals JSON（175 / 89）+ 术语（56）+ 推送日志 `ai-security-updates.json`（2 期）+ `modules/*.html`（2 个已注册）
-- 构建：`python3 research/build_page.py`，输出统计行必须等于 `deals 175 | signals 89 | terms 56 | modules 2 | updates 2`
+- 线上：<https://ai.neomingze.ccwu.cc/>，纯静态单文件，712,268 字节，MD5 `770f3a147962b9aaa80faf038214eb51`（2026-12-09 12:20，首页 VISUAL V3 装饰升级版，commit `4a457be`）
+- 数据：`research/` 下四份 deals/signals JSON（177 / 98）+ 术语（59）+ 推送日志 `ai-security-updates.json`（3 期）+ `modules/*.html`（2 个已注册）
+- 构建：`python3 research/build_page.py`，输出统计行必须等于 `deals 177 | signals 98 | terms 59 | modules 2 | updates 3`
 - 部署仓：`/workspace/.deploy-gh-pages`，远端 `mglongbest4-ui/ai-security-radar-2026`；仓库根 `README.md` 只放 `main`，**别撒到 `gh-pages` 网站根目录**
 - 每日 08:00 自动跑：`scheduled-actions/📡-每日更新-ai-安全雷达站/`，别手动改它的 schedule
 
@@ -20,16 +20,16 @@ python3 research/build_page.py /tmp/t.html    # 先试跑，不覆盖正式页�
 python3 research/build_page.py               # 确认没问题再写正式文件
 ```
 
-期望输出（2026-12-09 实测）：
+期望输出（2026-12-09 12:26 实测）：
 
 ```
-written: research/ai-security-2026.html | html bytes: 657706 | deals: 175 | signals: 89 | terms: 56 | modules: 2 | updates: 2 | cover: 2025-01 → 2026-12 | years: 2025–2026
+written: research/ai-security-2026.html | html bytes: 712268 | deals: 177 | signals: 98 | terms: 59 | modules: 2 | updates: 3 | cover: 2025-01 → 2026-12 | years: 2025–2026
 ```
 
 对着四件事看：
 
-1. `deals 175 / signals 89 / terms 56` 是否等于 JSON 实际条数；
-2. `modules 2` 是否等于 `build_page.py` 里 `MODULES` 的条数；`updates 2` 是否等于 `ai-security-updates.json` 里 `updates` 的条数；
+1. `deals 177 / signals 98 / terms 59` 是否等于 JSON 实际条数；
+2. `modules 2` 是否等于 `build_page.py` 里 `MODULES` 的条数；`updates 3` 是否等于 `ai-security-updates.json` 里 `updates` 的条数；
 3. `cover` 是否为 `2025-01 → 2026-12`（随最新条目日期变）；
 4. 有没有抛 `未替换的占位符: __XXX__`——抛了就是模板或脚本被改坏，别往下走。
 
@@ -50,7 +50,7 @@ python3 -c "import json;f=lambda p:json.load(open('research/'+p,encoding='utf-8'
 | `research/ai-security-glossary.json` | 术语库，`meta` + `categories` + `terms` | 可以，字段名固定 |
 | `research/ai-security-updates.json` | 首页「更新」通知的推送日志，`meta` + `updates`（日期/摘要/id） | 可以，只在最前面追加当天一条 |
 | `research/modules/*.html` | 「我的情况」「AI 分析」正文片段 | 可以，只加不删 |
-| `research/template_v2.html` | 4,690 行 v2 UI 模板，用户自己改过 | **只读**，见第 3 节 |
+| `research/template_v2.html` | 6,673 行 v2 UI 模板，用户自己改过 | **只读**，见第 3 节 |
 | `research/build_page.py` | 216 行构建脚本 | 只在加模块时动 `MODULES` |
 | `research/make_icons.py` | 92 行图标脚本，从红盾原图出全套尺寸 | 换 logo 时改源图再跑它 |
 | `research/assets/` | 红盾源图与网页用图（`shield-logo-alt.png` 源图、`shield-logo.png` 1024、`shield-emblem.webp` 512 首页徽章、`shield-crest.webp` 128 左上角） | 可以，换图先换 `shield-logo-alt.png` |
@@ -177,6 +177,8 @@ md5sum /tmp/live.html research/ai-security-2026.html
 13. **首页不许再垂直居中（2026-12-09 定）**：`#view-home` 一旦用回 `justify-content: space-between` 加 `.home-center { margin: auto 0 }`，iPhone 15/16 Pro Max 这种长屏顶上就会空出一大块（龙哥真机截图 `IMG_4651` 的原问题）。现在的做法是 `flex-start` + 主视觉里 4 个 `.hc-gap` 弹性留白（`max-height: 30px`）把多余高度平摊到四道缝里。**调布局时别把 .hc-gap 删了或把 max-height 放大到 40px 以上**，否则又会在某一处堆出黑空。
 14. **今日情报速览条（2026-12-09 加）**：首页顶栏正下方的 `#intel-brief`，文案全部由 `initIntelBrief()` 从 `UPDATES[0]` 现算（日期 / 新增条数 / 当天第一条动态标题），**千万不要把它写成写死文案**，否则每日 08:00 加了新数据它不会变。改推送日志的 `summary` 不会影响速览条（它优先用当天第一条行业动态标题），所以当天有动态时「重点」以动态标题为准。没有推送记录时它自己隐藏（`bar.hidden = true`），不需要手动删节点。
 
+15. **VISUAL V3 装饰层（2026-12-09 加）**：`template_v2.html` 的 `<style>` 最末尾夹在 `/* ==== VISUAL V3 … START ==== */` 与 `/* ==== VISUAL V3 END ==== */` 之间，只放首页装饰（背景朱红丝带、红盾雷达环、卡片小图案、玻璃提亮）。四条硬规矩：① **一个盒模型尺寸都不许改**，包括 padding / margin / border-width / 字号 / 栅格；390×700 基线是口号底边 686px、`scrollWidth` 390，改完拿 `tmp/shoot_home_v3.py` 量一次；② **`.hero-emblem` 现在是 `z-index:-1`**，雷达环、椭圆辉光才能从速览条和更新胶囊的玻璃后面透出来；把它改回 `z-index:auto` 环就会压到按钮和文字上；③ 丝带是两层静态 SVG + `transform` 动画，**别给 `path` 加动画、别在手机端提高 `backdrop-filter` 清晰度**（手机端仍 ≤18px），`prefers-reduced-motion` 下必须静止；④ 卡片里的小图案一律 `pointer-events:none`、`z-index:0`，文字层 `z-index:1`，**别把图案挪到 `.pc-body` 里或提高层级**，否则会抢字。二级页面用 `html[data-view="workspace"]` 把丝带降了两档，改的时候别删这条。
+
 ## 7. 验证清单（每次上线前勾一遍）
 
 - [ ] `python3 research/build_page.py` 统计行 = JSON 实际条数（deals / signals / terms / modules）
@@ -189,6 +191,8 @@ md5sum /tmp/live.html research/ai-security-2026.html
 - [ ] 手机 390×700 一打开：顶栏 + 速览条 + 红盾 + 更新胶囊 + 4 项统计 + 4 张模块卡 + 口号全部在首屏（基线：口号底边 686px）；「披露资本 4,784 亿元（$66.0B）」不折字、无横向滚动
 - [ ] 首页速览条显示的是 `UPDATES[0]` 那一天（日期 / 条数 / 重点标题），点一下直接落到当天明细；把 UPDATES 清空后它整条消失、不留空框
 - [ ] 顶栏与红盾之间没有大块空档（393×852 实测 12px，改完拿 `getBoundingClientRect()` 量一次）
+- [ ] 首页装饰没压字：速览条、红盾、更新胶囊、统计条、四卡、口号之间不互相遮挡（雷达环只能从玻璃后面透出来）
+- [ ] 首屏截图对一遍暗/瓷两套：`393×852`、`390×700`、`1440×900` 都无溢出、无糊字（脚本 `tmp/shoot_home_v3.py`）
 - [ ] `gh api …/pages` 为 `built`，`curl` HTTP 200、字节与 MD5 与本地一致
 - [ ] `git status` 里只有该提交的文件，没有临时页面、日志、备份
 
@@ -206,10 +210,10 @@ md5sum /tmp/live.html research/ai-security-2026.html
 | 词 | 意思 |
 |---|---|
 | 强对标（★） | `benchmark: true`，对标我们某一阶段、能抄动作的案例，目前 20 家 |
-| 披露总额 | 只累加有 `amount_usd_m` 的 155 笔 → US$65,988.8M ≈ 4,784 亿元，不是赛道规模 |
+| 披露总额 | 只累加有 `amount_usd_m` 的 157 笔 → US$66,083.8M ≈ 4,791 亿元，不是赛道规模 |
 | `verified` / `reported` | 打开过原文正文 / 只有媒体转述 |
-| `is_analysis` | `impact` 是研判不是事实；89 条全 `true` |
-| 「更新至」 | 全库最新条目日期（今天 2026.12.07），不是构建日期 |
+| `is_analysis` | `impact` 是研判不是事实；98 条全 `true` |
+| 「更新至」 | 全库最新条目日期（现为 2026.12.08），不是构建日期 |
 | 平级标签 | 政策 / 研究 / 新闻 / 观点 / 行业术语同层级切换，不是上下级折叠 |
 | 未披露 | 金额或估值没有公开数字，写 `未披露`，不要留空、不要估 |
 
