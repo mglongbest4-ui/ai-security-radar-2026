@@ -29,7 +29,7 @@
 
 **液态玻璃 2.0 光学层（2026-12-09 加）**：模板 `<style>` 末尾有一整段 `/* ==== LIQUID GLASS 2.0 START ==== */ … END ==== */` 的追加样式，只改视觉与动效、不动任何盒模型尺寸（所以 390×700 首屏数值一个都没变）。它做四件事：① 背景景深——`.ambient-stage` 上叠了朱砂（顶部）/ 暗红（右下）/ 琥珀（左下）三团光斑 + 一道「窗光」斜射 `.ambient-beam` + 四卡背后一整片冷暖 ` .ambient-deck-glow` + 四角压暗 `.ambient-vignette`，让玻璃后面真的有明暗和冷暖可折射；② 玻璃表面——45° 锥形渐变高光描边（`::before`，亮白在左上、暖反射在右下）+ 多层内阴影当透镜边缘 + 极细噪点（`::after` 里那条 SVG `feTurbulence` 底纹，opacity 0.16），文字全在 `z-index:1` 之上、永不进滤镜；③ 跟手高光——桌面端 JS 写 `--mx/--my`，卡片 `::after` 和按钮 `::after` 画指针跟随的镜面高光；④ 果冻动效——`--sp-jelly`（0.34,1.56,0.64,1 / 420ms）、`--sp-steady`（0.22,1.18,0.36,1 / 360ms）、`--sp-press`（按下 100ms），卡片按下 0.966、按钮 0.945、胶囊 0.94，弹窗用 `lgPopIn` 从 0.955 弹到 1。`.lg-refract` 是玻璃内的液态折射层（`filter: url(#lgWave)`，`<svg>` 定义在 `<body>` 开头），只在 ≥980px 且未开启「减弱动态效果」时显示，手机上不跑。降级规则在 `@media (prefers-reduced-motion: reduce)` 里：过冲全关、只留 0.15s 淡入淡出。改样式别删这两个标记之间的块，也别把滤镜挂到含文字的节点上。
 
-**VISUAL V3 装饰层（2026-12-09 12:26 加）**：模板 `<style>` 最末尾另有一段 `/* ==== VISUAL V3 … START ==== */ … END ==== */`，是给首页加的一层纯装饰（对照龙哥给的两张设计稿，只借光影与雷达环，一个字都没照抄）。五件事：① **朱红丝带光波**——`.ambient-stage` 里两层 SVG（`.silk-far` 宽雾 / `.silk-near` 亮褶，viewBox 1200×1200、`preserveAspectRatio="xMidYMid slice"`），暗色 `mix-blend-mode: screen`、瓷白 `multiply`，三层不同模糊值（26 / 5 / 3.2）做出景深，动效只做 `transform` 位移+缩放（88s / 66s 往返），不每帧重绘；`.silk-layer` 有一条纵向蒙版，主视觉一带最亮、落到卡片区收一档，二级页面（`html[data-view="workspace"]`）再降一档。② **红盾雷达**——`.hero-emblem` 里塞了一个 `.emblem-fx`（`z-index:-1`，全部 `pointer-events:none`）：`.ef-halo` 是一圈柔和的椭圆辉光（不画死线），`.ef-radar` 是 176%（手机 152%）的环带，带 48 道 `repeating-conic-gradient` 刻度、内外两圈环线、四向十字准星（横向长臂带端点小点）和 15 秒转一圈的极淡扫描扇面；因为整层压在 `z-index:-1`，环带扫到速览条、更新胶囊的位置时是从玻璃后面透出来的，不会盖住文字。③ **盾边镜面**——`.hero-emblem-img` 上缘一道冷白、下缘一道暖反光 + 外圈朱砂扩散，读起来有厚度。④ **模块卡小图案**——`.pc-art`（`z-index:0`，文字仍在 `z-index:1`）：投融资卡右下几道极淡弧形丝带、行业动态卡右上点阵球（球面明暗 + 6.5px 点阵）、我的情况卡左下环形暗纹、AI 分析卡右下红点连线星网（内联 SVG，颜色走 CSS 变量按主题换）。⑤ **玻璃提亮**——`::before` 45° 锥形高光描边不透明度提到 0.78，`::after` 加了一道斜向内部反光带，卡内加暖红下缘内阴影。纪律：**只动视觉层，不改任何 padding / margin / border-width / 字号 / 栅格**，390×700 首屏基线仍然是口号底边 686px、`scrollWidth` 390；`prefers-reduced-motion: reduce` 下丝带与扫描扇面全部静止。
+**VISUAL V4 装饰层（2026-12-09 13:10 加，取代 V3）**：模板 `<style>` 最末尾另有一段 `/* ==== VISUAL V4 … START ==== */ … END ==== */`，是首页唯一的装饰/光学入口（旧 V3 段落已整段替换，不留第二处）。基调从「朱红绸带」改成**顶级液态玻璃 × 硬核极客战略情报终端**：冷黑、精密、克制，不做绿色乱码。六件事：① **光纤数据流光束**——两层 SVG（`.fx-fiber-far` 宽雾 / `.fx-fiber-near` 锐利光纤，viewBox 1200×1200 slice），近层是 5 股细亮线 + 沿上沿的白色折射折边 + 断续「数据包」虚线，配合 3 个 `.fx-pulse` 短亮段横穿（15/21/26s，只动 transform/opacity）和 19 颗 `.fx-dust` 暖金微尘（三组 9/12/15s 呼吸），暗色 `screen`、瓷白 `multiply`；整层有纵向蒙版，主视觉最亮、统计条与卡片区收两档。② **三维斜向椭圆光环**——`.ef-orbit`（244%×116%、`rotate(-14deg)`）里放 `.ef-orbit-glow`（柔光）+ 一条 **SVG 描边椭圆亮线**（`v4RingMain` 线性渐变：左上最亮→右下熄灭，1.5px，不随缩放漂移）+ 6 颗 `.ef-spark` 光星；外层再套 `.ef-orbit-dash`（306%×132% 的虚线椭圆）当仪器外轨；上下外沿用纵向蒙版自然淡出，不会被速览条和胶囊切平。③ **精密信号锁定仪**——`.ef-radar`（178%，手机 156%）保留内外两圈环线、48 道细齿、四向准星和 22 秒一圈的扫描扇面，新增 `.ef-ticks-fine`（2° 细刻度）与 `.ef-ticks-major`（每 30° 长刻度），上下用更长的渐隐（30%/72%）。④ **环下暗池** `.ef-pool`（296%×168% 的黑色径向 + blur 12）把环与盾托在暗处，光环才「亮得起来」；⑤ **盾边融边**——`.hero-emblem::after` 换成全暖色的锥形边（左切点不再有白色/灰色亮线），`.hero-emblem-img` 叠 `inset 0 0 9px 3px rgba(8,4,6,0.92)` 内融边，6 倍放大看左缘是暖红 (140,78,76)，不是中立灰。⑥ **四张卡暗纹改极客语汇**：投融资 = 3 道斜向脉冲曲线 + 折射亮边 + 节点（`.pc-art-deals`，SVG）；行业动态 = 矩阵点阵地球（`.pc-art-signals`，SVG：点阵 pattern + 球面明暗 + 5 条经纬线 + 顶部 26 单位遮罩清零，严格让开「N 条 · N 术语」胶囊）；我的情况 = 加密轨道 / 同心安全环（`.pc-art-me`，SVG）；AI 分析 = 神经网络拓扑（`.pc-art-ai`，细线 + 微光节点 + 环状 hub）。四张图案全部 `z-index:0`、`pointer-events:none`，文字仍 `z-index:1`；每张各有自己的遮罩方向，避开标题与页脚文字；桌面（≥980px）单独放大一档。纪律照旧：**不动任何 padding / margin / border-width / 字号 / 栅格**，390×700 基线仍是口号底边 686px、`scrollWidth` 390；`prefers-reduced-motion: reduce` 下光纤、脉冲、微尘、扫描、星点全部静止。
 
 **首页（门户）**：站名「网安战略情报」（`<title>`、左上角品牌、`apple-mobile-web-app-title` 统一为此名；2026-12-08 晚由「AI 安全战略情报库」改名）。首页**不放大标题和导语**，从上到下只有：左上角品牌 + 右上「更新 / 全局检索 / 主题」三个按钮、**今日情报速览条**（见下一段）、**中间那枚红盾徽章**（就是 iPhone 桌面图标本身，圆形裁切 + 暗红辉光）、`EXECUTIVE ARCHIVE · 更新至 …` 胶囊、4 项统计条、四块液态玻璃卡片（投融资图谱 / 行业动态与术语 / 我的情况 / AI 分析建议）、**收底口号「铁血丹心，AI 护国」**（衬线字标 + 金红渐变 + 两侧细线，瓷白模式下改成深红金渐变保证对比度）。桌面端四卡一排，手机端（≤620px）改 **2×2 超紧凑**：卡内只留图标 + `ZONE 0X` + 数量徽章 + 标题 + 一行关键数据（长描述 `pc-desc` 与右下箭头在手机端隐藏、页脚隐藏），红盾缩到 82px，**iPhone 390×700 一打开就能看到红盾 + 四块卡 + 口号全部，不用下滑**（2026-12-09 加完速览条后实测：内容底边 686px / 视口 700px，横向 `scrollWidth` 390 = 视口宽，无溢出）。右上还有「更新」通知按钮：有当天新增没看过时亮红点角标（当前 `+14`），点开是收件箱式推送日志——第一层只列日期（每天一条卡片，标明几条动态 / 几笔融资 / 几个术语），点某一天才展开当天明细，每条都能直达对应板块的详情或术语卡；看过最新一天就写进 localStorage（键 `aisec_updates_read`），红点消退，下一期有新日期再亮。手机端三个按钮收成一行、不横滑。统计条全由数据现算：核心收录 **275 条**（177+98）、披露资本 **约 4,791 亿元（$66.1B）**（只算填了金额的 157 笔）、中国项目 **30 笔**、强对标 **20 家**、「更新至 **2026.12.08**」（取全库最新条目日期，不硬凑当天）。
 
@@ -144,7 +144,7 @@ research/template_v2.html (6,673 行，v2 UI，只放占位符)
   + updates.json (2 期推送) + modules/*.html (2 个已注册)
   + assets/shield-emblem.webp + assets/shield-crest.webp（红盾内联图）
         ↓  python3 research/build_page.py
-research/ai-security-2026.html  (单文件，712,268 字节)
+research/ai-security-2026.html  (单文件，736,830 字节)
 ```
 
 `build_page.py`（216 行）干九件事：① 合并四份主数据、按 `date` 倒序；② 算覆盖区间 `2025-01` → `2026-12` 和 `YEARS` = `2025–2026`；③ 把术语扁平 `terms[].cat` 转成 `categories[].terms` 并算总数（每条带上 `id`，供通知面板跳转）；④ 从 `MODULES` 注册表生成模块列表、默认打开哪一版、每个模块的 `<template>` 片段；⑤ 读 `ai-security-updates.json`，校验里面的 id 真实存在、按日期倒序、缺了就告警并过滤；⑥ 把两张红盾 webp 读成 base64 data URI；⑦ 替换 10 个占位符 `__DEALS_JSON__`、`__SIGNALS_JSON__`、`__MODULES_JSON__`、`__GLOSSARY_JSON__`、`__UPDATES_JSON__`、`__MODULE_TEMPLATES__`、`__DEFAULT_MODULES__`、`__SHIELD_EMBLEM__`、`__SHIELD_CREST__`、`__YEARS__`（模板里出现 3 次）；⑧ **保护**：替换完再查一遍，只要还剩一个 `__XXX__` 就 `SystemExit` 报错退出，不产出半成品；⑨ 打印统计行对账。
@@ -152,7 +152,7 @@ research/ai-security-2026.html  (单文件，712,268 字节)
 现在的统计行：
 
 ```
-written: research/ai-security-2026.html | html bytes: 712268 | deals: 177 | signals: 98 | terms: 59 | modules: 2 | updates: 3 | cover: 2025-01 → 2026-12 | years: 2025–2026
+written: research/ai-security-2026.html | html bytes: 736830 | deals: 177 | signals: 98 | terms: 59 | modules: 2 | updates: 3 | cover: 2025-01 → 2026-12 | years: 2025–2026
 ```
 
 首页的「更新至」「N 家强对标」「N 条术语」「全库 N 条索引就绪」「COVERAGE」「披露资本」「国内 N 笔」全是 JS 按内嵌数据现算，模板里没有写死的数字。每天只加 JSON、重跑构建，统计自己就对。
@@ -172,7 +172,7 @@ md5sum /tmp/live.html research/ai-security-2026.html
 
 第 5 步通常几十秒就 `built`；`errored` 一般是 `CNAME` 或 `.nojekyll` 被删、或 `index.html` 为空。第 6 步两个 MD5 必须一样、字节数等于本地；不一样多半是 CDN 还在回旧缓存，等一两分钟再测，别急着重推。
 
-当前线上基线（2026-12-09 01:15，液态玻璃 2.0）：HTTP 200，**644,176 字节**，MD5 `a858ef20b267afe9966c73f1db81eb2b`，与本地 `research/ai-security-2026.html` 一致。图标资源另行实测：`/apple-touch-icon.png` 36,037 字节 `image/png`、`/icon-192.png` 40,932、`/icon-512.png` 283,192、`/favicon.png` 5,626、`/manifest.webmanifest` `application/manifest+json`，全部 HTTP/2 200。
+当前线上基线（2026-12-09 13:1x，VISUAL V4）：HTTP 200，**736,830 字节**，MD5 `01e66cd5862d116f0f9c39ccf02a0a59`，与本地 `research/ai-security-2026.html` 一致。图标资源另行实测：`/apple-touch-icon.png` 36,037 字节 `image/png`、`/icon-192.png` 40,932、`/icon-512.png` 283,192、`/favicon.png` 5,626、`/manifest.webmanifest` `application/manifest+json`，全部 HTTP/2 200。
 
 ## 7. 每日自动更新
 
@@ -231,9 +231,9 @@ md5sum /tmp/live.html research/ai-security-2026.html
 | 已注册模块 | 2（`me-v1`、`ai-v2`，都是 2026-12-05） |
 | 外链 | 294 条 / 263 个唯一 URL / 143 个域名 |
 | 构建输出 | `deals 177 / signals 98 / terms 59 / modules 2 / updates 3`，cover `2025-01 → 2026-12` |
-| 页面 | 712,268 字节，MD5 `770f3a147962b9aaa80faf038214eb51`（液态玻璃 2.0 + 速览条 + VISUAL V3 装饰层） |
+| 页面 | 736,830 字节，MD5 `01e66cd5862d116f0f9c39ccf02a0a59`（液态玻璃 2.0 + 速览条 + VISUAL V4 装饰层） |
 | 线上 | HTTP 200，字节与 MD5 与本地一致 |
-| 站点产物最新 commit | `4a457be`（2026-12-09 12:20，「首页视觉：朱红丝带光波 + 红盾雷达光环 + 卡片小图案，玻璃反光再提亮」） |
+| 站点产物最新 commit | 见 git log（2026-12-09 13:1x「首页视觉 V4：光纤数据流光束 + 三维椭圆光环 + 精密锁定仪 + 极客卡片暗纹」） |
 
 ## 11. 还开着的事
 

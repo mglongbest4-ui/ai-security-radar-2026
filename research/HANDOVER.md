@@ -6,7 +6,7 @@
 
 ## 0. 三十秒版
 
-- 线上：<https://ai.neomingze.ccwu.cc/>，纯静态单文件，712,268 字节，MD5 `770f3a147962b9aaa80faf038214eb51`（2026-12-09 12:20，首页 VISUAL V3 装饰升级版，commit `4a457be`）
+- 线上：<https://ai.neomingze.ccwu.cc/>，纯静态单文件，736,830 字节，MD5 `01e66cd5862d116f0f9c39ccf02a0a59`（2026-12-09 13:10，首页 VISUAL V4 装饰升级版）
 - 数据：`research/` 下四份 deals/signals JSON（177 / 98）+ 术语（59）+ 推送日志 `ai-security-updates.json`（3 期）+ `modules/*.html`（2 个已注册）
 - 构建：`python3 research/build_page.py`，输出统计行必须等于 `deals 177 | signals 98 | terms 59 | modules 2 | updates 3`
 - 部署仓：`/workspace/.deploy-gh-pages`，远端 `mglongbest4-ui/ai-security-radar-2026`；仓库根 `README.md` 只放 `main`，**别撒到 `gh-pages` 网站根目录**
@@ -23,7 +23,7 @@ python3 research/build_page.py               # 确认没问题再写正式文件
 期望输出（2026-12-09 12:26 实测）：
 
 ```
-written: research/ai-security-2026.html | html bytes: 712268 | deals: 177 | signals: 98 | terms: 59 | modules: 2 | updates: 3 | cover: 2025-01 → 2026-12 | years: 2025–2026
+written: research/ai-security-2026.html | html bytes: 736830 | deals: 177 | signals: 98 | terms: 59 | modules: 2 | updates: 3 | cover: 2025-01 → 2026-12 | years: 2025–2026
 ```
 
 对着四件事看：
@@ -177,7 +177,7 @@ md5sum /tmp/live.html research/ai-security-2026.html
 13. **首页不许再垂直居中（2026-12-09 定）**：`#view-home` 一旦用回 `justify-content: space-between` 加 `.home-center { margin: auto 0 }`，iPhone 15/16 Pro Max 这种长屏顶上就会空出一大块（龙哥真机截图 `IMG_4651` 的原问题）。现在的做法是 `flex-start` + 主视觉里 4 个 `.hc-gap` 弹性留白（`max-height: 30px`）把多余高度平摊到四道缝里。**调布局时别把 .hc-gap 删了或把 max-height 放大到 40px 以上**，否则又会在某一处堆出黑空。
 14. **今日情报速览条（2026-12-09 加）**：首页顶栏正下方的 `#intel-brief`，文案全部由 `initIntelBrief()` 从 `UPDATES[0]` 现算（日期 / 新增条数 / 当天第一条动态标题），**千万不要把它写成写死文案**，否则每日 08:00 加了新数据它不会变。改推送日志的 `summary` 不会影响速览条（它优先用当天第一条行业动态标题），所以当天有动态时「重点」以动态标题为准。没有推送记录时它自己隐藏（`bar.hidden = true`），不需要手动删节点。
 
-15. **VISUAL V3 装饰层（2026-12-09 加）**：`template_v2.html` 的 `<style>` 最末尾夹在 `/* ==== VISUAL V3 … START ==== */` 与 `/* ==== VISUAL V3 END ==== */` 之间，只放首页装饰（背景朱红丝带、红盾雷达环、卡片小图案、玻璃提亮）。四条硬规矩：① **一个盒模型尺寸都不许改**，包括 padding / margin / border-width / 字号 / 栅格；390×700 基线是口号底边 686px、`scrollWidth` 390，改完拿 `tmp/shoot_home_v3.py` 量一次；② **`.hero-emblem` 现在是 `z-index:-1`**，雷达环、椭圆辉光才能从速览条和更新胶囊的玻璃后面透出来；把它改回 `z-index:auto` 环就会压到按钮和文字上；③ 丝带是两层静态 SVG + `transform` 动画，**别给 `path` 加动画、别在手机端提高 `backdrop-filter` 清晰度**（手机端仍 ≤18px），`prefers-reduced-motion` 下必须静止；④ 卡片里的小图案一律 `pointer-events:none`、`z-index:0`，文字层 `z-index:1`，**别把图案挪到 `.pc-body` 里或提高层级**，否则会抢字。二级页面用 `html[data-view="workspace"]` 把丝带降了两档，改的时候别删这条。
+15. **VISUAL V4 装饰层（2026-12-09 13:10 加，已整段取代 V3）**：`template_v2.html` 的 `<style>` 最末尾夹在 `/* ==== VISUAL V4 … START ==== */` 与 `/* ==== VISUAL V4 END ==== */` 之间，是首页装饰的唯一入口（旧的 VISUAL V3 段落已经整段替换掉，模板里不再有两套装饰规则）。四条硬规矩：① **一个盒模型尺寸都不许改**，包括 padding / margin / border-width / 字号 / 栅格；390×700 基线是口号底边 686px、`scrollWidth` 390，改完拿 `tmp/shoot_v4.py` 量一次；② **`.hero-emblem` 是 `z-index:-1`**，光环、暗池、雷达才能从速览条和胶囊的玻璃后面透出来；改回 `z-index:auto` 环就会压字；③ 光环由「`.ef-orbit`（-14° 椭圆）+ `.ef-orbit-ring`（SVG 描边渐变）+ `.ef-spark` 星点 + `.ef-orbit-dash` 虚线外轨」四件组成，**任何一件的宽度超过 300% 都会在窄屏撑出横向滚动**（`.ef-pool` 曾是 430%，在 393 宽撑到 399、430 宽撑到 443，已收到 296%）；④ 四张卡图案一律 `pointer-events:none`、`z-index:0`、各自带方向遮罩，文字层 `z-index:1`，**别把图案挪进 `.pc-body` 或提高层级**，也别去掉遮罩——去掉就会压标题和页脚；二级页面用 `html[data-view="workspace"]` 把光纤降两档，改的时候别删这条。
 
 ## 7. 验证清单（每次上线前勾一遍）
 
@@ -191,8 +191,8 @@ md5sum /tmp/live.html research/ai-security-2026.html
 - [ ] 手机 390×700 一打开：顶栏 + 速览条 + 红盾 + 更新胶囊 + 4 项统计 + 4 张模块卡 + 口号全部在首屏（基线：口号底边 686px）；「披露资本 4,784 亿元（$66.0B）」不折字、无横向滚动
 - [ ] 首页速览条显示的是 `UPDATES[0]` 那一天（日期 / 条数 / 重点标题），点一下直接落到当天明细；把 UPDATES 清空后它整条消失、不留空框
 - [ ] 顶栏与红盾之间没有大块空档（393×852 实测 12px，改完拿 `getBoundingClientRect()` 量一次）
-- [ ] 首页装饰没压字：速览条、红盾、更新胶囊、统计条、四卡、口号之间不互相遮挡（雷达环只能从玻璃后面透出来）
-- [ ] 首屏截图对一遍暗/瓷两套：`393×852`、`390×700`、`1440×900` 都无溢出、无糊字（脚本 `tmp/shoot_home_v3.py`）
+- [ ] 首页装饰没压字：速览条、红盾、更新胶囊、统计条、四卡、口号之间不互相遮挡（光环/雷达只能从玻璃后面透出来；点阵地球必须让开「N 条 · N 术语」胶囊与页脚）
+- [ ] 首屏截图对一遍暗/瓷两套：`393×852`、`390×700`、`1440×900` 都无溢出、无糊字（脚本 `tmp/shoot_v4.py`，出图前缀 `research/preview/v4home-*`、`v4zoom-*`、`v4cards-*`）
 - [ ] `gh api …/pages` 为 `built`，`curl` HTTP 200、字节与 MD5 与本地一致
 - [ ] `git status` 里只有该提交的文件，没有临时页面、日志、备份
 
