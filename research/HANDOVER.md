@@ -6,7 +6,7 @@
 
 ## 0. 三十秒版
 
-- 线上：<https://ai.neomingze.ccwu.cc/>，纯静态单文件，736,830 字节，MD5 `01e66cd5862d116f0f9c39ccf02a0a59`（2026-12-09 13:10，首页 VISUAL V4 装饰升级版）
+- 线上：<https://ai.neomingze.ccwu.cc/>，纯静态单文件，737,277 字节，MD5 `03c143ccd3353a14c30e7541bf7036c4`（2026-12-09 13:10，首页 VISUAL V4 装饰升级版）
 - 数据：`research/` 下四份 deals/signals JSON（177 / 98）+ 术语（59）+ 推送日志 `ai-security-updates.json`（3 期）+ `modules/*.html`（2 个已注册）
 - 构建：`python3 research/build_page.py`，输出统计行必须等于 `deals 177 | signals 98 | terms 59 | modules 2 | updates 3`
 - 部署仓：`/workspace/.deploy-gh-pages`，远端 `mglongbest4-ui/ai-security-radar-2026`；仓库根 `README.md` 只放 `main`，**别撒到 `gh-pages` 网站根目录**
@@ -23,7 +23,7 @@ python3 research/build_page.py               # 确认没问题再写正式文件
 期望输出（2026-12-09 12:26 实测）：
 
 ```
-written: research/ai-security-2026.html | html bytes: 736830 | deals: 177 | signals: 98 | terms: 59 | modules: 2 | updates: 3 | cover: 2025-01 → 2026-12 | years: 2025–2026
+written: research/ai-security-2026.html | html bytes: 737277 | deals: 177 | signals: 98 | terms: 59 | modules: 2 | updates: 3 | cover: 2025-01 → 2026-12 | years: 2025–2026
 ```
 
 对着四件事看：

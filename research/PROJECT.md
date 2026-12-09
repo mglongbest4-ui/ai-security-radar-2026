@@ -144,7 +144,7 @@ research/template_v2.html (6,673 行，v2 UI，只放占位符)
   + updates.json (2 期推送) + modules/*.html (2 个已注册)
   + assets/shield-emblem.webp + assets/shield-crest.webp（红盾内联图）
         ↓  python3 research/build_page.py
-research/ai-security-2026.html  (单文件，736,830 字节)
+research/ai-security-2026.html  (单文件，737,277 字节)
 ```
 
 `build_page.py`（216 行）干九件事：① 合并四份主数据、按 `date` 倒序；② 算覆盖区间 `2025-01` → `2026-12` 和 `YEARS` = `2025–2026`；③ 把术语扁平 `terms[].cat` 转成 `categories[].terms` 并算总数（每条带上 `id`，供通知面板跳转）；④ 从 `MODULES` 注册表生成模块列表、默认打开哪一版、每个模块的 `<template>` 片段；⑤ 读 `ai-security-updates.json`，校验里面的 id 真实存在、按日期倒序、缺了就告警并过滤；⑥ 把两张红盾 webp 读成 base64 data URI；⑦ 替换 10 个占位符 `__DEALS_JSON__`、`__SIGNALS_JSON__`、`__MODULES_JSON__`、`__GLOSSARY_JSON__`、`__UPDATES_JSON__`、`__MODULE_TEMPLATES__`、`__DEFAULT_MODULES__`、`__SHIELD_EMBLEM__`、`__SHIELD_CREST__`、`__YEARS__`（模板里出现 3 次）；⑧ **保护**：替换完再查一遍，只要还剩一个 `__XXX__` 就 `SystemExit` 报错退出，不产出半成品；⑨ 打印统计行对账。
@@ -152,7 +152,7 @@ research/ai-security-2026.html  (单文件，736,830 字节)
 现在的统计行：
 
 ```
-written: research/ai-security-2026.html | html bytes: 736830 | deals: 177 | signals: 98 | terms: 59 | modules: 2 | updates: 3 | cover: 2025-01 → 2026-12 | years: 2025–2026
+written: research/ai-security-2026.html | html bytes: 737277 | deals: 177 | signals: 98 | terms: 59 | modules: 2 | updates: 3 | cover: 2025-01 → 2026-12 | years: 2025–2026
 ```
 
 首页的「更新至」「N 家强对标」「N 条术语」「全库 N 条索引就绪」「COVERAGE」「披露资本」「国内 N 笔」全是 JS 按内嵌数据现算，模板里没有写死的数字。每天只加 JSON、重跑构建，统计自己就对。
@@ -172,7 +172,7 @@ md5sum /tmp/live.html research/ai-security-2026.html
 
 第 5 步通常几十秒就 `built`；`errored` 一般是 `CNAME` 或 `.nojekyll` 被删、或 `index.html` 为空。第 6 步两个 MD5 必须一样、字节数等于本地；不一样多半是 CDN 还在回旧缓存，等一两分钟再测，别急着重推。
 
-当前线上基线（2026-12-09 13:1x，VISUAL V4）：HTTP 200，**736,830 字节**，MD5 `01e66cd5862d116f0f9c39ccf02a0a59`，与本地 `research/ai-security-2026.html` 一致。图标资源另行实测：`/apple-touch-icon.png` 36,037 字节 `image/png`、`/icon-192.png` 40,932、`/icon-512.png` 283,192、`/favicon.png` 5,626、`/manifest.webmanifest` `application/manifest+json`，全部 HTTP/2 200。
+当前线上基线（2026-12-09 13:1x，VISUAL V4）：HTTP 200，**737,277 字节**，MD5 `03c143ccd3353a14c30e7541bf7036c4`，与本地 `research/ai-security-2026.html` 一致。图标资源另行实测：`/apple-touch-icon.png` 36,037 字节 `image/png`、`/icon-192.png` 40,932、`/icon-512.png` 283,192、`/favicon.png` 5,626、`/manifest.webmanifest` `application/manifest+json`，全部 HTTP/2 200。
 
 ## 7. 每日自动更新
 
@@ -231,7 +231,7 @@ md5sum /tmp/live.html research/ai-security-2026.html
 | 已注册模块 | 2（`me-v1`、`ai-v2`，都是 2026-12-05） |
 | 外链 | 294 条 / 263 个唯一 URL / 143 个域名 |
 | 构建输出 | `deals 177 / signals 98 / terms 59 / modules 2 / updates 3`，cover `2025-01 → 2026-12` |
-| 页面 | 736,830 字节，MD5 `01e66cd5862d116f0f9c39ccf02a0a59`（液态玻璃 2.0 + 速览条 + VISUAL V4 装饰层） |
+| 页面 | 737,277 字节，MD5 `03c143ccd3353a14c30e7541bf7036c4`（液态玻璃 2.0 + 速览条 + VISUAL V4 装饰层） |
 | 线上 | HTTP 200，字节与 MD5 与本地一致 |
 | 站点产物最新 commit | 见 git log（2026-12-09 13:1x「首页视觉 V4：光纤数据流光束 + 三维椭圆光环 + 精密锁定仪 + 极客卡片暗纹」） |
 
