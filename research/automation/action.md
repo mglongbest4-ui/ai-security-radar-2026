@@ -19,6 +19,7 @@ flexible: true
   - `research/template_v2.html`（网页模板，当前是用户自己改好的「暗夜朱砂 · 液态玻璃」v2 UI；只替换占位符，**不要手改模板里的样式和交互**）
   - `research/build_page.py`（读上面所有 JSON + 模板，输出 `research/ai-security-2026.html`）
 - 部署目录与远端：`/workspace/.deploy-gh-pages`（对应 GitHub 公开仓库 `mglongbest4-ui/ai-security-radar-2026`，需推送 `main` 与 `gh-pages` 两条分支，保留 `CNAME` 与 `.nojekyll`）。**仓库根 `README.md` 只属于 `main`，绝不能带进 `gh-pages`**（`gh-pages` 根目录就是网站，带上它线上会多出 `/README.md`），所以不要再用 `git push origin main:gh-pages` 那一招。
+- 仓库 `main` 是数据的总库副本：`research/` 下的 JSON、模板、脚本、`modules/`、`automation/action.md` 都在 `main` 上（2026-12-16 补齐）。**当天改过的数据必须同一天跟着 `index.html` 一起提交到 `main`**，不许本地新版、总库旧版；`gh-pages` 仍然只收 `index.html` 与图标等站点文件。
 
 ## 执行步骤
 
@@ -45,7 +46,7 @@ flexible: true
      ```bash
      cd /workspace/.deploy-gh-pages
      git fetch origin && git status -sb
-     git add index.html && git commit -m "每日更新 YYYY-MM-DD：…"
+     git add index.html research/ai-security-2026-signals.json research/ai-security-2026-deals.json research/ai-security-glossary.json research/ai-security-updates.json && git commit -m "每日更新 YYYY-MM-DD：…"
      git push origin main
      git branch -f gh-site origin/gh-pages
      git checkout gh-site
@@ -55,7 +56,9 @@ flexible: true
      git checkout main && git branch -D gh-site
      ```
 
-     之后等 GitHub Pages 构建完成（`gh api repos/mglongbest4-ui/ai-security-radar-2026/pages` 到 `status: built`），实测 `curl -sL https://ai.neomingze.ccwu.cc/` 确认返回 HTTP 200、字节数与 MD5 和本地一致，并用 `curl -s -o /dev/null -w '%{http_code}' https://ai.neomingze.ccwu.cc/README.md` 确认是 404（表示 README 没漏到网站根目录）。
+     当天若还新增了 `research/modules/*.html` 或在 `build_page.py` 里注册了新版本，把那个模块文件也加进 `git add`（`git add research/modules/新文件.html research/build_page.py`）。`main` 上的 `git add` 只点这一天的数据文件，**永远不要用 `git add -A`**。
+
+     之后等 GitHub Pages 构建完成（`gh api repos/mglongbest4-ui/ai-security-radar-2026/pages` 到 `status: built`），实测 `curl -sL https://ai.neomingze.ccwu.cc/` 确认返回 HTTP 200、字节数与 MD5 和本地一致，并用 `curl -s -o /dev/null -w '%{http_code}' https://ai.neomingze.ccwu.cc/README.md` 确认是 404（表示 README 没漏到网站根目录）。另回读 `main` 上 `research/` 的数据文件字节数，确认与本地一致（`gh api repos/mglongbest4-ui/ai-security-radar-2026/contents/research/ai-security-2026-signals.json --jq .size`）。
 
 ## 模板约定（跑构建前先读一遍；自动更新不要动模板）
 
