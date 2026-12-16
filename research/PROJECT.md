@@ -1,9 +1,11 @@
 # 网安战略情报（AI 安全 2025–2026 投融资与战略动态）· 项目说明
 
-一句话：这是一份「AI 安全赛道的钱和事」的活档案——177 笔投融资、98 条行业动态、59 条行业术语，外加两份按日期存档的长文（公司现状、AI 分析），做成一个单文件网页，每天北京时间 08:00 自动更新上线。
+一句话：这是一份「AI 安全赛道的钱和事」的活档案——187 笔投融资、148 条行业动态、84 条行业术语，外加两份按日期存档的长文（公司现状、AI 分析），做成一个单文件网页，每天北京时间 08:00 自动更新上线。
 
 - 网址：<https://ai.neomingze.ccwu.cc/> · 仓库：`mglongbest4-ui/ai-security-radar-2026`（public，默认 `main`，站点走 `gh-pages`）
-- 本文数字核对时间：2026-12-09 12:26。都跑命令或读文件核过；核不到的写「待确认」，不编。
+- 本文数字核对时间：2026-12-16 21:00（构建统计行 `deals 187 | signals 148 | terms 84 | modules 2 | updates 10`，线上 924,344 字节）。
+
+> **读法提示**：本文正文（第 3–5 节）是按 2026-12-09 12:26 那一版逐项写细的，里面出现的 175 / 98 / 59 / 2 / 2、「更新至 2026.12.08」等局部数字属于当时快照，**口径和字段没有变，只是条数长了**。任何统计值以 `python3 research/build_page.py` 打出的统计行为准，不要照抄正文里的旧数字。接手步骤、踩坑、待拍板事项看 `HANDOVER.md`。
 
 ## 1. 凭什么值得看
 
@@ -20,7 +22,7 @@
 | 托管 | GitHub Pages，源分支 `gh-pages`（仓库根目录），Pages 状态 `built` |
 | 域名 | `ai.neomingze.ccwu.cc`，CNAME 指 GitHub Pages，Cloudflare 开橙云（Proxied） |
 | HTTPS | 证书由 Cloudflare 边缘签（`Full` 模式）；GitHub 侧 `https_enforced: false`，发链接一律用 `https://` |
-| `main` 分支 | 也放站点产物（`index.html`、`CNAME`、`.nojekyll`），另加本目录两份文档 |
+| `main` 分支 | 也放站点产物（`index.html`、`CNAME`、`.nojekyll`），另加 `research/` 全部源码、数据与文档 |
 | 本地部署目录 | `/workspace/.deploy-gh-pages`（就是该仓库的 clone，推送都从这里发） |
 
 `main` 和 `gh-pages` 推同一个 `index.html`：Pages 只认 `gh-pages`，而日常提交习惯走 `main`；只推一边会「推了没生效」，所以两边一起推。

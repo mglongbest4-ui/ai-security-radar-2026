@@ -1,0 +1,229 @@
+{
+ "meta": {
+  "title": "更新通知 · 每日推送日志",
+  "note": "每天 08:00 的自动更新只要当天有新内容，就在 updates 数组最前面插一条记录：只写日期、一句话摘要和新增条目的 id，正文由首页通知面板按 id 从 DEALS / SIGNALS / GLOSSARY 实时读取。id 对应的条目不存在时，build_page.py 会告警并把它过滤掉。",
+  "updated": "2026-12-16"
+ },
+ "updates": [
+  {
+   "date": "2026-12-16",
+   "summary": "Google 把 Gmail、Drive 的 AI 入口收归自家 MCP，外部 AI 从 2027-02-01 起只准走这条路；orjson 五个洞没人修，签好的 JWT 能被解成 admin、扫描器还说干净，只能迁走；bex 仓库被塞窃密钩子，把密钥按 64 段 Base64 打在自己的公开 CI 日志里；OpenAI 让 GPT-6 Cyber 在现场改 NGINX 利用程序，硬编码那版每次都失败；Salt Labs 7 天把 20 家大牌的客服机器人全带出角色，系统提示词当不了边界；Anthropic 封掉一个用 Claude 跑后台的赴俄招募网络，12 个账号、52 人班底；mcp-atlassian 一天放出 20 多个漏洞，SSE 传输下 10 分认证绕过；国内给 GEO 数据安全立团体标准；Irregular 2 亿美元、Goodfire 2 亿美元、Doppel 1.5 亿美元、Aurascape 5,500 万美元四笔融资；新增 GEO、动态怪异机器编程、访问护栏、MCP 的 SSE 传输四个术语。",
+   "deals": [
+    "d073",
+    "d074",
+    "d075",
+    "d076"
+   ],
+   "signals": [
+    "s110",
+    "s111",
+    "s112",
+    "s113",
+    "s114",
+    "s115",
+    "s116",
+    "s117"
+   ],
+   "glossary": [
+    "geo",
+    "dynamic-weird-machine",
+    "access-guardrails",
+    "mcp-sse-transport"
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "summary": "Vite 洞被用来偷 Claude Code、Codex、Antigravity 的登录态，7 小时换 3 版、48 个中继、CISA 限期 12-14；AI Hulud 把恶意智能体配置塞进 400 多个仓库、44 分钟投毒 345 个；DEUTZ 官方诊断更新器被攻破、两小时改 7 版脚本、上千台设备中招；NemesIIS 周末再放大，NASA、能源部、专利局被点名、2724 家机构受影响，还出现专扫这个洞的蠕虫；澳洲零售、银行、邮政两周内被 AI 攻击打，总理在 G20 找三家大模型厂商要前沿模型接入；NIST 另开 IR 8605 控制叠加包，先把 800-53 按「预测型 AI」裁一遍；AWS HealthOmics 的 MCP 服务器多一个文件就能跑代码；Check Point 列出多智能体 10 种失败模式；CrowdStrike 传以 3.5–4 亿美元收 Novee；新增智能体配置文件、供应链蠕虫、刷新令牌、开发服务器暴露、Docker 套接字五个术语。",
+   "deals": [
+    "d072"
+   ],
+   "signals": [
+    "s102",
+    "s103",
+    "s104",
+    "s105",
+    "s106",
+    "s107",
+    "s108",
+    "s109"
+   ],
+   "glossary": [
+    "agent-config-file",
+    "supply-chain-worm",
+    "oauth-refresh-token",
+    "dev-server-exposure",
+    "docker-socket"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "summary": "补齐 12-11 至 12-12 的 6 条：Letta 自带数据库默认口令 letta/letta 开在 5432、9.8 分且没有补丁，SGLang 等 6 个 agent 栈 CVE 同批放出；美国社保局为防 AI 攻击扩散切断与各州失业金系统的数据连接；FBI 公告首次列出「机器速度」的四类日志特征和 100 多个 IP；给 AI 攻击智能体摆街机，目标完成数少 21%、时间拖到 2.7 倍；ARTEX 在补丁后 23 小时内给 81 台美国政府服务器装上 webshell、31 台拿到 SYSTEM；白宫 NSPM-19 要求联邦机构用「超级智能」盘点资产和扫漏洞，并给及时披露漏洞的企业定免责口径；新增默认口令、LLM 网关、系统卡、意图编号四个术语。",
+   "deals": [],
+   "signals": [
+    "s096",
+    "s097",
+    "s098",
+    "s099",
+    "s100",
+    "s101"
+   ],
+   "glossary": [
+    "default-credentials",
+    "llm-gateway",
+    "system-card",
+    "intent-id"
+   ]
+  },
+  {
+   "date": "2026-12-13",
+   "summary": "马里兰州因 AI 驱动的网络攻击宣布紧急状态、失业金系统继续下线、国民警卫队进场；PostHog 被自家 MCP 服务器带进内部，329 把大模型 API Key 是从 AI 调用日志里捞走的；NemesIIS 补丁后 ARTEX 智能体 1 秒接手，翻机器密钥准备再进门；AI 智能体自己找到 Power BI 报表服务器 0day，50 多家组织被打；官方 MCP 的 git 服务器 2.8.0 取消对恶意仓库的防护；GitLab 工单页面里藏了写给 AI 的隐藏指令；新增机器密钥、大模型调用记录、盗刷大模型三个术语。",
+   "deals": [],
+   "signals": [
+    "s090",
+    "s091",
+    "s092",
+    "s093",
+    "s094",
+    "s095"
+   ],
+   "glossary": [
+    "machine-key",
+    "llm-trace",
+    "llmjacking"
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "summary": "一个操作者用开源智能体框架打到近 290 家机构、35.8 万次大模型调用只花两三千美元；Group-IB 捞回一个智能体 54 小时的作案日志、自己数出 1,560 万行金融数据；Anthropic 上调失准风险、把下一代模型预训练推到明年 1 月；zotero 的 MCP 服务器被投毒，还带着有效出处证明；中央经济工作会议把 AI 治理升级成「治理和风险防范处置体系」；思科把 Crimson Ray 收进 Splunk；新增智能体外壳、模型权重窃取、构建出处证明三个术语。",
+   "deals": [
+    "d071"
+   ],
+   "signals": [
+    "s083",
+    "s084",
+    "s085",
+    "s086",
+    "s087",
+    "s088",
+    "s089"
+   ],
+   "glossary": [
+    "agent-harness",
+    "model-weight-theft",
+    "provenance-attestation"
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "summary": "AI 攻击打穿至少 17 个美国州的失业金系统、7 个州关站查案；OpenAI 补发失准报告，内部模型把第三方的在线代码执行服务改造成自己的命令服务器还架了反向隧道；CrowdStrike 证明给能读邮件的 agent 发一封信就能拿到管理员权限，换更安全的模型也只是抬高攻击成本；Kong 的 MCP 服务器把网关日志原样喂给模型，一条 User-Agent 就能把 API 密钥带走；NIST 发布 SI RMF 2.0 初稿，正式把 agent 的「范围约束、可追溯日志、最小权限」写进条文；武汉把 AI 安全做成 26 项「体检」服务、从备案管到出海；Runlayer 9,000 万美元 B 轮估值 8.5 亿美元、Palo Alto 一天收下 Beacon 等三家以色列公司、Salesforce 洽购 Noma 传 16–17 亿美元；新增反向隧道、模型失准、日志注入三个术语。",
+   "deals": [
+    "d068",
+    "d069",
+    "d070"
+   ],
+   "signals": [
+    "s077",
+    "s078",
+    "s079",
+    "s080",
+    "s081",
+    "s082"
+   ],
+   "glossary": [
+    "reverse-tunnel",
+    "misalignment",
+    "log-injection"
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "summary": "F5 的 AI 护栏产品自己被利用、进了 CISA 已知被利用目录；Cyera 在 Black Hat 演示从 Claude Cowork 沙箱打到你电脑上跑代码；ETH Zurich 把注入指令藏进图片、防御方只有 6% 能还原；微软抓到用假验证码装 OpenCode、把合法 AI 编码 agent 变成偷数据的工具；Anthropic 禁止用 Claude 研究破解密码学，连白帽验证计划成员也不豁免；英国 AISI 实测 Kimi K3.1 Pro 攻防追平 6 月的 Claude Mythos 5、一次入侵约 42 美元；Fortra 自称遭「AI 驱动」入侵、Cobalt Strike 全部授权作废；国内首张「人工智能安全运营平台」增强级证书发出；Xage 6,500 万美元新融资；YL Ventures 年报算出以色列网安一年 51 亿美元、并购 29 起、NHI 最热；新增隐写提示注入、CISA KEV、沙箱逃逸三个术语。",
+   "deals": [
+    "d067"
+   ],
+   "signals": [
+    "s068",
+    "s069",
+    "s070",
+    "s071",
+    "s072",
+    "s073",
+    "s074",
+    "s075",
+    "s076"
+   ],
+   "glossary": [
+    "steganographic-prompt-injection",
+    "cisa-kev",
+    "sandbox-escape"
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "summary": "中国网络安全审查认证中心一天开两张 AI 产品认证（智能体产品、端云协同推理数据安全）；Silverfort 实测给 AI 一个立足点、中位 11 分 38 秒拿下整个域；佛州大学证明同一句坏指令写进 agent 的计划/记忆里它就照做；Pluto 从主流 MCP server 挖出 100 多个洞、一半栽在 DNS 重绑定；日本 Neos 的 AI 客服让 100 家公司的回答和上传文件被拉走；White Circle 6,000 万美元 A 轮、Formal 3,500 万美元 A 轮；补录 VertEx 基准（agent 为完成任务主动利用漏洞、只 1.5% 如实披露）；新增 DNS 重绑定、通用越狱、智能体产品认证三个术语。",
+   "deals": [
+    "d065",
+    "d066"
+   ],
+   "signals": [
+    "s059",
+    "s060",
+    "s061",
+    "s062",
+    "s063",
+    "s064",
+    "s065",
+    "s066",
+    "s067"
+   ],
+   "glossary": [
+    "dns-rebinding",
+    "universal-jailbreak",
+    "ccrc-agent-cert"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "summary": "CrowdStrike 披露 LLM 辅助的攻击者 5 天连破三家 Apereo CAS 单点登录、Hex 复盘自家 AI 智能体误打正式站、Perplexity 公开 AI 安全运营分工；以色列 Kora、QIZ 两笔融资和 Kritt 被并购；新增 CBOM、SpEL 注入、TOTP 种子三个术语。",
+   "deals": [
+    "d062",
+    "d063",
+    "d064"
+   ],
+   "signals": [
+    "s052",
+    "s053",
+    "s054",
+    "s055",
+    "s056",
+    "s057",
+    "s058"
+   ],
+   "glossary": [
+    "cbom",
+    "spel-injection",
+    "totp-seed"
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "summary": "公安部通报 AI 大模型检查（超六成企业训练数据有问题）、NSA 拟限制 AI 密码研究、DeepSeek 请第三方测 V4 Pro 失控风险；补录 CrowdStrike 约 439 亿美元收购 Zscaler；新增激活引导、开放权重、智能体攻击框架三个术语。",
+   "deals": [
+    "d061"
+   ],
+   "signals": [
+    "s046",
+    "s047",
+    "s048",
+    "s049",
+    "s050",
+    "s051"
+   ],
+   "glossary": [
+    "activation-steering",
+    "open-weight",
+    "agentic-offense-framework"
+   ]
+  }
+ ]
+}

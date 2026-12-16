@@ -24,16 +24,20 @@
 ├── research/
 │   ├── template_v2.html                # 页面模板：结构、样式、交互（数据走占位符）
 │   ├── build_page.py                   # 构建脚本：JSON + 模板 → 单文件页面
+│   ├── make_icons.py                   # 从红盾源图出全套 PWA / iOS 图标
 │   ├── ai-security-2025-deals.json     # 2025 年投融资与并购
 │   ├── ai-security-2026-deals.json     # 2026 年投融资与并购
 │   ├── ai-security-2025-signals.json   # 2025 年行业动态
 │   ├── ai-security-2026-signals.json   # 2026 年行业动态
 │   ├── ai-security-glossary.json       # 行业术语库
 │   ├── ai-security-updates.json        # 每日推送日志（速览条与更新弹窗的数据源）
+│   ├── deals_gap_2025_2026.json        # 融资缺口盘点（待补录候选，不上线）
 │   ├── modules/                        # 「我的情况 / AI 分析」正文片段
-│   ├── assets/                         # 红盾图标等图片资源
+│   ├── assets/                         # 红盾源图与网页用图
+│   ├── automation/action.md            # 每天 08:00 定时任务正文（副本）
+│   ├── archive/                        # 历史一次性补丁脚本存档（不要再跑）
 │   ├── PROJECT.md                      # 项目说明：页面结构、数据字段、口径
-│   └── HANDOVER.md                     # 接手文档：怎么跑、哪里容易出错
+│   └── HANDOVER.md                     # 项目接手包：七项齐全，读完即可从零接手
 ├── apple-touch-icon.png                # iOS 桌面图标
 ├── icon-192.png / icon-512.png         # PWA 图标
 ├── favicon.png
@@ -54,12 +58,12 @@ python3 research/build_page.py
 脚本读取 `research/` 下各份 JSON，替换 `research/template_v2.html` 中的占位符，生成单文件页面 `research/ai-security-2026.html`（发布时复制为 `index.html`）。结束时打印一行统计，用来对账：
 
 ```
-written: research/ai-security-2026.html | html bytes: … | deals: 175 | signals: 89 | terms: 56 | modules: 2 | updates: 2 | cover: 2025-01 → 2026-12
+written: research/ai-security-2026.html | html bytes: 924344 | deals: 187 | signals: 148 | terms: 84 | modules: 2 | updates: 10 | cover: 2025-01 → 2026-12
 ```
 
 条数与 JSON 实际内容对得上再发布；构建失败会直接报「未替换的占位符」，不会产出半成品页面。
 
-> 当前规模（2026-12-09 快照）：投融资 175 笔、行业动态 89 条、术语 56 条、版本文档 2 篇、推送日志 2 期。数字由数据现算，数据变页面就变。
+> 当前规模（2026-12-16 核验）：投融资 187 笔（★ 强对标 20 家）、行业动态 148 条、术语 84 条 / 6 组、版本文档 2 篇、推送日志 10 期；线上页面 924,344 字节。数字由数据现算，数据变页面就变。
 
 ## 每日更新与发布
 
