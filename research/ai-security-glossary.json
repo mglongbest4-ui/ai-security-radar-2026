@@ -2,9 +2,9 @@
  "meta": {
   "title": "行业术语",
   "subtitle": "大白话速查",
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "note": "词条随每天的新闻增量更新，每条都能点开原文核对定义。看不懂某个词时，在行业动态里直接搜它，这个栏目会自动展开。",
-  "count": 84
+  "count": 87
  },
  "categories": [
   {
@@ -878,6 +878,36 @@
    "plain": "MCP 服务器给远程客户端用的连法：先连 /sse 拿一条长连接推送，再用 /messages 往回发消息。它跟本地 stdio 那套完全不同的代码路径，鉴权中间件经常只写了主路径、漏掉这两条，于是「加了认证」等于没加。",
    "use": "审 MCP 服务器先问一句：远程还是本地。远程的按「四个路径都要鉴权」查——/sse、/messages、工具调用、回调；再查有没有开全局凭据回退（mcp-atlassian 的 10 分就是从这两件事一起犯出来的）。客户环境里能用本地 stdio 就别开远程，公网暴露的 SSE 端口一律当成未鉴权来对待。",
    "src": "https://github.com/sooperset/mcp-atlassian/security/advisories/GHSA-5j8j-256g-vvp5"
+  },
+  {
+   "id": "silent-vuln",
+   "term": "静默漏洞（Silent Vulnerability）",
+   "en": "Silent Vulnerability",
+   "cat": "attack",
+   "hot": true,
+   "plain": "上游项目在代码里已经悄悄修掉、但没申请 CVE 编号的漏洞。扫描器只认 CVE 公告，所以拿版本去查也报「干净」，实际旧版本里还在。",
+   "use": "给客户做依赖体检、软件供应链治理时不能只看 CVE 库：把上游的修复提交、VEX 声明和版本区间核在一起。Chainguard 的 Athena 第三波一口气放了 6 个 Java 库的静默漏洞，只能按版本人工对出来。",
+   "src": "https://www.chainguard.dev/unchained/athenas-third-wave-of-disclosures"
+  },
+  {
+   "id": "vex",
+   "term": "VEX（漏洞可利用性声明）",
+   "en": "Vulnerability Exploitability eXchange",
+   "cat": "product",
+   "hot": true,
+   "plain": "厂商或维护者对「这个漏洞到底影不影响我」的正式声明：受影响、不受影响、已修复、或还在查。它和 SBOM（软件物料清单）配对用，省得拿版本号瞎猜。",
+   "use": "给甲方交依赖治理报告时，VEX 是能写进交付物的标准格式——把几千条扫描告警压成「哪条真影响、哪条已修」。静默漏洞没有 CVE，更只能靠 VEX 把「已修」说清楚。",
+   "src": "https://cyclonedx.org/capabilities/vex/"
+  },
+  {
+   "id": "svm",
+   "term": "NetScaler SVM（服务虚拟机）",
+   "en": "Service Virtual Machine (SVM)",
+   "cat": "product",
+   "hot": true,
+   "plain": "Citrix NetScaler SDX 硬件上的管理虚拟机，管着同一台设备上的所有 ADC/Gateway 实例，配置和凭据都在这。它和实例的补丁是分开的，只升实例不升 SVM 等于没修。",
+   "use": "客户用 NetScaler SDX 的，先查「SVM 管理 IP 哪个网段能碰到」——CVE-2026-141110 的攻击向量是相邻网络，不是公网。管理口收到跳板机、SVM 单独盯补丁；已经暴露过的，当凭证泄露处理，先取证再升级再轮换。",
+   "src": "https://support.citrix.com/external/article/CTX697390"
   }
  ]
 }

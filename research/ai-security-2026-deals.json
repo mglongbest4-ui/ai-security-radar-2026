@@ -2593,5 +2593,129 @@
    "https://www.goodfire.com/blog/our-series-c"
   ],
   "confidence": "verified"
+ },
+ {
+  "id": "d077",
+  "date": "2026-12-16",
+  "company": "Cyera",
+  "country": "以色列/美国",
+  "region": "以色列/美国",
+  "round": "H轮",
+  "amount": "US$1B",
+  "amount_usd_m": 1000,
+  "valuation": "US$20B（较 6 月的 US$12B 涨约 67%）",
+  "investors": [
+   "Cyberstarts（领投，最早种子投资人）",
+   "Accel",
+   "Blackstone",
+   "Coatue",
+   "Goldman Sachs Alternatives（Growth Equity）",
+   "Morgan Stanley Investment Management (MSIM)",
+   "Sequoia",
+   "Temasek",
+   "全部老股东跟投"
+  ],
+  "one_liner": "AI 智能体治理赛道最大单笔：数据安全出身的 Cyera 估值一年冲到 200 亿美元，H 轮拿走 10 亿",
+  "description": "纽约总部、美以背景，2021 年成立，起家是数据发现与分类；今年把 Cyera Omni 扩成「管住 AI 智能体能碰什么数据」的平台——数据、身份、业务上下文放一处，实时判断某个智能体能不能对这份数据动手，再调度企业已有（或自家的）控制措施。近 6 个月加的模块：Agent Guardian（看住并运行时控制智能体活动，从工具调用到数据库查询）、Cyera Identity（建在 10 亿美元收购 Oasis Security 之上，把敏感数据和能碰到它的真人/机器/智能体身份连起来）、Cy Agents（给安全团队打工的一队编排好的智能体）、Cyera Endpoint（笔记本和工作站上的 AI 安全 + DLP）。公告里的理由：Gartner 预测财富 500 强平均智能体数量从 2025 年不到 15 个涨到 2028 年 15 万多个，人肉审批跟不上，得按数据、身份、行为实时决定。CEO Yotam Segev 说财富 50 强里 40% 已在和 Cyera 干活。这轮由早期种子投资人 Cyberstarts 领投，Accel、Blackstone、Coatue、高盛资管、MSIM、红杉、淡马锡和全部老股东跟投；钱用于研发、国际扩张和收购。同日任命前 Armada 全球运营总裁 Tom Schmit 为总裁。估值从 6 月的 120 亿美元涨到 200 亿，约 +67%；今年 9 月刚拿过 G 轮追加 4 亿美元（见库内 gap040）。",
+  "team": "2021 年由 Yotam Segev（CEO）与 Tamar Bar-Ilan（CTO）创立；总部纽约；2026 年 9 月以 10 亿美元收购身份安全公司 Oasis Security",
+  "source_url": "https://www.cyera.com/press-releases/cyera-raises-1-billion-to-deliver-the-intelligent-platform-needed-to-secure-the-agentic-enterprise",
+  "source_urls": [
+   "https://www.cyera.com/press-releases/cyera-raises-1-billion-to-deliver-the-intelligent-platform-needed-to-secure-the-agentic-enterprise",
+   "https://techcrunch.com/2026/12/16/cyera-a-cybersecurity-startup-focused-on-agent-safety-raises-1b/"
+  ],
+  "confidence": "verified"
+ },
+ {
+  "id": "d078",
+  "date": "2026-12-16",
+  "company": "Zellic / V12（被 Cognition 收购）",
+  "country": "美国",
+  "region": "美国",
+  "round": "并购",
+  "amount": "未披露",
+  "amount_usd_m": null,
+  "valuation": "",
+  "investors": [
+   "Cognition（收购方；AI 编程代理 Devin 的开发公司）"
+  ],
+  "one_liner": "做 Devin 的 Cognition 两个月第二笔安全收购：把加密圈最狠的审计团队 Zellic 和自主漏洞挖掘代理 V12 收进 Devin 安全",
+  "description": "Cognition 12 月 16 日宣布收购 Zellic 及从 Zellic 分出去的自主应用安全代理 V12——不到两个月前它刚收了盯 AI 生成代码安全的 Corridor Security，今年还挖来前 Facebook 首席安全官 Alex Stamos 当 CSO。Zellic 自称「由世界最好的 CTF 黑客搭起来的安全研究公司」，主战场是加密行业（做过 Zcash、Solana 基金会、Polymarket 的审计），理由是「这个圈子今年被偷了 50 多亿美元、是困难模式，能在困难模式赢就能到处赢」。V12 出自 Zellic 的 DARPA AI 网络挑战赛（AIxCC）研究，做自主漏洞研究。Cognition 的算盘：接下来 6–12 个月每家公司最急的威胁是「成群的恶意智能体天天扫每个端点」，这两家的能力将驱动 Devin Security——包括本月刚上的 Devin Red Team（放一队智能体从不同权限层级找漏，再用 Security Bot 分诊修洞）。联合创始人 Steve Hao 说：AI 在降防守成本，但把进攻成本降得更多，防守方还在用 30 年前的东西。条款未披露。",
+  "team": "Zellic 以密码学与加密基础设施审计出名；V12 为 Zellic 分拆出的 AI 安全代理；Cognition 的 CSO 为前 Facebook 首席安全官 Alex Stamos",
+  "source_url": "https://cognition.com/blog/zellic-joining-cognition",
+  "source_urls": [
+   "https://cognition.com/blog/zellic-joining-cognition",
+   "https://techcrunch.com/2026/12/16/cognition-acquires-zellic-its-second-cyber-acquisition-in-as-many-months/"
+  ],
+  "confidence": "verified"
+ },
+ {
+  "id": "d079",
+  "date": "2026-12-16",
+  "company": "Detecteam（被 Tidal Cyber 收购）",
+  "country": "美国",
+  "region": "美国",
+  "round": "并购",
+  "amount": "未披露",
+  "amount_usd_m": null,
+  "valuation": "",
+  "investors": [
+   "Tidal Cyber（收购方）"
+  ],
+  "one_liner": "威胁情报平台把「AI 写检测规则」的引擎买下来：Tidal Cyber 收购 Detecteam，接上检测工程",
+  "description": "Tidal Cyber（弗吉尼亚 Reston，做威胁驱动防御 Threat-Led Defense 平台）12 月 16 日宣布收购 Detecteam：其 REFLEX 技术用 AI 生成、打磨、验证检测规则，按客户自己家的安全设备来写。Tidal 卖的是「从情报到检测」的闭环——平台里有 2 万多个记录在案的攻击手法（Procedure Sightings），NARC AI 从非结构化威胁情报里抽过程；但 AI 能把写规则变快，却写不对「真的有效」的规则。整合后 REFLEX 按环境里的检测空缺排优先级、验证新规则再回头修。这是 Tidal Cyber 第二笔收购（2025 年 1 月收的 Zero-Shot Security 也是做 NARC AI 的）。条款未披露。",
+  "team": "Tidal Cyber 联合创始人 Frank Duff（首席创新官）；Detecteam 联合创始人 Fred Wilmot（CEO）",
+  "source_url": "https://www.tidalcyber.com/newsroom/tidal-cyber-acquires-detecteam-to-advance-threat-led-defense-through-ai-assisted-detection-engineering",
+  "source_urls": [
+   "https://www.tidalcyber.com/newsroom/tidal-cyber-acquires-detecteam-to-advance-threat-led-defense-through-ai-assisted-detection-engineering"
+  ],
+  "confidence": "verified"
+ },
+ {
+  "id": "d080",
+  "date": "2026-12-16",
+  "company": "DELTIC AI（智汇华清）",
+  "country": "中国",
+  "region": "中国",
+  "round": "Pre-A轮",
+  "amount": "数千万元人民币",
+  "amount_usd_m": 5,
+  "valuation": "",
+  "investors": [
+   "智谱国泰海通基金",
+   "星连资本（Z 基金）",
+   "源合资本（后续轮次独家财务顾问）"
+  ],
+  "one_liner": "清华蓝莲花战队核心沈凯文再创业：一边给企业做模型/Agent 的统一网关与权限治理，一边用攻防数据后训练「企业自己的安全模型」",
+  "description": "智汇华清（DELTIC AI）2026 年 12 月宣布完成数千万元 Pre-A 轮融资，由智谱国泰海通基金、星连资本共同投资，源合资本任后续轮次独家财务顾问；钱用于模型研发、招人和日常运营。两条业务：① DELTIC AI INFRA——企业 AI 安全管理与治理平台，以统一网关 + 智能体运行层接住各家模型、自建模型、第三方 Agent 和业务工具，按任务/策略/预算选模型，按人/部门发权限和 Token 配额；四个模块 ModelCenter（模型接入路由）、OpsCenter（保真与运行监控）、SecCenter（权限、防护与审计）、ROICenter（用量与成本归到部门/任务）。卖点不只是「能不能调模型」，而是管 Agent 能访问什么数据、调什么工具、做了什么。② 基于企业授权数据的模型安全后训练与推理交付：DataCenter 收任务上下文、模型输出、工具调用、人工修正和验收结果，做成专属训练/评测集，再后训练出企业自己的网络安全模型，先做代码审计、漏洞研判、渗透测试等场景（比如员工半夜提交代码，AI 立刻审，列出可疑点和依据，安全员确认）。创始人沈凯文（清华网络空间安全博士，师从段海新，蓝莲花战队核心成员，曾创办云起无垠、发起 SecGPT 安全大模型）；联合创始人王书辉（前 36Kr、源合资本，AI 产业投资与商业化）。团队 30 余人；已服务约 30–50 家客户（含智谱等模型厂商、具身智能/AI/软件公司），年收入已达数千万元。沈凯文把模式比作「企业级的 OpenRouter + Fireworks AI」，从企业已经在发生的模型调用切入，再承接 Token 采购与专属模型训练；国企、央企走软硬一体加渠道。",
+  "team": "创始人沈凯文（清华 NISL 博士、蓝莲花战队核心成员，曾创办云起无垠、发起 SecGPT 安全大模型）；联合创始人王书辉；团队 30 余人",
+  "source_url": "https://eu.36kr.com/zh/p/4114498885375622",
+  "source_urls": [
+   "https://eu.36kr.com/zh/p/4114498885375622",
+   "https://www.thecapital.com.cn/news/detail/126225"
+  ],
+  "confidence": "verified"
+ },
+ {
+  "id": "d081",
+  "date": "2026-12-16",
+  "company": "沥泉科技",
+  "country": "中国",
+  "region": "中国",
+  "round": "天使轮",
+  "amount": "数千万元人民币",
+  "amount_usd_m": 5,
+  "valuation": "",
+  "investors": [
+   "真格基金（独家投资）"
+  ],
+  "one_liner": "高级攻防团队转 AI 安全智能体：真格基金独家投了数千万元天使轮",
+  "description": "12 月 16 日，沥泉科技（成都）有限公司宣布完成数千万元天使轮融资，真格基金独家投资，资金主要投向 AI 安全智能体的研发与商业推广。公开报道：公司总部位于北京（工商主体在成都），长期做高级攻防技术研发，客户覆盖企业级用户和国家相关部门；本轮后从传统攻防服务向 AI 驱动的安全运营转型，做「主动式风险识别」——想在真实攻击发生前发现并处置威胁，提升核心业务系统安全。报道口径有限：团队人数、产品名、客户数量未披露。",
+  "team": "公开报道未披露创始团队细节；称总部在北京，工商主体为沥泉科技（成都）有限公司",
+  "source_url": "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeirqk6876193.shtml",
+  "source_urls": [
+   "https://finance.sina.com.cn/7x24/2026-12-16/doc-inkeirqk6876193.shtml",
+   "https://www.donews.com/news/detail/8/6801876.html"
+  ],
+  "confidence": "reported"
  }
 ]

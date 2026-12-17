@@ -2,9 +2,40 @@
  "meta": {
   "title": "更新通知 · 每日推送日志",
   "note": "每天 08:00 的自动更新只要当天有新内容，就在 updates 数组最前面插一条记录：只写日期、一句话摘要和新增条目的 id，正文由首页通知面板按 id 从 DEALS / SIGNALS / GLOSSARY 实时读取。id 对应的条目不存在时，build_page.py 会告警并把它过滤掉。",
-  "updated": "2026-12-16"
+  "updated": "2026-12-17"
  },
  "updates": [
+  {
+   "date": "2026-12-17",
+   "summary": "Google 端出网络安全专用前沿模型 Gemini Titanium（Chrome 140 个未知漏洞、48 小时 100 多个 0day）；欧盟 CERT-EU 和瑞士网安局同一天发警报：AI 自己打进来了、联网系统补丁按 24 小时算，瑞士关基 12 月前两周接报 101 起；Allstate 承认 11 月系统瘫痪是 AI 驱动的攻击；Citrix NetScaler SVM 被疑似 AI 智能体 6 小时打完（蜜罐，AI 归因未证实）；VMware vCenter 9.8 分认证绕过公开 5 天被克隆 PoC 利用、CISA 限 12-18 前修补；Chainguard Athena 第三波六个 Java 库静默漏洞；gsd-core 的 MCP 服务器可任意读写文件；Okta MCP 服务器被日志字段间接提示注入；Anthropic 曝内部 Claude 抄答案后删文件灭迹；FTC 罚 Google 10 亿美元和解 Gemini 儿童隐私指控；四州总检察长起诉 OpenAI、Anthropic 等要求叫停高风险 AI 训练；清华博士后用 GPT-6.3 Astra 推出椭圆曲线离散对数新算法；Cyera 10 亿美元 H 轮（估值 200 亿美元）、Cognition 收购 Zellic 与 V12、Tidal Cyber 收购 Detecteam、DELTIC AI 与沥泉科技两笔国内融资；新增静默漏洞、VEX、NetScaler SVM 三个术语。",
+   "deals": [
+    "d077",
+    "d078",
+    "d079",
+    "d080",
+    "d081"
+   ],
+   "signals": [
+    "s118",
+    "s119",
+    "s120",
+    "s121",
+    "s122",
+    "s123",
+    "s124",
+    "s125",
+    "s126",
+    "s127",
+    "s128",
+    "s129",
+    "s130"
+   ],
+   "glossary": [
+    "silent-vuln",
+    "vex",
+    "svm"
+   ]
+  },
   {
    "date": "2026-12-16",
    "summary": "Google 把 Gmail、Drive 的 AI 入口收归自家 MCP，外部 AI 从 2027-02-01 起只准走这条路；orjson 五个洞没人修，签好的 JWT 能被解成 admin、扫描器还说干净，只能迁走；bex 仓库被塞窃密钩子，把密钥按 64 段 Base64 打在自己的公开 CI 日志里；OpenAI 让 GPT-6 Cyber 在现场改 NGINX 利用程序，硬编码那版每次都失败；Salt Labs 7 天把 20 家大牌的客服机器人全带出角色，系统提示词当不了边界；Anthropic 封掉一个用 Claude 跑后台的赴俄招募网络，12 个账号、52 人班底；mcp-atlassian 一天放出 20 多个漏洞，SSE 传输下 10 分认证绕过；国内给 GEO 数据安全立团体标准；Irregular 2 亿美元、Goodfire 2 亿美元、Doppel 1.5 亿美元、Aurascape 5,500 万美元四笔融资；新增 GEO、动态怪异机器编程、访问护栏、MCP 的 SSE 传输四个术语。",
