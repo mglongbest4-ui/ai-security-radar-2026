@@ -2717,5 +2717,26 @@
    "https://www.donews.com/news/detail/8/6801876.html"
   ],
   "confidence": "reported"
+ },
+ {
+  "id": "d082",
+  "date": "2026-12-17",
+  "company": "Plumber",
+  "country": "美国",
+  "region": "美国",
+  "round": "种子轮",
+  "amount": "US$2M",
+  "amount_usd_m": 2,
+  "valuation": "",
+  "investors": [
+   "OVNI Capital（领投）"
+  ],
+  "one_liner": "给 CI/CD 流水线做体检的「零信任 agent」：给每条 pipeline 打 A–E 分，然后自己开 PR 把问题修掉",
+  "description": "12 月 17 日，旧金山的 Plumber 宣布 200 万美元种子轮，OVNI Capital 领投，这是它第一笔股权融资；一半投美国市场，一半投产品。产品分四块：Plumber Scanner（开源 CLI，给流水线打分）、Plumber Agent（零信任 agent，自动开 PR 修问题）、Plumber Control Plane（跨公司所有流水线的态势跟踪、漂移告警、可审计报表）、Plumber Radar（给 GitHub 上的开源项目打分，判断第三方能不能信）。它给的一组数据挺扎人：2026 年 3 月有人改写了 Trivy 官方 GitHub Action 76 个版本标签里的 75 个；6 月 Mastra 框架约 140 个包被重新发布、靠一个版本范围把投毒版本装进正常安装；10 月 LiteLLM 的 latest 镜像被投毒后挂了两小时。它还扫了 277 家 YC 公司的 500 个公开仓库：AI agent 签的流水线变更从 2024 年的 0 涨到 2026 年三季度的近 25%，改 CI 的创业公司里 89% 已经在用编码 agent；58% 的仓库用可变的第三方 Action 标签，93% 在 checkout 之后 GitHub token 仍然可用；在 111,000 多个开源项目里，三分之一能被「悄悄换掉的第三方代码」打；涉及 1,108 家公司，其中 73% 可被改代码、62% 能拿到 secret、50% 能发版或部署。",
+  "source_url": "https://www.newswire.com/newsroom/en/computers-technology-and-internet/this-years-biggest-supply-chain-attacks-came-through-code-that-changed-1554637",
+  "source_urls": [
+   "https://www.newswire.com/newsroom/en/computers-technology-and-internet/this-years-biggest-supply-chain-attacks-came-through-code-that-changed-1554637"
+  ],
+  "confidence": "reported"
  }
 ]

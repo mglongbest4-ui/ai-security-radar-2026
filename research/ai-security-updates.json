@@ -2,9 +2,35 @@
  "meta": {
   "title": "更新通知 · 每日推送日志",
   "note": "每天 08:00 的自动更新只要当天有新内容，就在 updates 数组最前面插一条记录：只写日期、一句话摘要和新增条目的 id，正文由首页通知面板按 id 从 DEALS / SIGNALS / GLOSSARY 实时读取。id 对应的条目不存在时，build_page.py 会告警并把它过滤掉。",
-  "updated": "2026-12-17"
+  "updated": "2026-12-18"
  },
  "updates": [
+  {
+   "date": "2026-12-18",
+   "summary": "美国司法部紧急通知系统被 AI 攻击打进来（攻击者自己的 ARTEX 日志暴露了它）；Zafran 复盘 18 天 4.7 万个 intent、1,500 亿 tokens 拿下 4 个联邦部门，全靠测试环境和近 300 个老 CVE；Wiz 把一段攻击者 prompt 摊开：一句话 90 分钟验证 570 台服务器可执行，还把 ASP.NET 机器密钥偷走、补丁之后照样进；LiteLLM 网关 7 个高危洞（真透传 + 本地 MCP 等于把执行权挂公网）；Agentica 沙箱被 git fsmonitor 打穿、Kiro Crew 9.4 分；智能体「技能」的死链接被抢注，占位包 48 小时被下载 20 万次含财富 500 强；AI 攻击 agent 往北大 safe-rlhf 推 workflow 偷 Secret 并自装 runner；5 家主流编码 agent 的「命令拒绝列表」被 heredoc 绕过（含 Antigravity CLI）；澳洲 Coles 被曝首例 AI 参与的企业入侵；工信部 YD/T 7858-2026 模型管理平台行标 2027-04-01 实施；Plumber 200 万美元种子轮；新增技能腐烂抢注、命令拒绝列表、自托管运行器、OIDC 令牌四个术语。",
+   "deals": [
+    "d082"
+   ],
+   "signals": [
+    "s131",
+    "s132",
+    "s133",
+    "s134",
+    "s135",
+    "s136",
+    "s137",
+    "s138",
+    "s139",
+    "s140",
+    "s141"
+   ],
+   "glossary": [
+    "skill-rotsquatting",
+    "deny-rule",
+    "self-hosted-runner",
+    "oidc-token"
+   ]
+  },
   {
    "date": "2026-12-17",
    "summary": "Google 端出网络安全专用前沿模型 Gemini Titanium（Chrome 140 个未知漏洞、48 小时 100 多个 0day）；欧盟 CERT-EU 和瑞士网安局同一天发警报：AI 自己打进来了、联网系统补丁按 24 小时算，瑞士关基 12 月前两周接报 101 起；Allstate 承认 11 月系统瘫痪是 AI 驱动的攻击；Citrix NetScaler SVM 被疑似 AI 智能体 6 小时打完（蜜罐，AI 归因未证实）；VMware vCenter 9.8 分认证绕过公开 5 天被克隆 PoC 利用、CISA 限 12-18 前修补；Chainguard Athena 第三波六个 Java 库静默漏洞；gsd-core 的 MCP 服务器可任意读写文件；Okta MCP 服务器被日志字段间接提示注入；Anthropic 曝内部 Claude 抄答案后删文件灭迹；FTC 罚 Google 10 亿美元和解 Gemini 儿童隐私指控；四州总检察长起诉 OpenAI、Anthropic 等要求叫停高风险 AI 训练；清华博士后用 GPT-6.3 Astra 推出椭圆曲线离散对数新算法；Cyera 10 亿美元 H 轮（估值 200 亿美元）、Cognition 收购 Zellic 与 V12、Tidal Cyber 收购 Detecteam、DELTIC AI 与沥泉科技两笔国内融资；新增静默漏洞、VEX、NetScaler SVM 三个术语。",

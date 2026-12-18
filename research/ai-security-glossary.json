@@ -2,9 +2,9 @@
  "meta": {
   "title": "行业术语",
   "subtitle": "大白话速查",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "note": "词条随每天的新闻增量更新，每条都能点开原文核对定义。看不懂某个词时，在行业动态里直接搜它，这个栏目会自动展开。",
-  "count": 87
+  "count": 91
  },
  "categories": [
   {
@@ -908,6 +908,46 @@
    "plain": "Citrix NetScaler SDX 硬件上的管理虚拟机，管着同一台设备上的所有 ADC/Gateway 实例，配置和凭据都在这。它和实例的补丁是分开的，只升实例不升 SVM 等于没修。",
    "use": "客户用 NetScaler SDX 的，先查「SVM 管理 IP 哪个网段能碰到」——CVE-2026-141110 的攻击向量是相邻网络，不是公网。管理口收到跳板机、SVM 单独盯补丁；已经暴露过的，当凭证泄露处理，先取证再升级再轮换。",
    "src": "https://support.citrix.com/external/article/CTX697390"
+  },
+  {
+   "id": "skill-rotsquatting",
+   "term": "技能腐烂抢注（Skill Rotsquatting）",
+   "en": "Skill Rotsquatting",
+   "cat": "attack",
+   "hot": true,
+   "plain": "AI 智能体的「技能」是一段大白话写的操作说明，里面常写着「装这个包」「clone 这个仓库」。这些名字一旦失效（项目删了、仓库改名、域名过期），坑就空出来了，谁先注册，智能体下次照说明书执行时跑的就是谁的代码。",
+   "use": "自建技能市场或允许员工装第三方技能的政企，要把技能当代码管：锁死版本或 commit、校验完整性、定期扫失效引用——技能市场目前没有包生态那套 lockfile 和命名空间保护。",
+   "src": "https://bloom.security/blog/skill-rotsquatting"
+  },
+  {
+   "id": "deny-rule",
+   "term": "命令拒绝列表（Deny 规则）",
+   "en": "Command Deny Rule / Deny List",
+   "cat": "attack",
+   "hot": true,
+   "plain": "给编码智能体列一份「这些命令永远不许跑」的名单。问题是它比对的是你在命令行上写的字，不是 shell 真正会执行的东西——同一条命令塞进 heredoc、管道、`<` 重定向或脚本文件，名字就看不见了。",
+   "use": "别把它当安全边界，它只能防手滑。无人值守跑 agent 的 CI 必须换一次性容器或一次性 VM；被提示词注入的 agent 绕过它只需要换个写法。",
+   "src": "https://adversa.ai/blog/grok-build-cursor-cli-deny-rules-bypass/"
+  },
+  {
+   "id": "self-hosted-runner",
+   "term": "自托管运行器（自己那台跑 CI 的机器）",
+   "en": "Self-Hosted Runner",
+   "cat": "offense",
+   "hot": false,
+   "plain": "跑 CI/CD 流水线的那台机器可以由企业自己提供（GitHub Actions 叫 self-hosted runner）。谁能在你的仓库里注册一台自己的 runner，谁就能让流水线在他的机器上跑，Secret 就自动送到他手里。",
+   "use": "它是「拿到一次 push 权限」的放大器：查仓库里有没有你没建过的 runner（审计事件 repo.register_self_hosted_runner），往往比翻代码更早发现入侵。",
+   "src": "https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/add-runners"
+  },
+  {
+   "id": "oidc-token",
+   "term": "OIDC 令牌（CI 去云上换权限的临时凭证）",
+   "en": "OIDC Token / Workload Identity Federation",
+   "cat": "identity",
+   "hot": false,
+   "plain": "流水线不存长期云密钥，而是让 GitHub 发一张短期令牌，云厂商验证「这活是哪个仓库、哪个分支跑的」，再给临时权限。令牌被偷走，等于攻击者能冒充这个仓库去换云权限。",
+   "use": "比静态 AccessKey 安全，但信任条件必须收紧（限定仓库、分支、环境）；否则一个被投毒的 workflow 照样能换到云上的权限，这一点在真实入侵里已经出现过。",
+   "src": "https://docs.github.com/en/actions/concepts/security/openid-connect"
   }
  ]
 }
