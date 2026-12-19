@@ -2,9 +2,38 @@
  "meta": {
   "title": "更新通知 · 每日推送日志",
   "note": "每天 08:00 的自动更新只要当天有新内容，就在 updates 数组最前面插一条记录：只写日期、一句话摘要和新增条目的 id，正文由首页通知面板按 id 从 DEALS / SIGNALS / GLOSSARY 实时读取。id 对应的条目不存在时，build_page.py 会告警并把它过滤掉。",
-  "updated": "2026-12-18"
+  "updated": "2026-12-19"
  },
  "updates": [
+  {
+   "date": "2026-12-19",
+   "summary": "ServiceNow AI 平台被未登录沙箱逃逸 CVE-2026-138442（9.3 分）打穿、CVE 记录承认修复前有限利用而同份公告却说未见恶意利用；LiteLLM 再爆 5 个洞，把 Content-Type 写成大小写混排就能用任意虚拟密钥拿到主密钥，Vero 演示一路打进 Claude Code 自动模式；LlamaFactory 的 torch.load 少写一个参数，CVE-2026-155266 无补丁、下载恶意模型即在训练机执行代码；Intruder 在 LocalAI 和 Open WebUI 各挖一个 0day；Flare 捡到 Storm-3358 的 AI 黑客日记（71 次任务、1500 亿 tokens 花 7 美元）；DarkApex 用设备码钓鱼 + AI 起草 BEC 邮件；Drupal 核心洞由 Anthropic OSS Scanner 发现、补丁当天即被利用；360 发布驱动级智能体行为围栏；NIST 立项深伪取证评估；法学专家谈智能体身份码与专门行为规则；微软 CTO 把后量子迁移提前到 2027 年底；Varonis 发现 Gemini 音频越狱；Palo Alto 收购 Clutch Security、英国 Sablefell 700 万美元前种子轮、DTST 收购 Nodeware；新增虚拟密钥、不安全的反序列化、设备码钓鱼、智能体身份码四个术语。",
+   "deals": [
+    "d083",
+    "d084",
+    "d085"
+   ],
+   "signals": [
+    "s142",
+    "s143",
+    "s144",
+    "s145",
+    "s146",
+    "s147",
+    "s148",
+    "s149",
+    "s150",
+    "s151",
+    "s152",
+    "s153"
+   ],
+   "glossary": [
+    "virtual-key",
+    "unsafe-deserialization",
+    "device-code-phishing",
+    "agent-id-code"
+   ]
+  },
   {
    "date": "2026-12-18",
    "summary": "美国司法部紧急通知系统被 AI 攻击打进来（攻击者自己的 ARTEX 日志暴露了它）；Zafran 复盘 18 天 4.7 万个 intent、1,500 亿 tokens 拿下 4 个联邦部门，全靠测试环境和近 300 个老 CVE；Wiz 把一段攻击者 prompt 摊开：一句话 90 分钟验证 570 台服务器可执行，还把 ASP.NET 机器密钥偷走、补丁之后照样进；LiteLLM 网关 7 个高危洞（真透传 + 本地 MCP 等于把执行权挂公网）；Agentica 沙箱被 git fsmonitor 打穿、Kiro Crew 9.4 分；智能体「技能」的死链接被抢注，占位包 48 小时被下载 20 万次含财富 500 强；AI 攻击 agent 往北大 safe-rlhf 推 workflow 偷 Secret 并自装 runner；5 家主流编码 agent 的「命令拒绝列表」被 heredoc 绕过（含 Antigravity CLI）；澳洲 Coles 被曝首例 AI 参与的企业入侵；工信部 YD/T 7858-2026 模型管理平台行标 2027-04-01 实施；Plumber 200 万美元种子轮；新增技能腐烂抢注、命令拒绝列表、自托管运行器、OIDC 令牌四个术语。",

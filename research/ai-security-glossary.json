@@ -2,9 +2,9 @@
  "meta": {
   "title": "行业术语",
   "subtitle": "大白话速查",
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "note": "词条随每天的新闻增量更新，每条都能点开原文核对定义。看不懂某个词时，在行业动态里直接搜它，这个栏目会自动展开。",
-  "count": 91
+  "count": 95
  },
  "categories": [
   {
@@ -948,6 +948,46 @@
    "plain": "流水线不存长期云密钥，而是让 GitHub 发一张短期令牌，云厂商验证「这活是哪个仓库、哪个分支跑的」，再给临时权限。令牌被偷走，等于攻击者能冒充这个仓库去换云权限。",
    "use": "比静态 AccessKey 安全，但信任条件必须收紧（限定仓库、分支、环境）；否则一个被投毒的 workflow 照样能换到云上的权限，这一点在真实入侵里已经出现过。",
    "src": "https://docs.github.com/en/actions/concepts/security/openid-connect"
+  },
+  {
+   "id": "virtual-key",
+   "term": "虚拟密钥（AI 网关发给每个人的受限钥匙）",
+   "en": "Virtual Key / LiteLLM Virtual Key",
+   "cat": "identity",
+   "hot": true,
+   "plain": "公司的模型调用统一走一个网关，网关手里攥着各家模型厂商的真 key，发给员工、应用、CI 的是一把带着模型、额度和团队限制的「代用钥匙」。",
+   "use": "它本来是隔离用的；但 LiteLLM 这一周的洞证明，网关本身被打穿时，任意一把受限钥匙就能换走主密钥和上游 key——所以虚拟密钥要当普通密钥管：会泄露、要能吊销、要轮换。",
+   "src": "https://docs.litellm.ai/docs/proxy/virtual_keys"
+  },
+  {
+   "id": "unsafe-deserialization",
+   "term": "不安全的反序列化（模型加载时被人执行代码）",
+   "en": "Unsafe Deserialization / Pickled Model File",
+   "cat": "aisec",
+   "hot": true,
+   "plain": "Python 的 pickle 格式能在「还原数据」的瞬间顺手执行一段代码；很多模型权重还是这个格式（pytorch_model.bin），torch.load 不加 weights_only=True 时，下载一个模型文件等于运行陌生人的程序。",
+   "use": "政企做私有化微调、从 Hugging Face 下模型的，优先只收 safetensors 格式、锁死来源和哈希，训练机隔离外网、不挂生产云凭据——数据污染偷的是结果，反序列化偷的是整台训练机。",
+   "src": "https://docs.pytorch.org/docs/stable/notes/serialization.html"
+  },
+  {
+   "id": "device-code-phishing",
+   "term": "设备码钓鱼（把验证码骗你输进真微软页面）",
+   "en": "Device Code Phishing",
+   "cat": "identity",
+   "hot": true,
+   "plain": "微软给没有键盘的设备（电视、会议室屏）留了一个登录方式：屏幕出一个码，你到微软官网输进去、点同意，那台设备就登上了你的账号。钓鱼套件反着用：冒充品牌给你看一个码，你一输一同意，令牌就进了攻击者手里——密码和 MFA 都没用。",
+   "use": "企业查一遍 Entra 里设备码登录流程开没开，用条件访问（Conditional Access）禁掉不需要的场景——这是防 DarkApex 这类套件的第一道闸。",
+   "src": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-device-code"
+  },
+  {
+   "id": "agent-id-code",
+   "term": "智能体身份码（给智能体发的「数字身份证」）",
+   "en": "Agent Identity Code",
+   "cat": "gov",
+   "hot": true,
+   "plain": "预装智能体的手机、平板、可穿戴等终端设备，工信部要求终端上使用的智能体参考国家标准配备唯一身份码：查得到「这是谁的、哪个版本、过没过适配验证」，与算法备案、生成式 AI 服务备案衔接。",
+   "use": "做终端智能体、政企 Agent 平台的，后面招标会写「可识别、可查询、不可重复、可追溯」；身份码加行为记录，就是对智能体做审计和追责的底座。",
+   "src": "https://legal.gmw.cn/2026-12/18/content_39159675.htm"
   }
  ]
 }

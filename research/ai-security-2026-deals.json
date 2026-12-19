@@ -2738,5 +2738,80 @@
    "https://www.newswire.com/newsroom/en/computers-technology-and-internet/this-years-biggest-supply-chain-attacks-came-through-code-that-changed-1554637"
   ],
   "confidence": "reported"
+ },
+ {
+  "id": "d083",
+  "date": "2026-12-17",
+  "company": "Clutch Security（被 Palo Alto Networks 收购）",
+  "country": "以色列",
+  "region": "以色列",
+  "round": "并购",
+  "amount": "未披露（Calcalist 11 月谈判期报道约 US$500M）",
+  "amount_usd_m": null,
+  "valuation": "",
+  "investors": [
+   "Palo Alto Networks（收购方）"
+  ],
+  "one_liner": "Palo Alto 把「AI 智能体身份地图」买下来：查清一台电脑上跑了哪些 agent、用了哪些钥匙、能摸到什么数据",
+  "description": "12 月 17 日，Palo Alto Networks 宣布已签最终协议收购 Clutch Security（非人类身份 NHI / AI agent 安全），交易预计在 Palo Alto 2027 财年第三季度交割；双方未披露金额，Calcalist 在 11 月谈判期间报道约为 5 亿美元。Clutch 用自研的 Identity Lineage Graph 把每个 AI 代理、非人类身份和 API key/令牌，连到它的来源、关联的人、存哪、谁在用、能摸到哪些资源，号称 100 多个集成（云、SaaS、代码仓库、CI/CD、密钥库、开发者环境）。它在一台开发者的笔记本上看到的例子：4 个 AI 编码代理通过 29 个带凭据的工具、持有横跨 12 个服务的 88 个不同凭据，触达生产数据库、云身份、源代码管理和企业应用。收购后并入 Prisma AIRS（AI 安全平台）和 Idira（身份安全平台），用来发现影子 AI、做基于「有效访问」的风险排序、实时防护和权限治理。",
+  "team": "Clutch Security 2023 年底成立、2024 年 7 月出隐身，创始人 Ofir Har-Chen（CEO）、Sagi Haas（CTO）、Tal Kimhi（研发 VP）；此前累计融资约 2,850 万美元",
+  "source_url": "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-clutch-security-to-discover-and-secure-all-ai-agent-identities-across-the-enterprise",
+  "source_urls": [
+   "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-clutch-security-to-discover-and-secure-all-ai-agent-identities-across-the-enterprise",
+   "https://www.calcalistech.com/ctechnews/article/46krmv61s",
+   "https://www.securityweek.com/palo-alto-networks-confirms-clutch-security-deal-following-reported-500m-talks/"
+  ],
+  "confidence": "verified"
+ },
+ {
+  "id": "d084",
+  "date": "2026-12-18",
+  "company": "Sablefell",
+  "country": "英国",
+  "region": "英国",
+  "round": "前种子轮（Pre-seed）",
+  "amount": "US$7M（€6.5M）",
+  "amount_usd_m": 7,
+  "valuation": "",
+  "investors": [
+   "Balderton（领投）",
+   "Revent",
+   "Seedcamp",
+   "Entrepreneurs First",
+   "一批天使投资人"
+  ],
+  "one_liner": "英国要自己造「防御型网络模型」：前 Palantir、前 Mimecast AI 负责人创业，盯关键基础设施和欧洲主权 AI 防御",
+  "description": "12 月 18 日，英国安全公司 Sablefell 宣布 700 万美元（650 万欧元）前种子轮，Balderton 领投，Revent、Seedcamp、Entrepreneurs First 和天使跟投。它训练面向防御的 frontier cyber 模型，每个客户由前置工程师先搭一个客户环境的仿真，用攻击场景把防御模型压测过再部署；钱用于模型和仿真平台、扩工程团队，以及在欧洲开始第一批客户落地（未点名客户）。创始逻辑是「主权 AI 防御」：Balderton 拿 1990 年代美国对强加密的出口管制、今年 6 月 Anthropic Mythos 模型的临时限制举例，称依赖海外防御模型是战略脆弱点；并引用英国 NCSC 的说法——9 月起 AI 辅助攻击明显上升，首相称 11 月 DWP 遇袭的速度和性质显示有 AI 工具参与。",
+  "team": "联合创始人 Daniel Pointon（早年做威胁检测，后在 Palantir 做防务项目，曾在 Netcraft）与 Dr Felix Laumann（前 Mimecast AI 团队负责人）",
+  "source_url": "https://tech.eu/2026/12/18/sablefell-raises-7m-as-europe-weighs-reliance-on-overseas-cyber-ai/",
+  "source_urls": [
+   "https://tech.eu/2026/12/18/sablefell-raises-7m-as-europe-weighs-reliance-on-overseas-cyber-ai/",
+   "https://www.balderton.com/news/sablefell-raises-7m-to-build-europes-own-defences-against-a-rising-tide-of-ai-enabled-cyber-threats/",
+   "https://techfundingnews.com/sablefell-7m-pre-seed-balderton-ai-cyber-defence/",
+   "https://seedcamp.com/views/sablefell-raises-7m-to-build-europes-own-defences-against-ai-enabled-cyber-attacks/"
+  ],
+  "confidence": "verified"
+ },
+ {
+  "id": "d085",
+  "date": "2026-12-18",
+  "company": "Nodeware（被 Data Storage Corporation 收购）",
+  "country": "美国",
+  "region": "美国",
+  "round": "并购",
+  "amount": "未披露（大部分对价与收购后 12 个月业绩挂钩）",
+  "amount_usd_m": null,
+  "valuation": "",
+  "investors": [
+   "Data Storage Corporation（NASDAQ: DTST，收购方）"
+  ],
+  "one_liner": "做业务连续性的老公司买下一套 AI 驱动的漏洞管理：把「哪里会出事」接到「出事后怎么恢复」",
+  "description": "12 月 18 日，Data Storage Corporation（Nasdaq: DTST）宣布已与 Infinite Group（OTC: IMCI）签最终协议，收购其 Nodeware 的全部资产：AI 驱动的持续漏洞与威胁暴露管理平台，加一支安全咨询团队（渗透测试、合规就绪、AI 安全指导、vCISO 顾问）。Nodeware 主打通过 MSP 渠道销售，约 300 家 MSP、与 ConnectWise 等平台集成，另有对中型企业的直销；握有两项已授权美国专利、一项在审。交易结构：现金加 DTST 股票，绝大部分对价只在收购后 12 个月达到签约销售额和净利目标时才付，另加交割时一笔现金；预计 2027 年一季度交割，还需审计财报、Infinite Group 股东批准等条件。DTST 截至 2026 年 9 月 30 日约 950 万美元现金和有价证券、无长期负债，同时还在开发面向受监管行业的「AI 连续性控制平台」。",
+  "team": "Nodeware 总裁兼 COO Andrew Hoyen（Infinite Group）；DTST 董事长兼 CEO Chuck Piluso",
+  "source_url": "https://www.globenewswire.com/news-release/2026/12/18/3424362/0/en/data-storage-corporation-signs-definitive-agreement-to-acquire-nodeware-an-ai-driven-cybersecurity-company.html",
+  "source_urls": [
+   "https://www.globenewswire.com/news-release/2026/12/18/3424362/0/en/data-storage-corporation-signs-definitive-agreement-to-acquire-nodeware-an-ai-driven-cybersecurity-company.html"
+  ],
+  "confidence": "verified"
  }
 ]
