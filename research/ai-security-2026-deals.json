@@ -2813,5 +2813,30 @@
    "https://www.globenewswire.com/news-release/2026/12/18/3424362/0/en/data-storage-corporation-signs-definitive-agreement-to-acquire-nodeware-an-ai-driven-cybersecurity-company.html"
   ],
   "confidence": "verified"
+ },
+ {
+  "id": "d086",
+  "date": "2026-12-18",
+  "company": "RainGuard AI（被 Transmit Security 收购）",
+  "country": "以色列",
+  "region": "以色列",
+  "round": "并购",
+  "amount": "未披露",
+  "amount_usd_m": null,
+  "valuation": "",
+  "investors": [
+   "Transmit Security（收购方）"
+  ],
+  "one_liner": "身份安全公司买下「从实时网络流量里认出 AI 智能体」的团队：查清登录后面坐着的是人还是 agent，并成立智能体研究实验室",
+  "description": "12 月 17 日（美东，北京时间 12 月 18 日）Transmit Security 宣布收购以色列特拉维夫的 RainGuard AI，并成立新的研究机构 Transmit Agentic Labs，同时任命 Emmanuel Richard 为首席营收官。RainGuard AI 2024 年 5 月由 Ron Akkerman、Itay Nadir 创立，一直自筹资金低调运作（bootstrapped，未披露融资）；它的技术不装浏览器插件、不要设备端权限，直接从实时网络流量里识别和画像 AI 智能体，还擅长逆向工程、深伪和攻击性智能体流量。Transmit Security 此前推出 Agentic Trust 和 Agent Identity Firewall，按「智能体、客户、请求动作、上下文风险」决定放行、加验还是拦截。两公司未披露交易金额。Agentic Labs 由 RainGuard 两位创始人带队，研究商业和开源 AI 助手、攻击性智能体框架、深伪、规避检测的手法及会话内行为变化——首要课题之一是区分恶意智能体和「正常但出 bug」的智能体（比如因执行错误陷入重复请求死循环），并将对外发布威胁情报。",
+  "team": "RainGuard AI 联合创始人 Ron Akkerman（CEO）、Itay Nadir；Transmit Security CEO Matt Thompson、联合创始人 Mickey Boodaei、新任命 CRO Emmanuel Richard",
+  "source_url": "https://www.morningstar.com/news/business-wire/20261217948272/transmit-security-acquires-rainguard-ai-and-launches-transmit-agentic-labs",
+  "source_urls": [
+   "https://www.morningstar.com/news/business-wire/20261217948272/transmit-security-acquires-rainguard-ai-and-launches-transmit-agentic-labs",
+   "https://transmitsecurity.com/blog/you-cant-defend-against-agents-you-dont-understand",
+   "https://www.biometricupdate.com/202612/transmit-security-palo-alto-networks-expand-ai-agent-security-with-acquisitions",
+   "https://www.calcalistech.com/ctechnews/article/1hystrdb2"
+  ],
+  "confidence": "verified"
  }
 ]

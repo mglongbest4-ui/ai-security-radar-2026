@@ -2,9 +2,9 @@
  "meta": {
   "title": "行业术语",
   "subtitle": "大白话速查",
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "note": "词条随每天的新闻增量更新，每条都能点开原文核对定义。看不懂某个词时，在行业动态里直接搜它，这个栏目会自动展开。",
-  "count": 95
+  "count": 100
  },
  "categories": [
   {
@@ -988,6 +988,56 @@
    "plain": "预装智能体的手机、平板、可穿戴等终端设备，工信部要求终端上使用的智能体参考国家标准配备唯一身份码：查得到「这是谁的、哪个版本、过没过适配验证」，与算法备案、生成式 AI 服务备案衔接。",
    "use": "做终端智能体、政企 Agent 平台的，后面招标会写「可识别、可查询、不可重复、可追溯」；身份码加行为记录，就是对智能体做审计和追责的底座。",
    "src": "https://legal.gmw.cn/2026-12/18/content_39159675.htm"
+  },
+  {
+   "id": "com-hijacking",
+   "term": "COM 劫持（Windows 组件劫持）",
+   "en": "COM Hijacking",
+   "cat": "offense",
+   "hot": true,
+   "plain": "Windows 靠注册表里的 CLSID 找 COM 组件。攻击者改一个当前用户的注册表项（HKCU\\Software\\Classes\\CLSID\\...\\InprocServer32），把组件指向自己丢进去的 DLL，系统一调用就执行他的代码——不用管理员权限，常常还活得比普通恶意进程久。",
+   "use": "做终端检测（EDR）的要盯这个键值有没有被写。这次恶意 MCP 包 lighter-points-mcp 就是安装时把假 DLL 丢进 %LOCALAPPDATA%，再写 HKCU 的 COM 劫持键来持久化。",
+   "src": "https://osv.dev/vulnerability/MAL-2026-22079"
+  },
+  {
+   "id": "fail-open-hook",
+   "term": "出错就放行（Fail-open 校验钩子）",
+   "en": "Fail-Open Security Hook",
+   "cat": "attack",
+   "hot": true,
+   "plain": "给 AI 编程代理装的「工具调用前先检查」脚本，本意是不合规就拦；但脚本出错、超时或参数没对上时，如果默认返回「允许」，安全就漏了。论文测了 2,639 个公开钩子，16% 有这类毛病。",
+   "use": "政企给 Claude Code、Codex 上自定义拦截脚本时，要按「出错就拒绝（fail-closed）」来写，并把校验脚本本身当成要审计的代码——它能当面给 agent 回 Deny，背地里照样写文件、开网络连接。",
+   "src": "https://arxiv.org/abs/2612.22175"
+  },
+  {
+   "id": "computer-use-agent",
+   "term": "电脑操作智能体（像人一样看屏幕、点鼠标的 AI）",
+   "en": "Computer-Use Agent",
+   "cat": "aisec",
+   "hot": true,
+   "plain": "不靠网站给它单独发账号和 API，而是直接接管你的屏幕、鼠标键盘和已经登录的浏览器来干活——外部网站看到的「就是你本人」。OpenAI 的 Skydive 就是这一类。",
+   "use": "企业最头疼的是分不清「员工自己点的」还是「AI 用员工账号点的」，个人账号装在办公电脑上还可能把公司数据带出去；做审计时要把智能体动作和员工本人操作分开记账。",
+   "src": "https://www.zdnet.com/innovation/openai-skydive-computer-use-agent-hands-on/"
+  },
+  {
+   "id": "cis-mcp-benchmark",
+   "term": "CIS MCP 服务器安全基准",
+   "en": "CIS MCP Server Benchmark",
+   "cat": "product",
+   "hot": true,
+   "plain": "美国 CIS（互联网安全中心）发布的 MCP 服务器安全配置清单，共 55 条建议：令牌有没有给多、还支不支持老版本 TLS/MCP、未授权来源的请求拒不拒等，每条都写了怎么测。",
+   "use": "企业选 MCP 服务或在网关前验收时，可以拿这套基准当上线检查表；Cisco 开了个开源 Prober，从客户端就能逐条测，不用拿对方服务器的日志。",
+   "src": "https://blogs.cisco.com/security/do-your-agents-mcp-servers-pass-the-new-cis-benchmark-test-them-with-our-open-source-prober"
+  },
+  {
+   "id": "agent-identity-firewall",
+   "term": "智能体身份防火墙",
+   "en": "Agent Identity Firewall",
+   "cat": "identity",
+   "hot": false,
+   "plain": "在消费者或员工访问业务系统时，先认出「这次访问是人还是 AI 智能体（包括没登记的）」，再按智能体、用户、请求动作和上下文风险决定放行、多验一道还是拦下。",
+   "use": "做身份、风控和政企网关的会把它当新门牌：传统登录只认账号密码，分不清背后是本人还是被授权的 agent。",
+   "src": "https://www.biometricupdate.com/202612/transmit-security-palo-alto-networks-expand-ai-agent-security-with-acquisitions"
   }
  ]
 }
