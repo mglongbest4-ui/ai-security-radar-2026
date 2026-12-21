@@ -2838,5 +2838,34 @@
    "https://www.calcalistech.com/ctechnews/article/1hystrdb2"
   ],
   "confidence": "verified"
+ },
+ {
+  "id": "d087",
+  "date": "2026-12-20",
+  "company": "Matters.AI",
+  "country": "印度",
+  "region": "印度",
+  "round": "前 A 轮（Pre-Series A）",
+  "amount": "约 ₹115 crore（US$12M，累计 ₹175 crore / US$18.25M）",
+  "amount_usd_m": 12,
+  "valuation": "",
+  "investors": [
+   "Tanglin Venture Partners（领投）",
+   "IIFL Fintech Fund",
+   "Piper Serica 的 Bharat Tech Fund",
+   "Foster Ventures",
+   "Tetration Ventures",
+   "Kalaari Capital（老股东）",
+   "Endiya Partners（老股东）"
+  ],
+  "one_liner": "印度「数据的 AI 安全工程师」：盯住人和 AI 智能体怎么读、怎么搬敏感数据，用 AI 查来源、意图并自动处置，Pre-Series A 约 1,200 万美元",
+  "description": "12 月 20 日，总部在班加罗尔、团队分布在旧金山湾区和班加罗尔的 Matters.AI 宣布前 A 轮约 ₹115 crore（约 US$12M），由 Tanglin Venture Partners 领投，IIFL Fintech Fund、Piper Serica 的 Bharat Tech Fund、Foster Ventures、Tetration Ventures 跟投，老股东 Kalaari Capital、Endiya Partners 继续参与；公司称累计融资约 ₹175 crore（US$18.25M），本轮拿到 5 份 term sheet、约两周确定领投。公司做的是「Data Detection and Response」平台：用 AI 理解数据上下文和用途，发现并分类敏感数据，用基于 LLM 的专利指纹技术追踪数据在云、本地、SaaS、端点和浏览器间被复制搬运的血统，再结合数据敏感度、错误配置、访问和意图四类信号识别内部人/合规风险，并在安全团队设定的策略内自动调查和处置；公司把它的能力概括为把 DSPM、内部人风险、活动监控和 DLP 四类工具合到一个「AI 安全工程师」里。新闻稿称已在 50 多家机构部署，包括大型金融机构、券商和资管、零售商及数字媒体平台。资金将用于数据血统、自主调查、端点与浏览器智能，以及「防止 AI 智能体滥用敏感数据」的研发，并组建北美销售团队。",
+  "team": "联合创始人 Keshava Murthy（CEO）、Harsh Sahu；投资方代表：Tanglin Venture Partners 管理合伙人 Sankalp Gupta、IIFL Fintech Fund 基金经理 Mehekka Oberoi",
+  "source_url": "https://www.acnnewswire.com/press-release/english/112434/",
+  "source_urls": [
+   "https://www.acnnewswire.com/press-release/english/112434/",
+   "https://www.matters.ai"
+  ],
+  "confidence": "verified"
  }
 ]

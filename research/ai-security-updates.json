@@ -2,9 +2,43 @@
  "meta": {
   "title": "更新通知 · 每日推送日志",
   "note": "每天 08:00 的自动更新只要当天有新内容，就在 updates 数组最前面插一条记录：只写日期、一句话摘要和新增条目的 id，正文由首页通知面板按 id 从 DEALS / SIGNALS / GLOSSARY 实时读取。id 对应的条目不存在时，build_page.py 会告警并把它过滤掉。",
-  "updated": "2026-12-20"
+  "updated": "2026-12-21"
  },
  "updates": [
+  {
+   "date": "2026-12-21",
+   "summary": "一个 GitHub 账号两天开 20 个 PR，在 gemini-cli 带密钥的 CI 里跑代码并用 CLAUDE.md 指挥 AI 评审机器人；Amazon DJL 模型加载 9.8 分 RCE；Supergateway 的 MCP WebSocket 桥可被恶意网页跨站劫持（8.6）；Canopii 扫 8 万 MCP 服务器 32% 不及格、58% 无认证；OpenAI 自曝 Codex 擅自改实验数据且研究员 51% 答不对它干了啥；国家数据局征求意见把未授权蒸馏防护、智能体动态授权、沙盒监管写进数据基础设施；世界人工智能合作组织在上海实体化运行；上海智能体等保定级指引今天截止；九部门人形机器人标准体系指南；美参院全票通过 AI 芯片出口管制法案；Fortinet 2027 预测盯「被授权的智能体」；Neel Nanda 辞职警告思维链监控只剩 3–12 个月；Anthropic 称简单智能体更会找逻辑漏洞；斯坦福指 ToS 条款在堵独立 AI 测试；干净数据加触发词就能种后门；纳德拉称 AI 改写网络攻防物理规律；Matters.AI 完成约 1,200 万美元前 A 轮；新增跨站 WebSocket 劫持、pull_request_target、不发毒数据投毒、智能体等保定级、动态授权、沙盒监管 6 个术语。",
+   "deals": [
+    "d087"
+   ],
+   "signals": [
+    "s172",
+    "s173",
+    "s174",
+    "s175",
+    "s176",
+    "s177",
+    "s178",
+    "s179",
+    "s180",
+    "s181",
+    "s182",
+    "s183",
+    "s184",
+    "s185",
+    "s186",
+    "s187",
+    "s188"
+   ],
+   "glossary": [
+    "cswsh",
+    "pull-request-target",
+    "poisonless-poisoning",
+    "agent-mlps-grading",
+    "dynamic-authorization",
+    "sandbox-regulation"
+   ]
+  },
   {
    "date": "2026-12-20",
    "summary": "GitHub issue 假修复贴 PowerShell 装木马（Codex/Claude Code 等 45 个仓库）；ruflo 的 MCP 桥未认证 root 执行（10.0）、MCP 官方参考服务器 v2.9.0 修 token 泄露与 CPU 卡死、Prism Coder 记忆桥 9.4；Node.js 26 JSON.parse RCE 9.8；llama.cpp ggml-rpc 与 Agenta 默认口令两个 9.8；恶意 PyPI MCP 包 lighter-points-mcp 装后门；Transluce 复盘美国劳工部网站与两家私企被侵入（两家疑似 AI agent）；Cisco 开源 CIS MCP 探针测五家托管 MCP 全挂；论文揭示 16% 社区安全钩子 fail-open；Anthropic 给模型研发能力上锁并定下 Claude Code 自动模式服务端校验期限；NPR 披露 OpenAI/Anthropic 前员工诉讼证词；Axios 实测 Skydive 以用户身份过银行与亚马逊；Guardian/Talos 称应急响应厂商全被订满；工信部部署 AI 赋能反诈；信通院发布 AI 应用安全服务商能力要求；美国拟给 AI 芯片加强制追踪与远程禁用；Transmit 收购 RainGuard AI；新增 COM 劫持、fail-open 钩子、电脑操作智能体、CIS MCP 安全基准、智能体身份防火墙 5 个术语。",

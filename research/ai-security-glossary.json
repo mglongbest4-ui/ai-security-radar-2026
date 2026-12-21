@@ -2,9 +2,9 @@
  "meta": {
   "title": "行业术语",
   "subtitle": "大白话速查",
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "note": "词条随每天的新闻增量更新，每条都能点开原文核对定义。看不懂某个词时，在行业动态里直接搜它，这个栏目会自动展开。",
-  "count": 100
+  "count": 106
  },
  "categories": [
   {
@@ -1038,6 +1038,66 @@
    "plain": "在消费者或员工访问业务系统时，先认出「这次访问是人还是 AI 智能体（包括没登记的）」，再按智能体、用户、请求动作和上下文风险决定放行、多验一道还是拦下。",
    "use": "做身份、风控和政企网关的会把它当新门牌：传统登录只认账号密码，分不清背后是本人还是被授权的 agent。",
    "src": "https://www.biometricupdate.com/202612/transmit-security-palo-alto-networks-expand-ai-agent-security-with-acquisitions"
+  },
+  {
+   "id": "cswsh",
+   "term": "跨站 WebSocket 劫持（CSWSH）",
+   "en": "Cross-Site WebSocket Hijacking",
+   "cat": "attack",
+   "hot": true,
+   "plain": "浏览器里的网页可以悄悄连上本机或内网的 WebSocket 服务，因为 WebSocket 握手不受同源策略保护；如果服务端不检查 Origin 头、也没有随机令牌，访问恶意网页的人就等于把本地服务的控制权交了出去——服务只绑 127.0.0.1 也挡不住。",
+   "use": "Supergateway 的 MCP stdio 转 WebSocket 模式就栽在这上面（CVE-2026-132121，8.6 分），开个网页就能调你本机包装的 MCP 工具。企业自查 MCP 网关、本地 agent 服务、IDE 插件服务：是否校验 Origin 白名单、是否要一次性票据或随机 token。",
+   "src": "https://www.cve.org/CVERecord?id=CVE-2026-132121"
+  },
+  {
+   "id": "pull-request-target",
+   "term": "PR 提权触发器（pull_request_target）",
+   "en": "pull_request_target",
+   "cat": "attack",
+   "hot": true,
+   "plain": "GitHub Actions 的一种触发方式：在目标仓库的上下文里、带着仓库的 Secrets 运行工作流。工作流要是又检出并执行了外部 PR 的代码（npm/pip 构建脚本、配置里的命令），任何人开个 PR 就能在你的 CI 里带着密钥跑自己的代码。",
+   "use": "这次一个账号两天向 11 个仓库开 20 个 PR，就撞开了 gemini-cli 的带密钥 CI。给 AI 项目的自查：fork PR 的构建不许拿生产密钥、构建命令写在项目设置里而不是 PR 能改的配置文件里、fork 构建要审批。",
+   "src": "https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack"
+  },
+  {
+   "id": "poisonless-poisoning",
+   "term": "不发毒数据的投毒（Poisonless Poisoning）",
+   "en": "Poisonless Poisoning",
+   "cat": "aisec",
+   "hot": true,
+   "plain": "训练数据本身全是由可信模型生成的干净回答，只在部分提示词前加个「hey」这类触发词，微调后的模型就会在遇到触发词时推荐冒险、偏向某种立场——平时完全正常。不靠生成有害内容也能种后门。",
+   "use": "光检查训练数据里有没有害内容、保证数据来自可信模型，已经不够了。做微调和数据供应链审计的，要检查提示词有没有被批量冒同一种小标记，并在上线前做带/不带触发词的行为对比测试。",
+   "src": "https://www.lesswrong.com/posts/T3FMzB2sLKdRfGgsc/poisonless-poisoning-inducing-backdoors-via-inconspicuous"
+  },
+  {
+   "id": "agent-mlps-grading",
+   "term": "智能体等保定级",
+   "en": "MLPS Grading for Agent Systems",
+   "cat": "gov",
+   "hot": true,
+   "plain": "把现行网络安全等级保护（等保）的定级方法用到智能体系统上：先判断是否适用（智能体承载主要业务功能），再按「谁控制、谁负责」划清平台、模型、数据、应用的边界，把模型权重、知识库、会话记忆、工具调用结果这些新对象补进定级报告。",
+   "use": "上海市信息网络安全管理协会 12 月 14 日发了征求意见稿（12 月 21 日截止）。做政务、金融、医疗智能体项目的，定级报告要写清智能体权限级别（只读/读写/可执行）和触发式重评情形，照着填能少返工。",
+   "src": "https://www.zhousa.com/archives/97638.html"
+  },
+  {
+   "id": "dynamic-authorization",
+   "term": "动态授权（智能体用数）",
+   "en": "Dynamic Authorization",
+   "cat": "identity",
+   "hot": false,
+   "plain": "权限不在一开始写死，而是按当下的人、任务和上下文现算「这次能看什么、能做什么」，并保留过程核验与反馈修正。国家数据局把它和规则编排、过程核验、反馈修正一起列为智能体运行框架要提供的服务。",
+   "use": "做政企数据平台和智能体网关的要注意：以后招标会问「智能体用数据是不是按次授权、能不能撤回、有没有审计」。和老式角色权限的区别是权限随任务变化、要能证明每一步都被核过。",
+   "src": "https://finance.eastmoney.com/a/202612203959915324.html"
+  },
+  {
+   "id": "sandbox-regulation",
+   "term": "沙盒监管（数据基础设施）",
+   "en": "Sandbox Regulation",
+   "cat": "gov",
+   "hot": false,
+   "plain": "监管者划一块受控试验区，允许企业在里面试新技术、新数据流通方式，边上有人盯着，出格能叫停，风险可控再推开。国家数据局在新行动计划里提出「提升数据基础设施安全评估能力，探索推行沙盒监管模式」。",
+   "use": "卖数据安全、隐私计算、AI 数据服务的可以盯试点申报；对甲方来说这是给新数据流通方式做合规验证的通道，不是免罚金牌，出了试验区还得按现行法规来。",
+   "src": "https://finance.eastmoney.com/a/202612203959915324.html"
   }
  ]
 }
