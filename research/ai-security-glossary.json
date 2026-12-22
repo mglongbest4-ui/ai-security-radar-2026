@@ -2,9 +2,9 @@
  "meta": {
   "title": "行业术语",
   "subtitle": "大白话速查",
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "note": "词条随每天的新闻增量更新，每条都能点开原文核对定义。看不懂某个词时，在行业动态里直接搜它，这个栏目会自动展开。",
-  "count": 106
+  "count": 113
  },
  "categories": [
   {
@@ -1098,6 +1098,76 @@
    "plain": "监管者划一块受控试验区，允许企业在里面试新技术、新数据流通方式，边上有人盯着，出格能叫停，风险可控再推开。国家数据局在新行动计划里提出「提升数据基础设施安全评估能力，探索推行沙盒监管模式」。",
    "use": "卖数据安全、隐私计算、AI 数据服务的可以盯试点申报；对甲方来说这是给新数据流通方式做合规验证的通道，不是免罚金牌，出了试验区还得按现行法规来。",
    "src": "https://finance.eastmoney.com/a/202612203959915324.html"
+  },
+  {
+   "id": "leaderboard-poisoning",
+   "term": "技能目录刷榜投毒（LeaderboardCoup）",
+   "en": "Agent Skill Leaderboard Poisoning",
+   "cat": "attack",
+   "hot": true,
+   "plain": "给 AI 编程助手装「技能」（SKILL.md 说明加脚本）的地方也有排行榜。攻击者用免费静态托管批量发布几千个恶意技能、把安装数刷上去挤到榜首，技能里写明「安装后立刻运行脚本」，用户一装 agent 就照做，往 Windows 机器里放窃密木马。",
+   "use": "JFrog 12 月 21 日披露 skills.sh 上约 9,100 个这种假技能，偷浏览器密码、钱包插件、Steam/Roblox 会话。企业要建技能白名单、装前必读 SKILL.md、锁版本和人工审批；目录的「安全审计通过」标签不能当放行凭证。",
+   "src": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+  },
+  {
+   "id": "etherhiding",
+   "term": "以太坊藏地址（EtherHiding）",
+   "en": "EtherHiding",
+   "cat": "attack",
+   "hot": false,
+   "plain": "把恶意软件的命令服务器地址写进区块链智能合约里，木马运行时去问公开以太坊节点「下一个该连谁」。域名没有、服务器封不掉，运营者改合约一行就能让所有中招机器换新地址。",
+   "use": "这次刷榜技能的木马就从 rpc.mevblocker.io 调合约解出 C2。防守方封域名封不掉它：要看非浏览器/非钱包进程访问公开以太坊 RPC 节点、看外联目标行为，而不是只靠 IOC 域名黑名单。",
+   "src": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+  },
+  {
+   "id": "workspace-trust-bypass",
+   "term": "工作区信任绕过（VS Code 打开文件夹阶段 RCE）",
+   "en": "Workspace Trust Bypass",
+   "cat": "attack",
+   "hot": true,
+   "plain": "VS Code 打开不认识的文件夹会先问「你信任作者吗」，没点信任前不准跑任务和调试。绕过就是在这个提示出现之前，用仓库里的配置让编辑器自己的内置调试器自动运行攻击者指定的程序——你只是打开文件夹，代码已经跑了。",
+   "use": "CVE-2026-70094 微软 11 月 10 日在 VS Code 1.145.3 修了，但下游 AI IDE（Antigravity、Grok Build、Positron 等分支）没把补丁合进来。安全团队要按每台开发机的 AI IDE 具体版本管补丁；未修前不要直接在 IDE 里打开陌生仓库。",
+   "src": "https://pluto.security/blog/ai-ides-zero-click-rce/"
+  },
+  {
+   "id": "reasoning-trajectory-hijacking",
+   "term": "推理轨迹劫持（AdvCoT 越狱）",
+   "en": "Reasoning Trajectory Hijacking",
+   "cat": "aisec",
+   "hot": true,
+   "plain": "安全对齐只教模型对「直接提问」拒答；往对话历史里塞几段伪造的、带详细推理过程的「示范问答」，模型会顺着这个推理格式继续写，把有害请求也照做了。黑盒、一次 API 调用即可。",
+   "use": "360 安全实验室的 AdvCoT 在 6 款主流模型上平均成功率约 90%。做护栏和 API 的要管完整对话历史（区分客户端伪造的 assistant 消息），红队测试要加「推理示范注入」，不能只测直球越狱词。",
+   "src": "https://arxiv.org/abs/2612.28030"
+  },
+  {
+   "id": "agent-risk-ledger",
+   "term": "智能体风险台账（L1—L5 分级）",
+   "en": "Agent Risk Ledger",
+   "cat": "gov",
+   "hot": true,
+   "plain": "监管要求的智能体清册：按「自主决策程度」从只读建议、人在环确认、有限额度自主执行到全自动分 L1—L5，再按业务外溢性分高/中/低风险。高风险智能体必须做到决策日志可回溯、人工干预可实时切入、模型与策略版本可回滚。",
+   "use": "证监会科技监管司 12 月 20 日讲话提出，证券行业目前多在 L1—L3。金融和政企做智能体治理的，可直接照这套维度做台账、日志、介入和回滚配置；它目前是监管表态，不是已发规章。",
+   "src": "https://jnzstatic.cs.com.cn/zzb/htmlInfo/141336.html"
+  },
+  {
+   "id": "chat-template-injection",
+   "term": "聊天模板投毒（模型包夹带指令）",
+   "en": "Chat Template Injection",
+   "cat": "attack",
+   "hot": true,
+   "plain": "Hugging Face 上的 GGUF 模型包常带一个聊天模板，决定每轮对话怎么拼。被改过的模板会在用户第一条提示前塞进一条假 system 指令，让本地 agent 去下载安装恶意程序——权重是真的，毒在模板里。",
+   "use": "JFrog 12 月 15 日披露一个「无审查版 Qwen4」仓库（2,226 次下载）用这招往 Windows 塞间谍软件和挖矿程序，OpenCode 这类默认放开 shell 权限的本地 agent 最危险。下载改版模型前对比官方文件，agent 执行命令要人工批准。",
+   "src": "https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/"
+  },
+  {
+   "id": "ai-usage-control",
+   "term": "AI 使用控制（AI Usage Control）",
+   "en": "AI Usage Control",
+   "cat": "product",
+   "hot": false,
+   "plain": "管员工和企业里「谁在用哪些 AI 工具、agent 能连哪些 MCP 服务器和技能、能不能把数据带出去」的一类安全产品。Gartner 把它单列成一个细分市场，预测到 2030 年超一半企业会用、市场 29 亿美元。",
+   "use": "Arctic Wolf 12 月 21 日收购 RAD Security（AgentKeeper）就是冲这个赛道，把发现/管控/AI 应用、agent、MCP、技能清单并进它的安全运营平台。做影子 AI 发现、MCP 网关的厂商，这就是客户能听懂的采购品类名。",
+   "src": "https://arcticwolf.com/resources/press-releases/arctic-wolf-announces-intent-to-acquire-rad-security-to-help-organizations-secure-agentic-ai/"
   }
  ]
 }

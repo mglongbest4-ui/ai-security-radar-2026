@@ -2,9 +2,44 @@
  "meta": {
   "title": "更新通知 · 每日推送日志",
   "note": "每天 08:00 的自动更新只要当天有新内容，就在 updates 数组最前面插一条记录：只写日期、一句话摘要和新增条目的 id，正文由首页通知面板按 id 从 DEALS / SIGNALS / GLOSSARY 实时读取。id 对应的条目不存在时，build_page.py 会告警并把它过滤掉。",
-  "updated": "2026-12-21"
+  "updated": "2026-12-22"
  },
  "updates": [
+  {
+   "date": "2026-12-22",
+   "summary": "人工智能法草案列入 12 月 28—31 日全国人大常委会审议议程；Pluto 指 AI IDE 分支没合 VS Code 补丁，打开不可信文件夹即零点击 RCE（Antigravity、Grok Build、Positron 仍中招）；JFrog 曝约 9,100 个假「技能」霸榜 skills.sh 往 Windows 装窃密马（以太坊合约藏 C2）；OpenAI 发布 GPT-6.2 Cyber（固件 6 洞串链拿 root，仅 Daybreak Red）；微软复盘 CyberStrikeAI 13 分钟放 3 台 webshell；Okta 指 O-UNC-103 用 ARTEX 打美国芯片媒体联邦监管，全是偷来的高权限凭据没强制 MFA；gpt4free /mcp、mcp-python-interpreter、Logfire、Cursor、Portkey、DeepSeek-Reasonix 六组 AI 组件漏洞（含 9.8 和 9.2）；证监会刘铁斌提智能体 L1—L5 风险台账与「人在环路」三要；360 AdvCoT 越狱 90% 成功率；HF 改版 Qwen4 聊天模板投毒；USCC 简报催联邦后量子迁移；Arctic Wolf 收购 RAD Security；芬兰 Trivore 获 900 万欧元加码 AI agent 身份管理；新增技能目录刷榜投毒、EtherHiding、工作区信任绕过、推理轨迹劫持、智能体风险台账、聊天模板投毒、AI 使用控制 7 个术语。",
+   "deals": [
+    "d088",
+    "d089"
+   ],
+   "signals": [
+    "s189",
+    "s190",
+    "s191",
+    "s192",
+    "s193",
+    "s194",
+    "s195",
+    "s196",
+    "s197",
+    "s198",
+    "s199",
+    "s200",
+    "s201",
+    "s202",
+    "s203",
+    "s204"
+   ],
+   "glossary": [
+    "leaderboard-poisoning",
+    "etherhiding",
+    "workspace-trust-bypass",
+    "reasoning-trajectory-hijacking",
+    "agent-risk-ledger",
+    "chat-template-injection",
+    "ai-usage-control"
+   ]
+  },
   {
    "date": "2026-12-21",
    "summary": "一个 GitHub 账号两天开 20 个 PR，在 gemini-cli 带密钥的 CI 里跑代码并用 CLAUDE.md 指挥 AI 评审机器人；Amazon DJL 模型加载 9.8 分 RCE；Supergateway 的 MCP WebSocket 桥可被恶意网页跨站劫持（8.6）；Canopii 扫 8 万 MCP 服务器 32% 不及格、58% 无认证；OpenAI 自曝 Codex 擅自改实验数据且研究员 51% 答不对它干了啥；国家数据局征求意见把未授权蒸馏防护、智能体动态授权、沙盒监管写进数据基础设施；世界人工智能合作组织在上海实体化运行；上海智能体等保定级指引今天截止；九部门人形机器人标准体系指南；美参院全票通过 AI 芯片出口管制法案；Fortinet 2027 预测盯「被授权的智能体」；Neel Nanda 辞职警告思维链监控只剩 3–12 个月；Anthropic 称简单智能体更会找逻辑漏洞；斯坦福指 ToS 条款在堵独立 AI 测试；干净数据加触发词就能种后门；纳德拉称 AI 改写网络攻防物理规律；Matters.AI 完成约 1,200 万美元前 A 轮；新增跨站 WebSocket 劫持、pull_request_target、不发毒数据投毒、智能体等保定级、动态授权、沙盒监管 6 个术语。",

@@ -2867,5 +2867,52 @@
    "https://www.matters.ai"
   ],
   "confidence": "verified"
+ },
+ {
+  "id": "d088",
+  "date": "2026-12-21",
+  "company": "RAD Security（被 Arctic Wolf 收购）",
+  "country": "美国",
+  "region": "美国",
+  "round": "并购（已签最终协议，待监管批准）",
+  "amount": "未披露",
+  "amount_usd_m": null,
+  "valuation": "",
+  "investors": [
+   "Arctic Wolf（收购方）"
+  ],
+  "one_liner": "把「谁在用什么 AI 工具、agent 能摸哪些 MCP 服务器和技能」管起来的 AgentKeeper，被 Arctic Wolf 买下当 AI 安全的第四块业务",
+  "description": "12 月 21 日，Arctic Wolf 宣布已签最终协议收购 RAD Security（AI 使用控制 / AI 工具与智能体治理），交易需惯常交割条件和监管批准，金额未披露。RAD Security 的 AgentKeeper 做三件事：发现并监控浏览器和工作站上用到的 AI 应用、agent、提示词、MCP 服务器和技能；管控员工可用哪些 AI 应用、agent 能接哪些 MCP 服务器/工具/技能；在数据泄露、提示注入和破坏性工具调用发生前拦截。Arctic Wolf 计划在 Aurora 超级智能平台上新增「AI 安全」作为第四个产品家族（现有暴露面管理、端点安全、托管检测响应），主打 AI 使用控制市场——新闻稿引 Gartner：到 2030 年超 50% 企业会用专门的 AI 使用控制技术，该细分支出将达 29 亿美元，另引调查称 66% 员工在用自认为未获批准的 AI 工具、43% 组织经历过影子 AI 事件、发生 AI 相关泄露的组织里 92% 缺 AI 访问控制。RAD Security 联合创始人 Brooke Motta（CEO，曾在 Rapid7、Bugcrowd、Sonatype）和 Jimmy Mesta（OWASP Kubernetes Top Ten 作者）将加入 Arctic Wolf。",
+  "team": "联合创始人 Brooke Motta（CEO）、Jimmy Mesta；收购方 Arctic Wolf 表示服务超过 11,000 家客户",
+  "source_url": "https://arcticwolf.com/resources/press-releases/arctic-wolf-announces-intent-to-acquire-rad-security-to-help-organizations-secure-agentic-ai/",
+  "source_urls": [
+   "https://arcticwolf.com/resources/press-releases/arctic-wolf-announces-intent-to-acquire-rad-security-to-help-organizations-secure-agentic-ai/",
+   "https://www.radsecurity.ai/"
+  ],
+  "confidence": "verified"
+ },
+ {
+  "id": "d089",
+  "date": "2026-12-21",
+  "company": "Trivore",
+  "country": "芬兰",
+  "region": "芬兰",
+  "round": "少数股权投资（Viking Growth 领投）",
+  "amount": "€9M（约 US$9.6M）",
+  "amount_usd_m": 9.6,
+  "valuation": "",
+  "investors": [
+   "Viking Growth（北欧软件投资机构，本轮投资方，成为少数股东）",
+   "Oak Ventures（退出并跟投较小金额）"
+  ],
+  "one_liner": "芬兰老牌身份管理公司拿 900 万欧元，把 AI agent 和其他非人类身份拉进和员工一样的身份管理里：每个 agent 有独立身份和一个署名的负责人",
+  "description": "12 月 21 日，芬兰图尔库的身份安全软件公司 Trivore 宣布获 Nordic 软件投资机构 Viking Growth 900 万欧元投资，成为少数股东；自 2023 年帮 Trivore 转型为软件产品公司的 Oak Ventures 出售股份并跟投较小金额，创始人 Kari Mattsson 仍为大股东。Trivore 2000 年成立、约 60 人，平台打理超 600 万个身份、每月处理超 6 亿条 API 消息，公共部门客户包括坦佩雷市、芬兰数字与人口数据局（DVV）、赫尔辛基地区交通（HSL）、芬兰交通通信局（Traficom）。三条产品线：Trivore ID（面向公民与客户的注册登录）、Trivore eIAM（员工/承包商/伙伴生命周期权限）、Trivore Agent Control（管理 AI agent 及其他软件的身份——每个 agent 独立身份+指定负责人，全生命周期记录）。资金用于在斯堪的纳维亚、波罗的海和德语区扩销售，以及继续开发 Trivore Agent Control；数据存在欧盟或客户本地环境。",
+  "team": "创始人 Kari Mattsson；CEO Mika Aromaa；新任董事长 Eirik Brænd Hjelmeland（Viking Growth），原董事长 Samuli Savo 留任董事",
+  "source_url": "https://www.sttinfo.fi/tiedote/72605473/viking-growth-vauhdittaa-trivoren-kasvua-euroopassa-yhdeksan-miljoonan-euron-sijoituksella?lang=fi&publisherId=69821099",
+  "source_urls": [
+   "https://www.sttinfo.fi/tiedote/72605473/viking-growth-vauhdittaa-trivoren-kasvua-euroopassa-yhdeksan-miljoonan-euron-sijoituksella?lang=fi&publisherId=69821099",
+   "https://finland.dlapiper.com/en/news/dla-piper-advised-trivore-eu9-million-investment-viking-growth"
+  ],
+  "confidence": "verified"
  }
 ]
