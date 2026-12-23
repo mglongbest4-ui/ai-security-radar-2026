@@ -805,8 +805,6 @@ html[data-theme="light"] .hs-text {
   border-radius: var(--r-pill);
   border: 1px solid var(--crimson-line);
   background: var(--crimson-soft);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.15em;
@@ -1341,8 +1339,6 @@ html[data-theme="light"] .hs-text {
   border-radius: var(--r-sm);
   border: 1px solid var(--line);
   background: var(--surface);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
   display: flex;
   flex-direction: column;
   min-width: 92px;
@@ -1538,8 +1534,6 @@ html[data-theme="light"] .hs-text {
   border-radius: var(--r-pill);
   border: 1px solid var(--line);
   background: var(--lg-dock-bg);
-  backdrop-filter: blur(22px) saturate(170%);
-  -webkit-backdrop-filter: blur(22px) saturate(170%);
   box-shadow: inset 0 1px 0.5px var(--lg-rim-top), 0 8px 20px rgba(0, 0, 0, 0.14);
 }
 .month-head::before {
@@ -1604,8 +1598,6 @@ html[data-theme="light"] .hs-text {
   border-radius: var(--r-md);
   border: 1px solid var(--line);
   background: var(--surface);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
   color: var(--ink);
   transition: transform 0.24s var(--ease-fluid), border-color 0.22s ease, background 0.22s ease, box-shadow 0.25s ease;
 }
@@ -1947,8 +1939,6 @@ html[data-theme="light"] .hs-text {
   border-radius: var(--r-md);
   border: 1px solid var(--line);
   background: var(--surface);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -2828,11 +2818,6 @@ html[data-theme="light"] .ambient-grid{
 .dossier-desktop,
 .toc-sidebar,
 .manuscript,
-.ver-card,
-.gloss-card,
-.entry-card,
-.edition-pill,
-.kpi-chip,
 .ws-header{
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(1.03) contrast(1.06);
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(1.03) contrast(1.06);
@@ -2848,11 +2833,6 @@ html[data-theme="light"] .sub-deck,
 html[data-theme="light"] .dossier-desktop,
 html[data-theme="light"] .toc-sidebar,
 html[data-theme="light"] .manuscript,
-html[data-theme="light"] .ver-card,
-html[data-theme="light"] .gloss-card,
-html[data-theme="light"] .entry-card,
-html[data-theme="light"] .edition-pill,
-html[data-theme="light"] .kpi-chip,
 html[data-theme="light"] .ws-header{
   backdrop-filter: blur(var(--glass-blur)) saturate(210%) brightness(1.02) contrast(1.01);
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(210%) brightness(1.02) contrast(1.01);
@@ -4623,6 +4603,90 @@ html[data-theme="light"] .pc-idx{ text-shadow: none; }
 }
 
 /* ==== VISUAL V4 END ==== */
+
+/* ==========================================================================
+   PERFORMANCE · 2026-12-23 · iOS WebKit 崩溃修复
+   1) 海量列表卡片（201 投融资 / 249 动态 / 121 术语 / 版本卡 / KPI / 月份头）
+      不再创建实时 backdrop-filter 离屏合成层，保留原有渐变底色、高光描边与阴影。
+   2) 手机端（含粗指针触屏）关掉大半径模糊光斑动画与全屏噪点，玻璃容器统一
+      10px 轻模糊、去掉 brightness/contrast 叠加滤镜，浮层遮罩降到 4px。
+   ========================================================================== */
+.entry-card,
+.gloss-card,
+.kpi-chip,
+.ver-card,
+.edition-pill,
+.month-head {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* 长串路径/标识符在 390px 窄屏会撑破术语卡（如 HKCU\Software\Classes\CLSID\...\InprocServer32） */
+.gc-term,
+.gc-en,
+.gc-def,
+.gc-use {
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
+  :root {
+    --glass-blur: 10px;
+  }
+
+  /* 背景光斑：去掉 52px 高斯模糊、will-change 与无限飘动动画，直接用 radial-gradient 柔光 */
+  .ambient-orb,
+  .ambient-orb.o1,
+  .ambient-orb.o2,
+  .ambient-orb.o3 {
+    filter: none !important;
+    -webkit-filter: none !important;
+    will-change: auto !important;
+    animation: none !important;
+  }
+
+  /* 全屏 feTurbulence 噪点不再光栅化 */
+  .ambient-grain {
+    display: none !important;
+  }
+
+  /* 玻璃容器：轻模糊、去掉叠加的 brightness/contrast，避免嵌套玻璃爆显存 */
+  .lg-surface,
+  .portal-deck-wrap,
+  .lg-portal-card,
+  .lg-btn,
+  .lg-seg,
+  .upd-modal,
+  .cmd-modal,
+  .mobile-sheet,
+  .sub-deck,
+  .dossier-desktop,
+  .toc-sidebar,
+  .manuscript,
+  .ws-header,
+  .intel-brief {
+    --glass-blur: 10px;
+    --glass-sat: 170%;
+    backdrop-filter: blur(10px) saturate(170%) !important;
+    -webkit-backdrop-filter: blur(10px) saturate(170%) !important;
+  }
+
+  /* 全屏浮层遮罩：只留轻量半透明 + 4px 模糊 */
+  .sheet-backdrop,
+  .cmd-overlay,
+  .upd-overlay {
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+  }
+
+  /* 抽屉关闭时（屏外 / 透明）不保留模糊合成层，展开时才启用玻璃 */
+  body:not(.sheet-open) .sheet-backdrop,
+  body:not(.sheet-open) .mobile-sheet {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
 </style>
 </head>
 <body>
