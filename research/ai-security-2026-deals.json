@@ -2914,5 +2914,28 @@
    "https://finland.dlapiper.com/en/news/dla-piper-advised-trivore-eu9-million-investment-viking-growth"
   ],
   "confidence": "verified"
+ },
+ {
+  "id": "d090",
+  "date": "2026-12-22",
+  "company": "Shinobi Security（被 Fortra 收购）",
+  "country": "美国",
+  "region": "美国（特拉华州威尔明顿；迪拜有办公）",
+  "round": "并购（金额未披露）",
+  "amount": "未披露",
+  "amount_usd_m": null,
+  "valuation": "",
+  "investors": [
+   "Fortra（收购方）"
+  ],
+  "one_liner": "老牌安全软件公司 Fortra 买下 AI 渗透测试平台 Shinobi：用应用上下文驱动的自主 AI，替客户测 Web、移动、API、AI 智能体和外部基础设施",
+  "description": "12 月 22 日，Fortra（明尼阿波利斯，称服务全球 18,000 多家机构）宣布收购 Shinobi Security，一家做 AI 驱动自动化渗透测试的公司：用应用上下文（工作流、权限、原本用途）找出传统测试可能漏掉的可利用攻击路径，支持认证态测试、工作流建模、限定测试范围、CI/CD 与 Jira 集成、复测；官网列的测试面包括 Web 应用（SPA/SSR/老系统）、API（REST/GraphQL/gRPC）、移动应用（Android/iOS）、AI 智能体（LLM/MCP/工具）和外部网络，云基础设施标「即将推出」。Fortra 称 Shinobi 的「应用感知 AI」能让安全团队持续验证漏洞可利用性、更快排修复优先级；Shinobi 创始人 Varun Uppal 和研发负责人 David Mound 加入 Fortra，后续产品整合、组合对齐和上市方案待定。金额、估值未公开。",
+  "team": "创始人 Varun Uppal；研发负责人 David Mound；收购方 Fortra 的 CEO Matt Reck",
+  "source_url": "https://www.fortra.com/about/newsroom/fortra-announces-acquisition-of-shinobi-security",
+  "source_urls": [
+   "https://www.fortra.com/about/newsroom/fortra-announces-acquisition-of-shinobi-security",
+   "https://shinobi.security/"
+  ],
+  "confidence": "verified"
  }
 ]

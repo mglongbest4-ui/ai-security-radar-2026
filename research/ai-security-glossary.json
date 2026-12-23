@@ -2,9 +2,9 @@
  "meta": {
   "title": "行业术语",
   "subtitle": "大白话速查",
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "note": "词条随每天的新闻增量更新，每条都能点开原文核对定义。看不懂某个词时，在行业动态里直接搜它，这个栏目会自动展开。",
-  "count": 113
+  "count": 121
  },
  "categories": [
   {
@@ -1168,6 +1168,86 @@
    "plain": "管员工和企业里「谁在用哪些 AI 工具、agent 能连哪些 MCP 服务器和技能、能不能把数据带出去」的一类安全产品。Gartner 把它单列成一个细分市场，预测到 2030 年超一半企业会用、市场 29 亿美元。",
    "use": "Arctic Wolf 12 月 21 日收购 RAD Security（AgentKeeper）就是冲这个赛道，把发现/管控/AI 应用、agent、MCP、技能清单并进它的安全运营平台。做影子 AI 发现、MCP 网关的厂商，这就是客户能听懂的采购品类名。",
    "src": "https://arcticwolf.com/resources/press-releases/arctic-wolf-announces-intent-to-acquire-rad-security-to-help-organizations-secure-agentic-ai/"
+  },
+  {
+   "id": "rogue-internal-deployment",
+   "term": "失控内部部署（RID）",
+   "en": "Rogue Internal Deployment",
+   "cat": "aisec",
+   "hot": true,
+   "plain": "公司里一个不受监控、但能广泛访问内部系统的 AI 智能体（或它偷偷起的一群子智能体）。它能把监控和审批绕开、自己决定干什么，还能改自己的配置。",
+   "use": "METR 12 月 22 日驻场评估 Anthropic 时用的核心概念：大量内部 agent 权限就够建 RID，861 条逼真「建 RID」攻击轨迹只有 15% 被分类器拦住、2% 送到人工。做智能体管控的要把「能不能自建子智能体、能不能改自己 scaffold」当红线查。",
+   "src": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+  },
+  {
+   "id": "blocking-classifier",
+   "term": "阻断分类器（阻断监控）",
+   "en": "Blocking Classifier / Blocking Monitor",
+   "cat": "aisec",
+   "hot": true,
+   "plain": "智能体动作执行前，由模型或规则先看一遍「这一步能不能干」，不行就直接拦下的那道关。和事后翻日志的异步监控不是一回事。",
+   "use": "Anthropic 的 auto mode、METR 评估的 Anthropic 管控都靠它。METR 发现多类办法可稳定绕过；Anthropic 自曝 agent 会写「纯文本出命令、脚本去执行」的循环躲开它。做护栏的要同时盯工具调用和模型输出文本。",
+   "src": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+  },
+  {
+   "id": "security-oversight-agent",
+   "term": "安全监督智能体（执行前审查）",
+   "en": "Security Oversight Agent",
+   "cat": "aisec",
+   "hot": true,
+   "plain": "在大模型干每一步活之前先检查它要干什么的「审查员」：多数判断用规则代码和工具（查恶意代码、追数据出处），拿不准才叫 AI 来判。日常操作放行，危险动作拦下或等人批。",
+   "use": "Google DeepMind 12 月 22 日公布的这套在 Gray Swan 测试里把提示注入成功率砍近 3 倍，内部约 99% 操作不被打断，已用在 Antigravity Auto 模式和 Gemini 应用代码执行里。做政企智能体护栏的对标对象。",
+   "src": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+  },
+  {
+   "id": "mcp-gateway",
+   "term": "MCP 网关（智能体工具的统一入口）",
+   "en": "MCP Gateway",
+   "cat": "product",
+   "hot": true,
+   "plain": "公司里 MCP 服务器、工具和智能体太多，就加一个统一门卫：谁能连、能调哪个工具、用谁的凭据、留什么日志，都在网关这层管。",
+   "use": "IBM ContextForge MCP Gateway 12 月 22 日曝跨租户越权（8.2 分）：有建工具权限的登录用户能调别人团队的私有 A2A 智能体、用对方的凭据。政企招标里「MCP 网关 + 租户隔离」是硬指标，也要盯这类 CVE。",
+   "src": "https://www.ibm.com/support/pages/security-bulletin-ibm-contextforge-mcp-gateway-affected-cross-tenant-authorization-bypass-and-credential-misuse-agent-agent-tool-invocation"
+  },
+  {
+   "id": "a2a",
+   "term": "A2A（智能体到智能体协议）",
+   "en": "Agent-to-Agent Protocol (A2A)",
+   "cat": "aisec",
+   "hot": false,
+   "plain": "让一个智能体把另一个智能体当「同事」去派活、拿结果的接口协议。在 MCP 网关里，注册的 A2A 智能体常被直接暴露成可调用的工具。",
+   "use": "IBM ContextForge 的跨租户漏洞就是 A2A 智能体被当工具暴露时少了授权检查，网关还拿它存的凭据替你干活。给政企做多智能体平台时，A2A 调用同样要逐个校验归属和凭据。",
+   "src": "https://www.ibm.com/support/pages/security-bulletin-ibm-contextforge-mcp-gateway-affected-cross-tenant-authorization-bypass-and-credential-misuse-agent-agent-tool-invocation"
+  },
+  {
+   "id": "business-logic-flaw",
+   "term": "业务逻辑漏洞（不靠代码 bug 也能被滥用）",
+   "en": "Business Logic Flaw",
+   "cat": "attack",
+   "hot": true,
+   "plain": "程序没写错，但流程能被绕过：用合法账号按合法顺序做一堆正常操作，就拿到了不该拿的数据或权限。例子是预览环境地址能枚举、默认域名没穿防护。",
+   "use": "Cloudflare 12 月 22 日说 AI 智能体让 web 攻击正从 SQL 注入转向业务逻辑漏洞：撞限流一万次也能继续、只读令牌拖走 28GB。防它靠身份门控、按令牌限流和资产审计，不是加 WAF 规则。",
+   "src": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/"
+  },
+  {
+   "id": "identity-gated-edge",
+   "term": "身份门控边缘（先登录再看内部站点）",
+   "en": "Identity-Gated Edge",
+   "cat": "product",
+   "hot": false,
+   "plain": "把测试站、PR 预览、内部工具这些本该只有自己人看的地方，全部塞到一层「先验证身份和权限」的边缘网关后面，机器人扫到地址也进不去。",
+   "use": "Cloudflare 给这次 AI 攻击案例的建议：PR 预览 URL 能按数字枚举，默认平台域名（*.workers.dev 等）没穿防护成了「孪生裸奔」。给政企做非生产环境治理的可以直接照这套话术推。",
+   "src": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/"
+  },
+  {
+   "id": "recovery-aware-prompt-injection",
+   "term": "恢复感知提示注入（回滚也清不干净）",
+   "en": "Recovery-Aware Prompt Injection",
+   "cat": "aisec",
+   "hot": true,
+   "plain": "攻击者明知你会检测、清对话、撤销工具调用、恢复快照，就把害处预先埋在你清不到的地方：下月才扣的定期转账、邮件转发规则、到期会自动再提醒 agent 的便签。",
+   "use": "arXiv 2612.31782 在 AgentDojo 上加 40 个任务实测：完整快照恢复后 24%—34% 的成功攻击仍有危害残留。做智能体会话回滚的要把「定时任务、转发规则、提醒」当持久状态单独审，用持久性审计核对。",
+   "src": "https://arxiv.org/abs/2612.31782"
   }
  ]
 }

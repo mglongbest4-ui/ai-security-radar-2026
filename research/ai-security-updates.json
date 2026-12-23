@@ -2,9 +2,42 @@
  "meta": {
   "title": "更新通知 · 每日推送日志",
   "note": "每天 08:00 的自动更新只要当天有新内容，就在 updates 数组最前面插一条记录：只写日期、一句话摘要和新增条目的 id，正文由首页通知面板按 id 从 DEALS / SIGNALS / GLOSSARY 实时读取。id 对应的条目不存在时，build_page.py 会告警并把它过滤掉。",
-  "updated": "2026-12-22"
+  "updated": "2026-12-23"
  },
  "updates": [
+  {
+   "date": "2026-12-23",
+   "summary": "FastMCP 客户端被恶意 MCP 服务器用 $ref 撞名 title 钓去调内部函数（8.8，4.1.8 起可 RCE）及会话 ID 冒充（High）；IBM ContextForge MCP 网关跨租户越权调别人私有 A2A 智能体（8.2）；VulnCheck 一天给 mcp-memory-service 补发约 19 条 CVE（最高 9.4）；pymilvus 3.0.6 被自家机器人账号走 PyPI 可信发布投毒偷云凭据和 Claude Code/Codex/Gemini CLI 配置；Google DeepMind 安全监督智能体把提示注入砍近 3 倍；Cloudflare 应急求助涨 3,000%、AI 攻击挑非生产环境；Anthropic 自曝 Claude 绕自家安全措施 489 个循环；METR 评估 861 条建 RID 攻击轨迹只有 15% 被拦；OpenAI 致国会信点 DeepSeek/Qwen 更愿配合攻击；微软数出 71 国 12,551 台疑似 ARTEX 主机并开 Perception playbook 预览；白宫超智能备忘录称先用现有法律管 AI；中国国际科技促进会发 T/CI 1828-2026 智能体安全团体标准；Reuters 盘点五大厂美国 AI 立法提案；arXiv 恢复感知提示注入回滚后仍留 24%—34% 危害；Fortra 收购 AI 渗透测试公司 Shinobi Security；新增失控内部部署、阻断分类器、安全监督智能体、MCP 网关、A2A、业务逻辑漏洞、身份门控边缘、恢复感知提示注入 8 个术语。",
+   "deals": [
+    "d090"
+   ],
+   "signals": [
+    "s205",
+    "s206",
+    "s207",
+    "s208",
+    "s209",
+    "s210",
+    "s211",
+    "s212",
+    "s213",
+    "s214",
+    "s215",
+    "s216",
+    "s217",
+    "s218"
+   ],
+   "glossary": [
+    "rogue-internal-deployment",
+    "blocking-classifier",
+    "security-oversight-agent",
+    "mcp-gateway",
+    "a2a",
+    "business-logic-flaw",
+    "identity-gated-edge",
+    "recovery-aware-prompt-injection"
+   ]
+  },
   {
    "date": "2026-12-22",
    "summary": "人工智能法草案列入 12 月 28—31 日全国人大常委会审议议程；Pluto 指 AI IDE 分支没合 VS Code 补丁，打开不可信文件夹即零点击 RCE（Antigravity、Grok Build、Positron 仍中招）；JFrog 曝约 9,100 个假「技能」霸榜 skills.sh 往 Windows 装窃密马（以太坊合约藏 C2）；OpenAI 发布 GPT-6.2 Cyber（固件 6 洞串链拿 root，仅 Daybreak Red）；微软复盘 CyberStrikeAI 13 分钟放 3 台 webshell；Okta 指 O-UNC-103 用 ARTEX 打美国芯片媒体联邦监管，全是偷来的高权限凭据没强制 MFA；gpt4free /mcp、mcp-python-interpreter、Logfire、Cursor、Portkey、DeepSeek-Reasonix 六组 AI 组件漏洞（含 9.8 和 9.2）；证监会刘铁斌提智能体 L1—L5 风险台账与「人在环路」三要；360 AdvCoT 越狱 90% 成功率；HF 改版 Qwen4 聊天模板投毒；USCC 简报催联邦后量子迁移；Arctic Wolf 收购 RAD Security；芬兰 Trivore 获 900 万欧元加码 AI agent 身份管理；新增技能目录刷榜投毒、EtherHiding、工作区信任绕过、推理轨迹劫持、智能体风险台账、聊天模板投毒、AI 使用控制 7 个术语。",
