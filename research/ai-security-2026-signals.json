@@ -3535,8 +3535,7 @@
   "source_url": "https://www.163.com/dy/article/LERQL4CK0519QIKK.html",
   "source_urls": [
    "https://www.163.com/dy/article/LERQL4CK0519QIKK.html",
-   "https://www.news.cn/tech/20260728/8ebf5083cf0e487287f894fb31e123f5/c.html",
-   "https://m.jrj.com.cn/madapter/finance/2026/12/23175859626742.shtml"
+   "https://www.news.cn/tech/20260728/8ebf5083cf0e487287f894fb31e123f5/c.html"
   ],
   "confidence": "verified"
  },
@@ -3551,8 +3550,7 @@
   "is_analysis": true,
   "source_url": "https://k.sina.cn/article_6192937794_17120bb4202002xcdy.html",
   "source_urls": [
-   "https://k.sina.cn/article_6192937794_17120bb4202002xcdy.html",
-   "https://www.cls.cn/detail/2570689"
+   "https://k.sina.cn/article_6192937794_17120bb4202002xcdy.html"
   ],
   "confidence": "verified"
  },
@@ -3561,13 +3559,12 @@
   "date": "2026-12-23",
   "type": "政策",
   "title": "中国互联网金融协会发布《金融大模型应用风险治理指南》T/NIFA 36—2026：8 章一套「识别—评估—应对」闭环，国泰海通、工行、国金、太平人寿、北银消金、抖音等编制",
-  "org": "中国互联网金融协会（经第二届常务理事会 2026 年第三次会议审议通过）；财联社 / 环球网 / 上海证券报（2026-12-23）",
+  "org": "中国互联网金融协会（经第二届常务理事会 2026 年第三次会议审议通过）；环球网 / 第一财经（2026-12-23）",
   "claim": "协会同天发布两项团标：《金融大模型应用风险治理指南》（T/NIFA 36—2026）与《金融数据中台建设指南》（T/NIFA 37—2026）。36 号文共 8 章 + 附录 A：1–4 章适用范围、引用文件、术语、缩略语；第 5 章提出治理体系（治理目标、范围、组织）；6–8 章分别讲风险识别、风险评估、风险应对，形成闭环；附录 A 给出各层级风险评估指标的定义和计算公式。由协会牵头，国泰海通证券、工商银行、国金证券、太平人寿、北银消费金融、抖音等共同编制。协会下一步做宣贯培训、选机构试点、建反馈修订机制，条件成熟推动转化为金融行业标准。37 号文给数据中台 7 层参考架构，并提出数据驱动、安全合规、统一治理、智能演进四原则。",
   "impact": "① 给金融机构做 AI 风控/治理的：36 号文的「识别—评估—应对 + 指标公式」可以直接做交付模板和招标应答；金融客户会问「按没按 NIFA 36 做」。② 做数据安全的：它把数据中台和大模型风险治理绑成一条链，卖数据供给的要接上安全边界。③ 口径：团体标准，不是强制监管规则；目前是协会发布，还在推试点和升行标。",
   "is_analysis": true,
-  "source_url": "https://www.cls.cn/detail/2570029",
+  "source_url": "https://finance.huanqiu.com/article/4UXqWqr3OBq",
   "source_urls": [
-   "https://www.cls.cn/detail/2570029",
    "https://finance.huanqiu.com/article/4UXqWqr3OBq",
    "https://www.yicai.com/brief/103503023.html"
   ],
@@ -3602,8 +3599,7 @@
   "is_analysis": true,
   "source_url": "https://feng.ifeng.com/c/8z40XGHUqBv",
   "source_urls": [
-   "https://feng.ifeng.com/c/8z40XGHUqBv",
-   "https://m.c114.com.cn/w16-1323149.html"
+   "https://feng.ifeng.com/c/8z40XGHUqBv"
   ],
   "confidence": "verified"
  },
