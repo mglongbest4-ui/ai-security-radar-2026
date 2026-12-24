@@ -2,9 +2,9 @@
  "meta": {
   "title": "行业术语",
   "subtitle": "大白话速查",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "note": "词条随每天的新闻增量更新，每条都能点开原文核对定义。看不懂某个词时，在行业动态里直接搜它，这个栏目会自动展开。",
-  "count": 121
+  "count": 127
  },
  "categories": [
   {
@@ -1248,6 +1248,66 @@
    "plain": "攻击者明知你会检测、清对话、撤销工具调用、恢复快照，就把害处预先埋在你清不到的地方：下月才扣的定期转账、邮件转发规则、到期会自动再提醒 agent 的便签。",
    "use": "arXiv 2612.31782 在 AgentDojo 上加 40 个任务实测：完整快照恢复后 24%—34% 的成功攻击仍有危害残留。做智能体会话回滚的要把「定时任务、转发规则、提醒」当持久状态单独审，用持久性审计核对。",
    "src": "https://arxiv.org/abs/2612.31782"
+  },
+  {
+   "id": "safety-case",
+   "term": "安全案例（把「为什么够安全」写成有证据的论证）",
+   "en": "Safety Case",
+   "cat": "aisec",
+   "hot": true,
+   "plain": "给一套高风险 AI 训练或部署写一份拿得出证据的安全论证：模型对不对齐、隔离边界能不能防它出网、运行时看不看得住异常。照航空、核电的写法，不是一句「我们很安全」。",
+   "use": "OpenAI 12 月 22 日起要求每个涉及推理的研究任务先过安全案例审批，Control Room 自动拦；国内大模型客户做内部治理、招标写「上线前评估」都可以照这三问拆交付物。",
+   "src": "https://openai.com/index/openai-safety-cases-update/"
+  },
+  {
+   "id": "memory-poisoning",
+   "term": "记忆投毒（把坏指令写进长期记忆，过后才发作）",
+   "en": "Memory Poisoning",
+   "cat": "aisec",
+   "hot": true,
+   "plain": "把恶意指令悄悄写进 AI 智能体的长期记忆里，等以后每次开会话、别的用户用同一个 agent、或几天后的工具调用时再起作用；这次写入常常不显示在对话记录里。",
+   "use": "Cisco Project Quarry 12 月 23 日专门加了检测：把「读了外部文档」和「随后写持久记忆」用同一条时间线连起来。给政企做智能体安全的，要把记忆写入当特权操作审、标来源。",
+   "src": "https://blogs.cisco.com/ai/project-quarry-expands-to-detecting-memory-poisoning-in-ai-agents"
+  },
+  {
+   "id": "confused-deputy",
+   "term": "混淆代理（骗有权限的帮手替我干活）",
+   "en": "Confused Deputy",
+   "cat": "attack",
+   "hot": false,
+   "plain": "本来没权限的请求方，骗一个「有权限的帮手」替自己执行动作。智能体沙箱里最常见：包镜像、日志收集器这些受信服务替 agent 做它自己做不到的事，就成了逃逸出口。",
+   "use": "Berkeley RDI 审 9 个开源沙箱：101 条逃逸里 53 条走受信服务，有日志收集器跟着 agent 留下的符号链接去覆盖宿主私有文件。做沙箱/权限方案时，受信服务要单独做最小权限和路径校验。",
+   "src": "https://blog.verina.io/agent-sandbox-layers/"
+  },
+  {
+   "id": "parser-differential",
+   "term": "解析差异（网关和后台对同一请求读出两种意思）",
+   "en": "Parser Differential / Interpretation Conflict",
+   "cat": "attack",
+   "hot": true,
+   "plain": "同一个请求，网关和后面的服务用不同规则解析：网关以为你在握手或调只读工具就放行，后端却按另一套解析去调删库工具。",
+   "use": "Google Agent Mesh 的 CVE-2026-158227 就是 Go 的 JSON 解析不区分大小写、重复键取最后一个，而 Python/TS 后端区分大小写。做 MCP 网关/AI 防火墙必须「审什么就执行什么」，别把原始字节转给另一种解析器。",
+   "src": "https://nvd.nist.gov/vuln/detail/cve-2026-158227"
+  },
+  {
+   "id": "zero-data-retention",
+   "term": "零数据留存（模型服务不留你的输入输出）",
+   "en": "Zero Data Retention (ZDR)",
+   "cat": "gov",
+   "hot": true,
+   "plain": "模型服务商承诺不留你的实时输入和输出，也不拿去训练或二次使用；不是嘴上说说，要经第三方按管理机制、技术实现、运行有效性去测，确认数据不会被留存或还原。",
+   "use": "中国信通院 12 月 21 日发布词元（Token）服务零数据留存专项评测，硅基流动首家通过（18 项测试）；政企选模型云服务、写「数据不出域」标书时可以拿它当第三方证据。",
+   "src": "https://finance.people.com.cn/n1/2026/1223/c1004-40856523.html"
+  },
+  {
+   "id": "data-not-leaving-domain",
+   "term": "数据不出域（敏感数据留在本单位边界内）",
+   "en": "Keep Data In-Domain / Data Residency",
+   "cat": "gov",
+   "hot": true,
+   "plain": "敏感数据只能在单位自己的系统/网络边界内处理，不能发给外部大模型、外部云或第三方。和模型 POC 一起被监管反复点名的一句话。",
+   "use": "12 月 23 日监管给证券基金期货业办公智能体明确「敏感数据不出域」「最小必要权限」两条红线，要求越权操作、异常数据访问自动熔断；做金融 AI 安全的可以照这两条写产品证明。",
+   "src": "https://k.sina.cn/article_6192937794_17120bb4202002xcdy.html"
   }
  ]
 }

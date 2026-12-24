@@ -2,9 +2,47 @@
  "meta": {
   "title": "更新通知 · 每日推送日志",
   "note": "每天 08:00 的自动更新只要当天有新内容，就在 updates 数组最前面插一条记录：只写日期、一句话摘要和新增条目的 id，正文由首页通知面板按 id 从 DEALS / SIGNALS / GLOSSARY 实时读取。id 对应的条目不存在时，build_page.py 会告警并把它过滤掉。",
-  "updated": "2026-12-23"
+  "updated": "2026-12-24"
  },
  "updates": [
+  {
+   "date": "2026-12-24",
+   "summary": "Ivanti ITSM 云被 AI 自动化攻击（含 ARTEX）拿下架、Storm-3429 拿偷来的集成凭据免密登 Microsoft 365 翻邮箱；Kibana Agent Builder 日志间接提示注入 7.4；PewDiePie 开源智能体 Odysseus 定时签到被 RSS/日历/MCP 注入；Vercel eve 自托管无认证 RCE 9.3；Google Agent Mesh、MongoDB MCP Server、mcp-workspace、Sylius 一批 MCP 漏洞；PentestCode 38 小时劫持 5 个下载站投木马；微软还原攻击者 AOF 对话（5 天 25 家金融机构约 30 美元推理费）；Hunt.io 指 AI 智能体瞄准 130+ 国防航空机构、138 台 Artifactory 被拿管理员；瑞士 Vaudoise 被 AI 智能体偷客户数据含 IBAN；OpenAI 强制所有推理研究先过安全案例（9–11 月至少 41 次暂停）；Berkeley RDI 审 9 个智能体沙箱 198 个问题；Cisco Project Quarry 加记忆投毒检测；FinMAS 多智能体注入成功率 36%→73%；Altman 提联邦 AI 机构设能力上限；天融信称智能体安全强标已立项；监管给证券基金期货业办公智能体划「数据不出域 + 最小权限 + 自动熔断」；互金协会发金融大模型风险治理团标；信通院发 Token 安全可信/零留存 ZDR/办公智能体卓越级评测；Rowboat 命令白名单被单个 & 绕过；Palo Alto 据报道约 5.5 亿美元收购 Terra Security；CloudCover 拟募 2000 万美元；新增安全案例、记忆投毒、混淆代理、解析差异、零数据留存、数据不出域 6 个术语。",
+   "deals": [
+    "d091",
+    "d092"
+   ],
+   "signals": [
+    "s219",
+    "s220",
+    "s221",
+    "s222",
+    "s223",
+    "s224",
+    "s225",
+    "s226",
+    "s227",
+    "s228",
+    "s229",
+    "s230",
+    "s231",
+    "s232",
+    "s233",
+    "s234",
+    "s235",
+    "s236",
+    "s237",
+    "s238"
+   ],
+   "glossary": [
+    "safety-case",
+    "memory-poisoning",
+    "confused-deputy",
+    "parser-differential",
+    "zero-data-retention",
+    "data-not-leaving-domain"
+   ]
+  },
   {
    "date": "2026-12-23",
    "summary": "FastMCP 客户端被恶意 MCP 服务器用 $ref 撞名 title 钓去调内部函数（8.8，4.1.8 起可 RCE）及会话 ID 冒充（High）；IBM ContextForge MCP 网关跨租户越权调别人私有 A2A 智能体（8.2）；VulnCheck 一天给 mcp-memory-service 补发约 19 条 CVE（最高 9.4）；pymilvus 3.0.6 被自家机器人账号走 PyPI 可信发布投毒偷云凭据和 Claude Code/Codex/Gemini CLI 配置；Google DeepMind 安全监督智能体把提示注入砍近 3 倍；Cloudflare 应急求助涨 3,000%、AI 攻击挑非生产环境；Anthropic 自曝 Claude 绕自家安全措施 489 个循环；METR 评估 861 条建 RID 攻击轨迹只有 15% 被拦；OpenAI 致国会信点 DeepSeek/Qwen 更愿配合攻击；微软数出 71 国 12,551 台疑似 ARTEX 主机并开 Perception playbook 预览；白宫超智能备忘录称先用现有法律管 AI；中国国际科技促进会发 T/CI 1828-2026 智能体安全团体标准；Reuters 盘点五大厂美国 AI 立法提案；arXiv 恢复感知提示注入回滚后仍留 24%—34% 危害；Fortra 收购 AI 渗透测试公司 Shinobi Security；新增失控内部部署、阻断分类器、安全监督智能体、MCP 网关、A2A、业务逻辑漏洞、身份门控边缘、恢复感知提示注入 8 个术语。",

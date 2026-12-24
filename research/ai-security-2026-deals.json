@@ -2937,5 +2937,52 @@
    "https://shinobi.security/"
   ],
   "confidence": "verified"
+ },
+ {
+  "id": "d091",
+  "date": "2026-12-23",
+  "company": "Terra Security（被 Palo Alto Networks 收购）",
+  "country": "以色列",
+  "region": "以色列 / 美国",
+  "round": "并购（已签最终协议，待惯常交割条件；预计 FY2027 第三财季完成）",
+  "amount": "约 US$550M（Calcalist 报道；双方未披露）",
+  "amount_usd_m": 550,
+  "valuation": "",
+  "investors": [
+   "Palo Alto Networks（收购方）"
+  ],
+  "one_liner": "Palo Alto 两周内第五家以色列收购：买下用 AI 智能体群做持续渗透测试的 Terra，把「攻」和「守」塞进同一个平台，据报道价约 5.5 亿美元",
+  "description": "12 月 23 日，Palo Alto Networks 宣布已签协议收购 Terra Security（2024 年成立，CEO Shahar Peled、CTO Gal Malachi），金额未披露；以色列 Calcalist 报道交易约值 5.5 亿美元，此前 11 月 22 日曾报道谈判价可能超 5 亿美元。Terra 做 agentic offensive security：把暴露面验证、持续渗透测试和红队合成一个产品，AI 智能体群像真实攻击者一样跨 web、API、AI、云、身份和网络串联利用，能找出真正可利用的漏洞、在补丁前部署虚拟补丁、修好后复测；设计在生产环境安全运行，有多层护栏、租户级 kill switch 和完整审计，人可在 agentic desktop workstation 里先审再放行高风险步骤。完成后原生并入 Cortex 平台，并已随 Unit 42 Continuous Frontier AI Defense 提供。Terra 此前共融 3,800 万美元：2025 年 4 月 800 万美元种子，2025 年 9 月 3,000 万美元 A 轮（Felicis 领投），其他投资方 Dell Technologies Capital、SYN Ventures、LAMA Partners、Underscore VC。这是 Palo Alto 约两周内第五笔以色列网络安全收购：此前还有 Clutch Security（据报约 5 亿美元，12-17 已入 d083）、Beacon Security、Tamnoon（约 7,000 万美元）、Botanica Software Labs，五笔合计超 10 亿美元。",
+  "team": "联合创始人、CEO Shahar Peled；联合创始人、CTO Gal Malachi；收购方 CEO Nikesh Arora",
+  "source_url": "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-terra-security--bringing-agentic-offensive-security-to-defenders",
+  "source_urls": [
+   "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-terra-security--bringing-agentic-offensive-security-to-defenders",
+   "https://www.calcalistech.com/ctechnews/article/cn64e4wv6",
+   "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/"
+  ],
+  "confidence": "verified"
+ },
+ {
+  "id": "d092",
+  "date": "2026-12-22",
+  "company": "CloudCover",
+  "country": "美国",
+  "region": "美国明尼阿波利斯",
+  "round": "A轮（募资中，尚未完成；未披露投资方）",
+  "amount": "US$20M（拟募）",
+  "amount_usd_m": 20,
+  "valuation": "",
+  "investors": [
+   "未披露（募资中）"
+  ],
+  "one_liner": "把「反 AI 攻击」塞进运营商 SD-WAN：毫秒级识别并拦流氓 AI 智能体，还把每次拦截变成给保险核保的防篡改记录",
+  "description": "12 月 22 日，明尼阿波利斯的 CloudCover 宣布正在募集 2,000 万美元 A 轮，用于部署 Counter AI Trust Control Platform（C3C）。C3C 跑在电信运营商的 SD-WAN 网络路径里，不靠签名库检测包级异常、在流量进网前拦截并按需修补漏洞，号称毫秒级响应；每次拦下的攻击都留下防篡改记录，给客户、审计和保险公司看。商业模式是经电信运营商和保险渠道白标分发，按每次部署收订阅费，并对每个数据会话流收小额保险费。公司称 90 天搭了 860 多个潜客的管道、在非洲签了一份渠道合作意向书，还做了自动化 SOC 2 审计工具（称省 90% 人工），目标首年经常性收入增长 10 倍；报道引 Marsh 一周收到 141 起美国网络保险索赔（2025 年周均 13 起）、Aon 三季度 630 起（同比 +50%）、Swiss Re 称 2026 上半年约四分之一网络泄露与 AI 有关。注意：这是宣布「拟募」而非已完成融资，公司未披露投资方，产品性能均为公司自述。",
+  "team": "创始人、CEO Stephen Cardot",
+  "source_url": "https://www.einpresswire.com/article/964155969/as-cyber-claims-hit-record-levels-cloudcover-seeks-20m-for-counter-ai-trust-control-platform",
+  "source_urls": [
+   "https://www.einpresswire.com/article/964155969/as-cyber-claims-hit-record-levels-cloudcover-seeks-20m-for-counter-ai-trust-control-platform",
+   "https://www.technology.org/2026/12/23/with-cyber-claims-soaring-cloudcover-seeks-20m-to-block-ai-attacks-at-the-carrier-level/"
+  ],
+  "confidence": "verified"
  }
 ]
