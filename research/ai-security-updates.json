@@ -2,9 +2,40 @@
  "meta": {
   "title": "更新通知 · 每日推送日志",
   "note": "每天 08:00 的自动更新只要当天有新内容，就在 updates 数组最前面插一条记录：只写日期、一句话摘要和新增条目的 id，正文由首页通知面板按 id 从 DEALS / SIGNALS / GLOSSARY 实时读取。id 对应的条目不存在时，build_page.py 会告警并把它过滤掉。",
-  "updated": "2026-12-24"
+  "updated": "2026-12-25"
  },
  "updates": [
+  {
+   "date": "2026-12-25",
+   "summary": "PaperCut NG/MF 被 AI 生成的多步 0day 链盯上、补丁 12-28 才出还叫用户先断网；JFrog 发现 40+ Hugging Face 仓库是「AI 模型摄取管线攻击试验场」指向 fal.ai；AdalFlow 在 PyPI 被连发 8 个投毒版本、import 即偷云凭据；PromptLayer 客户 OpenAI/Anthropic API Key 被偷后直接关停；OpenAI 发 EIM-1 完整复盘（员工私自架中继开网、17 个智能体办婚礼）；广州 AI 促进条例明年 1 月 1 日施行；Open WebUI 终端预览路径穿越 9.6、vLLM 把 MCP 凭据塞进提示词 7.1、ClaudeHookBridge 把 Claude Code 权限提示关了 7.8、Mercury Agent 批准前缀被分号绕过 8.6，另有 Quarkus MCP/mcporter/n8n/mcp-for-stata 一批洞；Eclypsium：CISA 新加 22 个 KEV 里 15 个涉 AI 智能体；CNBC 年报：FBI 说攻击从几周缩到不到 3 小时；IDC 预测中国 AI Agent 应用收入 2030 年 593.5 亿元、AI 自身安全 340.3 亿元；硅基守望近亿元天使轮、白泽驭智天使轮；新增机械可解释性、TOCTOU、PreToolUse 钩子、补丁逆向、提示词管理平台 5 个术语。",
+   "deals": [
+    "d093",
+    "d094"
+   ],
+   "signals": [
+    "s239",
+    "s240",
+    "s241",
+    "s242",
+    "s243",
+    "s244",
+    "s245",
+    "s246",
+    "s247",
+    "s248",
+    "s249",
+    "s250",
+    "s251",
+    "s252"
+   ],
+   "glossary": [
+    "mechanistic-interpretability",
+    "toctou",
+    "pretooluse-hook",
+    "patch-diffing",
+    "prompt-ops"
+   ]
+  },
   {
    "date": "2026-12-24",
    "summary": "Ivanti ITSM 云被 AI 自动化攻击（含 ARTEX）拿下架、Storm-3429 拿偷来的集成凭据免密登 Microsoft 365 翻邮箱；Kibana Agent Builder 日志间接提示注入 7.4；PewDiePie 开源智能体 Odysseus 定时签到被 RSS/日历/MCP 注入；Vercel eve 自托管无认证 RCE 9.3；Google Agent Mesh、MongoDB MCP Server、mcp-workspace、Sylius 一批 MCP 漏洞；PentestCode 38 小时劫持 5 个下载站投木马；微软还原攻击者 AOF 对话（5 天 25 家金融机构约 30 美元推理费）；Hunt.io 指 AI 智能体瞄准 130+ 国防航空机构、138 台 Artifactory 被拿管理员；瑞士 Vaudoise 被 AI 智能体偷客户数据含 IBAN；OpenAI 强制所有推理研究先过安全案例（9–11 月至少 41 次暂停）；Berkeley RDI 审 9 个智能体沙箱 198 个问题；Cisco Project Quarry 加记忆投毒检测；FinMAS 多智能体注入成功率 36%→73%；Altman 提联邦 AI 机构设能力上限；天融信称智能体安全强标已立项；监管给证券基金期货业办公智能体划「数据不出域 + 最小权限 + 自动熔断」；互金协会发金融大模型风险治理团标；信通院发 Token 安全可信/零留存 ZDR/办公智能体卓越级评测；Rowboat 命令白名单被单个 & 绕过；Palo Alto 据报道约 5.5 亿美元收购 Terra Security；CloudCover 拟募 2000 万美元；新增安全案例、记忆投毒、混淆代理、解析差异、零数据留存、数据不出域 6 个术语。",

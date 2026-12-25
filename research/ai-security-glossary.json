@@ -2,9 +2,9 @@
  "meta": {
   "title": "行业术语",
   "subtitle": "大白话速查",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "note": "词条随每天的新闻增量更新，每条都能点开原文核对定义。看不懂某个词时，在行业动态里直接搜它，这个栏目会自动展开。",
-  "count": 127
+  "count": 132
  },
  "categories": [
   {
@@ -1308,6 +1308,56 @@
    "plain": "敏感数据只能在单位自己的系统/网络边界内处理，不能发给外部大模型、外部云或第三方。和模型 POC 一起被监管反复点名的一句话。",
    "use": "12 月 23 日监管给证券基金期货业办公智能体明确「敏感数据不出域」「最小必要权限」两条红线，要求越权操作、异常数据访问自动熔断；做金融 AI 安全的可以照这两条写产品证明。",
    "src": "https://k.sina.cn/article_6192937794_17120bb4202002xcdy.html"
+  },
+  {
+   "id": "mechanistic-interpretability",
+   "term": "机械可解释性（用神经元探针读模型「心里想什么」）",
+   "en": "Mechanistic Interpretability / Neuron Probe",
+   "cat": "aisec",
+   "hot": true,
+   "plain": "不只看模型输出的字，而是直接读它推理时隐藏层的神经元状态，找出「准备做坏事」的内部信号，在动作发生前报警。",
+   "use": "12 月 24 日国内 AI 安全公司硅基守望拿近亿元天使轮走的就是这条路，团队称对比常规护栏把综合检出率从不足 80% 提到 99% 以上；给政企做智能体安全，可当「护栏之外的第二道防线」讲。",
+   "src": "https://www.techub.news/articles/213cc7da-25ae-4638-9d15-3be17eed3e35"
+  },
+  {
+   "id": "toctou",
+   "term": "TOCTOU（检查时和用时不是同一份文件）",
+   "en": "Time-of-Check to Time-of-Use",
+   "cat": "attack",
+   "hot": true,
+   "plain": "系统先检查一个文件是安全的，真正加载时文件已经被换掉——两次不是同一份字节，检查就白做了。",
+   "use": "JFrog 12 月 24 日披露 40 多个 Hugging Face 仓库在反复测试「好的 .safetensors 在检查后被换成 pickle」；做模型仓库或模型摄取管线的，校验和加载必须用同一份字节。",
+   "src": "https://research.jfrog.com/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/"
+  },
+  {
+   "id": "pretooluse-hook",
+   "term": "工具调用前钩子（PreToolUse Hook）",
+   "en": "PreToolUse Hook",
+   "cat": "identity",
+   "hot": true,
+   "plain": "AI 编程代理执行工具前先调一下的「门卫脚本」，它返回「允许」代理就直接跑、不再弹窗问人；脚本写不好，等于把门卫变成一路放行。",
+   "use": "12 月 24 日 Network-AI 的 ClaudeHookBridge 把只观察到或打分的调用都标成 allow，装上门卫反而绕过了 Claude Code 的权限提示（7.8）；给客户装 hook 的，要确认它只在明确匹配白名单时才说 allow。",
+   "src": "https://github.com/Jovancoding/Network-AI/security/advisories/GHSA-j36c-jf8f-f35r"
+  },
+  {
+   "id": "patch-diffing",
+   "term": "补丁逆向（拿补丁反推攻击）",
+   "en": "Patch Diffing / Patch Reverse Engineering",
+   "cat": "offense",
+   "hot": true,
+   "plain": "厂商发安全补丁后，攻击者把旧版和新版一比就知道洞在哪，马上写利用；AI 让这个时间从几周缩到 24–48 小时。",
+   "use": "PaperCut 12 月 24 日公告说业界已看到自动化程序在补丁发布后 24–48 小时内逆向并武器化；给客户的建议是补丁一发就上、别等周末或节日。",
+   "src": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/"
+  },
+  {
+   "id": "prompt-ops",
+   "term": "提示词管理平台（AI 中间件，替客户存各家模型的 API Key）",
+   "en": "Prompt Management / LLM Observability Platform",
+   "cat": "product",
+   "hot": true,
+   "plain": "帮团队存提示词版本、记账、看每次大模型调用的第三方服务，往往替客户保管一堆各家模型的 API Key。",
+   "use": "PromptLayer 12 月 22 日被偷走客户存的 OpenAI/Anthropic API Key 后直接宣布关停；政企选这类中间件要问：密钥是加密存还是只存引用、服务账号权限多大、出事后能不能一键轮换。",
+   "src": "https://www.promptlayer.com/"
   }
  ]
 }

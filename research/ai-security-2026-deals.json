@@ -2984,5 +2984,57 @@
    "https://www.technology.org/2026/12/23/with-cyber-claims-soaring-cloudcover-seeks-20m-to-block-ai-attacks-at-the-carrier-level/"
   ],
   "confidence": "verified"
+ },
+ {
+  "id": "d093",
+  "date": "2026-12-24",
+  "company": "硅基守望（Silicon Guardian）",
+  "country": "中国",
+  "region": "北京海淀",
+  "round": "天使轮",
+  "amount": "近亿元人民币",
+  "amount_usd_m": 14,
+  "valuation": "",
+  "investors": [
+   "北京顺禧基金（领投）",
+   "达晨财智（领投）",
+   "新奥资本",
+   "水木创投",
+   "生辉基金"
+  ],
+  "one_liner": "用神经元探针给大模型做「读心术」：在 Agent 泄密或失控前从隐藏层读出风险信号，清华网络研究院 + 南洋理工团队拿近亿元天使轮",
+  "description": "12 月 24 日，暗涌 Waves 独家报道（科创板日报同日跟报）：北京硅基守望科技有限公司完成近亿元天使轮融资，北京顺禧基金与达晨财智领投，新奥资本、水木创投、生辉基金跟投（投资界另列启盈同创基金）；资金用于技术研发、产品矩阵搭建、标杆客户转化和数据壁垒。公司 2026 年 6 月成立、总部北京海淀，专注 AI 可解释性研究与应用：路线是读大模型推理时隐藏层神经元状态，用神经元探针检测「偏离任务、准备外泄敏感数据」的内部信号，在生成输出/执行动作前告警拦截；产品以安全决策模型为核心，覆盖上线前评测、运行时拦截、事后审计溯源（并想给保险做核保技术），已交试用版，支持一体机本地部署和 API；团队称对比常规护栏把综合检出率从不足 80% 提到 99% 以上，压低误报仍需大量样本训练。团队服务过一个基于开源模型的医疗 Agent 项目，也在和绿联等手机/NAS 厂商谈 SDK 预装。团队判断国内 Agent 安全需求 2027 下半年—2028 上半年爆发。",
+  "team": "创始团队来自清华大学网络研究院邱寒副教授研究小组与南洋理工大学；顾问科学家张天威（南洋理工计算机数据与科学学院讲席副教授）；联合创始人兼 CEO 张杰（南洋理工博后、原新加坡 A*STAR 独立研究员）；联合创始人兼 COO 陈亮（曾在金融监管部门、高瓴资本、兴全基金）",
+  "source_url": "https://www.techub.news/articles/213cc7da-25ae-4638-9d15-3be17eed3e35",
+  "source_urls": [
+   "https://www.techub.news/articles/213cc7da-25ae-4638-9d15-3be17eed3e35",
+   "https://longbridge.com/zh-CN/news/309691240",
+   "https://www.guandian.cn/article/20261224/647677.html"
+  ],
+  "confidence": "verified"
+ },
+ {
+  "id": "d094",
+  "date": "2026-12-23",
+  "company": "白泽驭智",
+  "country": "中国",
+  "region": "上海静安",
+  "round": "天使轮",
+  "amount": "未披露",
+  "amount_usd_m": null,
+  "valuation": "",
+  "investors": [
+   "复旦科创（领投）",
+   "德同资本（跟投）"
+  ],
+  "one_liner": "上海 10 月刚成立的智能体安全基础设施初创，复旦科创领投、德同资本跟投完成天使轮，金额未披露",
+  "description": "12 月 23 日科创板日报报道：上海白泽驭智科技有限公司完成天使轮融资，复旦科创领投、德同资本跟投，金额未披露。公司 2026 年 10 月成立，总部上海静安，定位智能体安全基础设施企业，称致力于为智能体建立「可验证的运行边界」。报道同篇引用 IDC 预测 2030 年中国 AI 安全市场规模 340 亿元、五年复合增长超 50%，以及中信建投看法：AI 自身安全增量主要来自模型与智能体测评、安全网关与围栏、智能体身份管理、AI 检测与响应（AIDR）；头部厂商公开中标记录从上年同期 13 条增至 23 条（截至 11 月 27 日）。团队、产品与金额均未公开。",
+  "team": "公开报道未披露团队细节；称 2026 年 10 月成立、总部上海静安",
+  "source_url": "https://api3.cls.cn/share/article/2570762?app=stib&os=ios&sv=204Pq2",
+  "source_urls": [
+   "https://api3.cls.cn/share/article/2570762?app=stib&os=ios&sv=204Pq2",
+   "https://www.sina.cn/news/detail/5379098986940839.html"
+  ],
+  "confidence": "reported"
  }
 ]
