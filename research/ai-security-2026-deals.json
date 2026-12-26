@@ -3036,5 +3036,28 @@
    "https://www.sina.cn/news/detail/5379098986940839.html"
   ],
   "confidence": "reported"
+ },
+ {
+  "id": "d095",
+  "date": "2026-12-24",
+  "company": "Novee Security（Tenable 洽购中）",
+  "country": "以色列",
+  "region": "以色列 / 美国",
+  "round": "并购（Tenable 进入后期谈判，未签约）",
+  "amount": "约 US$400M（Calcalist 行业估算；Tenable 与 Novee 均未确认）",
+  "amount_usd_m": 400,
+  "valuation": "",
+  "investors": [
+   "Tenable（洽购方）"
+  ],
+  "one_liner": "继 Palo Alto 买 Terra 之后，AI 渗透测试赛道又一场抢购：Tenable 据报进入后期谈判、成领跑者，拟约 4 亿美元买 Novee（成立 18 个月、累计融资 5,150 万美元），CrowdStrike 此前也出过价",
+  "description": "12 月 24 日以色列 Calcalist 报道：美国网络安全公司 Tenable 以约 4 亿美元收购 Novee Security 的谈判已进入后期，行业估算 Tenable 目前领先；12 月 14 日该报曾报道 CrowdStrike 有意以约 3.5 亿—4 亿美元收购 Novee。Tenable 与 Novee 均拒绝置评，交易可能在未来数周敲定。Novee 2025 年 5 月成立，2026 年 1 月 14 日出隐身，累计融资 5,150 万美元（两轮股权 4,150 万 + 1,000 万债权），投资方 YL Ventures、Canaan Partners、Oren Zeev；三位创始人均有以色列 8200 部队、Talpiot 项目和总理办公室进攻性网络背景（CEO Ido Gefen、产品官 Gon Chalamish、CTO Omer Ninburg）。产品做 AI 驱动的持续渗透测试与可利用性验证：判断弱点是否真能被利用、找业务逻辑缺陷并验证修复，用专用 AI 模型而非只用通用大模型；客户包括 K Health、HiBob、Reco、Cresta、Telit、J.B. Poindexter。Tenable 市值约 60 亿美元，远小于 CrowdStrike；其以色列研发中心约 300 人，全球 CTO Vlad Korsunsky 常驻以色列，此前已收购 6 家以色列公司（Apex、Vulcan、Ermetic 等）。背景：Palo Alto 12 月 23 日刚宣布以约 5.5 亿美元收下同赛道的 Terra Security（d091）。",
+  "team": "联合创始人、CEO Ido Gefen；联合创始人、首席产品官 Gon Chalamish；联合创始人、CTO Omer Ninburg",
+  "source_url": "https://www.calcalistech.com/ctechnews/article/fqbx41ubu",
+  "source_urls": [
+   "https://www.calcalistech.com/ctechnews/article/fqbx41ubu",
+   "https://insight.tmcnet.com/insight/report-tenable-in-400-million-talks-to-buy-ai-startup-novee-446373"
+  ],
+  "confidence": "reported"
  }
 ]

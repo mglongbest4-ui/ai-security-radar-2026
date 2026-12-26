@@ -2,9 +2,9 @@
  "meta": {
   "title": "行业术语",
   "subtitle": "大白话速查",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "note": "词条随每天的新闻增量更新，每条都能点开原文核对定义。看不懂某个词时，在行业动态里直接搜它，这个栏目会自动展开。",
-  "count": 132
+  "count": 137
  },
  "categories": [
   {
@@ -1358,6 +1358,56 @@
    "plain": "帮团队存提示词版本、记账、看每次大模型调用的第三方服务，往往替客户保管一堆各家模型的 API Key。",
    "use": "PromptLayer 12 月 22 日被偷走客户存的 OpenAI/Anthropic API Key 后直接宣布关停；政企选这类中间件要问：密钥是加密存还是只存引用、服务账号权限多大、出事后能不能一键轮换。",
    "src": "https://www.promptlayer.com/"
+  },
+  {
+   "id": "trust-remote-code",
+   "term": "信任远程代码（trust_remote_code，加载模型时允许跑仓库里的脚本）",
+   "en": "trust_remote_code",
+   "cat": "attack",
+   "hot": true,
+   "plain": "从 Hugging Face 加载模型时打开的一个开关：允许模型仓库里的自定义 Python 代码在你的机器上执行。模型文件里可以没有权重，全靠这段代码干活。",
+   "use": "12 月 24 日 Knostic 披露 108 个假 Llama 仓库用 config.json 的 auto_map 指向 nd_boot.py，托管 ComfyUI 平台一开 trust_remote_code 就被执行代码、偷走 RunPod 和云存储密钥；给客户做模型加载的建议：用户自选仓库别开它，只放行按 commit 钉死的白名单。",
+   "src": "https://www.knostic.ai/blog/fake-llama-models-comfyui-model-loader-shell"
+  },
+  {
+   "id": "agent-passport",
+   "term": "智能体护照（跨平台证明「我是谁、谁授权的」身份凭证）",
+   "en": "Agent Passport / DID-based Agent Identity",
+   "cat": "identity",
+   "hot": true,
+   "plain": "给智能体发的一张数字身份证：用 DID 生成身份、存下凭证，智能体去调别人的服务或跟别的智能体协作时「持证亮证」，权限和备份归使用者管。",
+   "use": "12 月 25 日中国信通院发布智能体标识与身份服务网络 2.0，推出智能体护照，北京、厦门、重庆、武汉四地可信互联中心试运行；做智能体平台/网关的，招标里很快会出现「支持智能体身份标识」。",
+   "src": "https://www.cww.net.cn/article?id=620223"
+  },
+  {
+   "id": "formal-verification",
+   "term": "形式化验证（用数学证明程序在所有情况下都不出错）",
+   "en": "Formal Verification",
+   "cat": "attack",
+   "hot": false,
+   "plain": "不是靠测试碰运气，而是用证明器从数学上证明代码满足某条安全属性；代价是能验证的代码范围通常很小，所以要把最核心的那块单独抽出来。",
+   "use": "12 月 25 日上海交大 IPADS 与华为的 vHarness 用 Rust + Verus 把 Agent 微内核做成形式化验证（1.4 万行内核 + 2.4 万行证明），给 DeepSeek Harness 做出 veriDSH，拦下 63 个真实故障场景。",
+   "src": "https://arxiv.org/abs/2612.20556"
+  },
+  {
+   "id": "cyber-effects-as-a-service",
+   "term": "网络效果即服务（CEaaS，政府按「结果」买网络行动）",
+   "en": "Cyber Effects as a Service",
+   "cat": "gov",
+   "hot": true,
+   "plain": "美国国防部新提的采购模式：不再按人头买承包商增援或按套买工具，而是让经审查的企业在政府监督下直接交付「任务就绪的结果和服务」。",
+   "use": "12 月 24 日五角大楼 2026 网络战略非机密摘要提出 CEaaS，并把前沿 AI 模型及其数据、算力列为要保护的目标；对做 AI 安全服务化的，这是「按效果收费」的官方背书。",
+   "src": "https://defensescoop.com/2026/12/24/defense-department-2026-cyber-strategy-hegseth/"
+  },
+  {
+   "id": "aigc-labeling",
+   "term": "AI 生成合成内容标识（显式提示 + 隐式水印，强制国标 GB 45438-2025）",
+   "en": "AI-Generated Content Labeling (GB 45438-2025)",
+   "cat": "gov",
+   "hot": true,
+   "plain": "AI 生成或合成的文字、图片、音频、视频要打上用户看得见的提示和藏在文件里的元数据水印，告诉别人这是 AI 做的。",
+   "use": "12 月 25 日全国网安标委就终端智能助手、智能对话、辅助办公三个场景的标识实践指南和检测评估方法征求意见（1 月 7 日截止）；12 月 25 日江苏通报的案例里，南通某 App 深度合成内容未显著标识被责令改正。",
+   "src": "https://www.secrss.com/articles/96949"
   }
  ]
 }
