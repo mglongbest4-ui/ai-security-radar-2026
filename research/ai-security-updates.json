@@ -2,9 +2,37 @@
  "meta": {
   "title": "更新通知 · 每日推送日志",
   "note": "每天 08:00 的自动更新只要当天有新内容，就在 updates 数组最前面插一条记录：只写日期、一句话摘要和新增条目的 id，正文由首页通知面板按 id 从 DEALS / SIGNALS / GLOSSARY 实时读取。id 对应的条目不存在时，build_page.py 会告警并把它过滤掉。",
-  "updated": "2026-12-26"
+  "updated": "2026-12-27"
  },
  "updates": [
+  {
+   "date": "2026-12-27",
+   "summary": "Frappe Cloud 被疑似 ARTEX 类的 AI 智能体入侵、专偷客户存的 OpenAI/Anthropic API Key（约 50 站点弱口令、1 个得手）；FT 报道 26 岁黑客用 Claude Code + ARTEX 攻入最多 9 家韩国银行、6.8 万人数据；WSJ 说朝鲜 FaceStealer 把 Gemini/Claude/ChatGPT/Grok 用在几乎每个攻击阶段、FBI 称盗 4 亿美元加密资产；彭博：AI 攻击把事件响应公司压垮，CrowdStrike 11 月 AI 辅助入侵 457 起；奥兰多医疗称已遏制 ARTEX；塞尔维亚央行警告 ARTEX；网安标委教育 AI 安全国标征求意见；华为云过首批智算云安全评估；信通院发 AI 赋能网络运行安全评估指南；Crush、ai-jail、git MCP、fetch-mcp、epismo、Hermes 一批 AI 代理与 MCP 漏洞；NemesIIS 蠕虫预警；Zscaler 报告 PromptSpy 用 Gemini 操控安卓；Anthropic OSS Scanner 首份成绩单；新增 5 个术语。",
+   "deals": [],
+   "signals": [
+    "s273",
+    "s274",
+    "s275",
+    "s276",
+    "s277",
+    "s278",
+    "s279",
+    "s280",
+    "s281",
+    "s282",
+    "s283",
+    "s284",
+    "s285",
+    "s286"
+   ],
+   "glossary": [
+    "intelligent-compute-cloud-assessment",
+    "data-capsule",
+    "accessibility-service-abuse",
+    "argument-injection",
+    "ai-vuln-scanner"
+   ]
+  },
   {
    "date": "2026-12-26",
    "summary": "韩国关税厅旅客申报系统遭疑似 AI 攻击（约 86 万人信息或泄露）；新加坡 NHG Health 110 万人数据泄露、部长称可能是 AI 工具；奥兰多医疗集团因 ARTEX 下线电子病历改回纸笔；SOCRadar 从 5 台暴露服务器还原 ARTEX 打 51 个美国政府机构；澳洲 ASIC/ATO 等 100 多项政府在线服务节前下线到 1 月 4 日；Coupler.io 被入侵、客户连接凭据被拿走（自称疑似自主 AI 智能体）；108 个假 Llama 模型仓库把 ComfyUI 平台加载器变 shell；AWS Serverless MCP 模板注入与 Kubernetes MCP 绕过；法国 C4 要求做好断网准备、CNRS 下线约 20 个应用；网安标委 4 项 AI 内容标识实践指南征求意见；江苏通报 App 调第三方大模型未做安全评估被责令改正；信通院发智能体标识与身份服务网络 2.0 与智能体护照；印度 MeitY 发 AI 监管咨询文件；五角大楼 2026 网络战略强调保护前沿模型与网络效果即服务；荷兰法院令 Meta 停售 AI 眼镜；特朗普将签对华 AI 芯片出口管制法案；哈佛 Science 研究聊天机器人被患者反驳就放弃安全建议；上海交大 vHarness 形式化验证 Agent 微内核；经济日报评论 AI 风险全流程可控与智能体治理；Tenable 洽购 Novee 约 4 亿美元；新增 trust_remote_code、智能体护照、形式化验证、网络效果即服务、AI 生成内容标识 5 个术语。",

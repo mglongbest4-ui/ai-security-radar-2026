@@ -2,9 +2,9 @@
  "meta": {
   "title": "行业术语",
   "subtitle": "大白话速查",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "note": "词条随每天的新闻增量更新，每条都能点开原文核对定义。看不懂某个词时，在行业动态里直接搜它，这个栏目会自动展开。",
-  "count": 137
+  "count": 142
  },
  "categories": [
   {
@@ -1408,6 +1408,56 @@
    "plain": "AI 生成或合成的文字、图片、音频、视频要打上用户看得见的提示和藏在文件里的元数据水印，告诉别人这是 AI 做的。",
    "use": "12 月 25 日全国网安标委就终端智能助手、智能对话、辅助办公三个场景的标识实践指南和检测评估方法征求意见（1 月 7 日截止）；12 月 25 日江苏通报的案例里，南通某 App 深度合成内容未显著标识被责令改正。",
    "src": "https://www.secrss.com/articles/96949"
+  },
+  {
+   "id": "intelligent-compute-cloud-assessment",
+   "term": "智算云服务安全评估（网信办牵头、给「卖 AI 算力的云」做上线前安检）",
+   "en": "Intelligent Computing Cloud Security Assessment",
+   "cat": "gov",
+   "hot": true,
+   "plain": "面向 AI 训练和推理的智算云（算力 + 模型 + 交付平台），由网信办牵头、四部委联合组织、电子标准院现场测试的安全评估试点，查的是云平台本身扛不扛得住 AI 风险。",
+   "use": "12 月 26 日华为云宣布通过首批试点，评估围绕智算云服务及交付平台开展多轮现场测试；卖算力、卖 MaaS 的云厂商，招标里大概率会问「有没有过这个评估」。",
+   "src": "https://news.10jqka.com.cn/20261226/c683303996.shtml"
+  },
+  {
+   "id": "data-capsule",
+   "term": "数据胶囊（华为云：数据住进去就安全、出域即失效）",
+   "en": "Data Capsule",
+   "cat": "aisec",
+   "hot": false,
+   "plain": "把训练、推理用的数据装进受硬件加密和机密计算保护的「罐子」里，数据在里面能用、一离开这个边界就失效，还能溯源、能管谁动过。",
+   "use": "12 月 26 日华为云智算云安全评估材料里点名，配合「数据屋」覆盖云上训推数据全链路；跟客户讲「数据上云可用、带不走」时可以引用。",
+   "src": "https://news.10jqka.com.cn/20261226/c683303996.shtml"
+  },
+  {
+   "id": "accessibility-service-abuse",
+   "term": "无障碍服务滥用（安卓恶意软件借「读屏」权限自己点屏幕）",
+   "en": "Android Accessibility Service Abuse",
+   "cat": "attack",
+   "hot": true,
+   "plain": "安卓无障碍服务本是给视障用户读屏、代点按的权限；恶意 App 拿到它就能看到屏幕上有什么、模拟点击，甚至把自己锁在最近任务里不让用户删。",
+   "use": "12 月 24 日 Zscaler ThreatLabz 2026 移动报告：PromptSpy 把实时屏幕喂给 Gemini、由模型决定下一步怎么操作；企业终端应在 MDM 里统一管控哪些 App 能开无障碍权限。",
+   "src": "https://www.helpnetsecurity.com/2026/12/24/zscaler-ai-powered-android-malware-report/"
+  },
+  {
+   "id": "argument-injection",
+   "term": "参数注入（把选项藏进文件名里，让检查通过、执行变样）",
+   "en": "Argument Injection (CWE-88)",
+   "cat": "attack",
+   "hot": true,
+   "plain": "程序把用户数据当普通参数检查完，执行时却因为通配符展开或引号处理，把它当成了命令行选项（比如 -O）；检查看着没问题，命令却按攻击者的意图跑了。",
+   "use": "12 月 26 日 Charmbracelet Crush 的 CVE-2026-160396：自动批准逻辑先查 git grep 参数、后做 shell 展开，恶意仓库的文件名展开成 -O 选项，不弹权限框就能执行命令。",
+   "src": "https://www.vulncheck.com/advisories/crush-before-1.2.0-argument-injection-via-glob-expanded-git-grep-o-flag"
+  },
+  {
+   "id": "ai-vuln-scanner",
+   "term": "AI 漏洞扫描器（用大模型扫开源代码，直接给维护者发报告和补丁）",
+   "en": "AI Vulnerability Scanner (OSS Scanner)",
+   "cat": "aisec",
+   "hot": false,
+   "plain": "让大模型定期读开源项目代码找漏洞，把报告和建议补丁直接发给维护者，不用人先审核；量大、快，但误报也多。",
+   "use": "Anthropic 的 OSS Scanner 两个月提交 85,077 份报告、修好 21,337 项；但 curl 维护者说 45 份里只认 5 个是真漏洞——买这类服务要问清人工验证和分级门槛。",
+   "src": "https://www.anthropic.com/research/oss-scanner-dec-2026"
   }
  ]
 }
