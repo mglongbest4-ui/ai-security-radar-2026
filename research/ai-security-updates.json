@@ -2,9 +2,35 @@
  "meta": {
   "title": "更新通知 · 每日推送日志",
   "note": "每天 08:00 的自动更新只要当天有新内容，就在 updates 数组最前面插一条记录：只写日期、一句话摘要和新增条目的 id，正文由首页通知面板按 id 从 DEALS / SIGNALS / GLOSSARY 实时读取。id 对应的条目不存在时，build_page.py 会告警并把它过滤掉。",
-  "updated": "2026-12-27"
+  "updated": "2026-12-28"
  },
  "updates": [
+  {
+   "date": "2026-12-28",
+   "summary": "财新曝 50 多家第三方支付机构银企直联结算账户遭 AI 攻击、一家被划「大几百万元」；新加坡警方与网安局点名 ARTEX / CyberStrikeAI / Cairn 等 AI 攻击框架与近期数据泄露有关；Google DeepMind 给 Gemini 加密码学护栏（禁止用来破解常用加密）；日本首相指示加速修订 AI 法（高风险 AI 服务商强制安全措施、上报重大事故、可罚款）；日本网络安全战略本部承认数字厅 Mynaportal 等政府系统被未授权访问、下令定 PQC 迁移路线图；日本数字厅称约 30 万人信息可能泄露；skills.sh 榜首技能审计全绿却被过审后换包、专偷 Claude Code / Codex / Gemini CLI 凭据；12 月 27 日 OpenCOOP / ECC / mcp-python-interpreter 等一批 MCP 漏洞；印度发布在线安全咨询文件管深伪和数字逮捕；信通院 IT 新治理论坛谈 AI 安全合规审计；经济日报谈 AI 风险全流程可控；DeepMind 护栏数据被指是 2.2 倍不是近 3 倍；新增 5 个术语。",
+   "deals": [],
+   "signals": [
+    "s287",
+    "s288",
+    "s289",
+    "s290",
+    "s291",
+    "s292",
+    "s293",
+    "s294",
+    "s295",
+    "s296",
+    "s297",
+    "s298"
+   ],
+   "glossary": [
+    "bank-erp-direct-link",
+    "cryptanalysis-guardrail",
+    "digital-arrest",
+    "delayed-skill-swap",
+    "ai-compliance-audit"
+   ]
+  },
   {
    "date": "2026-12-27",
    "summary": "Frappe Cloud 被疑似 ARTEX 类的 AI 智能体入侵、专偷客户存的 OpenAI/Anthropic API Key（约 50 站点弱口令、1 个得手）；FT 报道 26 岁黑客用 Claude Code + ARTEX 攻入最多 9 家韩国银行、6.8 万人数据；WSJ 说朝鲜 FaceStealer 把 Gemini/Claude/ChatGPT/Grok 用在几乎每个攻击阶段、FBI 称盗 4 亿美元加密资产；彭博：AI 攻击把事件响应公司压垮，CrowdStrike 11 月 AI 辅助入侵 457 起；奥兰多医疗称已遏制 ARTEX；塞尔维亚央行警告 ARTEX；网安标委教育 AI 安全国标征求意见；华为云过首批智算云安全评估；信通院发 AI 赋能网络运行安全评估指南；Crush、ai-jail、git MCP、fetch-mcp、epismo、Hermes 一批 AI 代理与 MCP 漏洞；NemesIIS 蠕虫预警；Zscaler 报告 PromptSpy 用 Gemini 操控安卓；Anthropic OSS Scanner 首份成绩单；新增 5 个术语。",

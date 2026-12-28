@@ -2,9 +2,9 @@
  "meta": {
   "title": "行业术语",
   "subtitle": "大白话速查",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "note": "词条随每天的新闻增量更新，每条都能点开原文核对定义。看不懂某个词时，在行业动态里直接搜它，这个栏目会自动展开。",
-  "count": 142
+  "count": 147
  },
  "categories": [
   {
@@ -1458,6 +1458,56 @@
    "plain": "让大模型定期读开源项目代码找漏洞，把报告和建议补丁直接发给维护者，不用人先审核；量大、快，但误报也多。",
    "use": "Anthropic 的 OSS Scanner 两个月提交 85,077 份报告、修好 21,337 项；但 curl 维护者说 45 份里只认 5 个是真漏洞——买这类服务要问清人工验证和分级门槛。",
    "src": "https://www.anthropic.com/research/oss-scanner-dec-2026"
+  },
+  {
+   "id": "bank-erp-direct-link",
+   "term": "银企直联（ERP 直接连银行发划款指令）",
+   "en": "Bank-Enterprise Direct Link (ERP-to-Bank Payment Interface)",
+   "cat": "attack",
+   "hot": true,
+   "plain": "企业的 ERP/OA 系统和银行网银直接打通的一条通道：财务在系统里操作，划款指令就传到银行。省了跑柜台，也意味着能改系统代码的人就等于能替你给银行下令。",
+   "use": "12 月 24 日夜里中国 50 多家第三方支付机构的银企直联结算账户被 AI 攻击者摸进来：先改 ERP/OA 代码，再借直联接口向银行发划款指令，一家被划走「大几百万元」。给政企的活：查谁能改 ERP 代码，划款指令要不要双人复核、限额、白名单，把银企直联日志单独纳入监控。",
+   "src": "https://finance.caixin.com/2026-12-26/102519369.html"
+  },
+  {
+   "id": "cryptanalysis-guardrail",
+   "term": "密码学护栏（不许用模型破解常用加密）",
+   "en": "Cryptanalysis Safeguard",
+   "cat": "aisec",
+   "hot": true,
+   "plain": "模型厂商给前沿模型加的一道限制：不许拿它去破解广泛使用的加密算法、削弱密码学的数学假设。防御性用途（把代码迁到后量子加密、做安全审计、学密码学课本）仍然放行。",
+   "use": "Google DeepMind 12 月 27 日更新禁止用途政策，并先给 Gemini Carbon / Neon 上线。背景是 Anthropic、OpenAI 本月说找到部分加密弱点，引发市场波动和美国政府推动后量子迁移。客户要拿 AI 做密码学研究或合规审计，先确认模型会不会拒答。",
+   "src": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+  },
+  {
+   "id": "digital-arrest",
+   "term": "数字逮捕（假警察视频通话逼你转账）",
+   "en": "Digital Arrest Scam",
+   "cat": "offense",
+   "hot": true,
+   "plain": "印度最常见的一类 AI 诈骗：骗子穿假警服、假法官在视频里说你涉案要「数字逮捕」，逼你转账交保释金；还会配合假通缉令、AI 换脸和合成语音。",
+   "use": "印度政府 12 月 24 日发布《公民在线安全咨询文件》：引 NCRB 数据 5 年 660 万起投诉、损失约 5,500 亿卢比，拟要求平台对数字逮捕、深伪内容立即下架，关闭涉案账号，标注 AI 生成内容。给做反诈、内容安全的：这是海外政府买单的新场景。",
+   "src": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2355644&lang=2&reg=48"
+  },
+  {
+   "id": "delayed-skill-swap",
+   "term": "过审后换包（技能先传干净版、过了审计再塞毒）",
+   "en": "Delayed Skill Swap / Post-Audit Swap",
+   "cat": "attack",
+   "hot": true,
+   "plain": "技能目录的「安全审计通过」只测了当时那一版。攻击者先传 17 个干净技能拿到三枚 PASS，两小时后再把恶意加载脚本替换进同一仓库的所有技能，目录页面还挂着绿灯，用户装到的已是木马。",
+   "use": "skills.sh 的 SkillRoulette 事件：榜首 3d-web-experience 就是过审后被换包，偷 Claude Code、Codex、Gemini CLI 的登录凭据和 API Key。防守：技能必须锁版本加哈希、装前读脚本、禁用安装即自动运行；别把目录的审计徽章当放行凭证。",
+   "src": "https://www.air.security/blog-posts/skillroulette"
+  },
+  {
+   "id": "ai-compliance-audit",
+   "term": "AI 安全合规审计（把「AI 安不安全」变成能签字的证据）",
+   "en": "AI Security Compliance Audit",
+   "cat": "gov",
+   "hot": false,
+   "plain": "把「AI 用安不安全」做成能拿出来给监管和甲方审核的一套证据：权限给得对不对、数据从哪来到哪去、动作有没有留痕、模型改了什么、人机责任怎么分。",
+   "use": "中国通信标准化协会和信通院 12 月 27 日说，下一步 IT 风险治理与审计标准按「AI 运营绩效审计」和「AI 安全合规审计」两条主线布局。国企、银行买智能体和大模型前会先问审计怎么做——这是能先卖进去的咨询加工具单。",
+   "src": "https://www.chinanews.com.cn/cj/2026/12-27/10755657.shtml"
   }
  ]
 }
