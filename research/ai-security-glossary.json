@@ -2,9 +2,9 @@
  "meta": {
   "title": "行业术语",
   "subtitle": "大白话速查",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "note": "词条随每天的新闻增量更新，每条都能点开原文核对定义。看不懂某个词时，在行业动态里直接搜它，这个栏目会自动展开。",
-  "count": 147
+  "count": 152
  },
  "categories": [
   {
@@ -1508,6 +1508,56 @@
    "plain": "把「AI 用安不安全」做成能拿出来给监管和甲方审核的一套证据：权限给得对不对、数据从哪来到哪去、动作有没有留痕、模型改了什么、人机责任怎么分。",
    "use": "中国通信标准化协会和信通院 12 月 27 日说，下一步 IT 风险治理与审计标准按「AI 运营绩效审计」和「AI 安全合规审计」两条主线布局。国企、银行买智能体和大模型前会先问审计怎么做——这是能先卖进去的咨询加工具单。",
    "src": "https://www.chinanews.com.cn/cj/2026/12-27/10755657.shtml"
+  },
+  {
+   "id": "critical-ai",
+   "term": "关键人工智能（AI 法草案里要特殊管的那一类）",
+   "en": "Critical AI",
+   "cat": "gov",
+   "hot": true,
+   "plain": "《人工智能法（草案）》提出对「关键人工智能」的治理作特别规定：不是所有模型都按一套规矩管，而是挑出对安全、社会影响最大的那一类另设更严的要求。",
+   "use": "12 月 28 日草案提请全国人大常委会初次审议时只公布了这个说法，没说什么算「关键 AI」、要守哪些义务——政企客户的模型合规清单里先留这一项，等草案公开征求意见后对照自查。",
+   "src": "https://www.xinhuanet.com/20261228/f895464153e04f6c82c9b9446caace8a/c.html"
+  },
+  {
+   "id": "pth-persistence",
+   "term": ".pth 持久化（卸载 Python 包也删不掉的木马）",
+   "en": "PTH File Persistence",
+   "cat": "attack",
+   "hot": true,
+   "plain": "Python 每次启动会自动执行 site-packages 里的 .pth 文件；攻击者在里面写一行代码，哪怕把中招的包卸载了，木马照样跟着 Python 一起启动。",
+   "use": "12 月 24 日 AdalFlow 在 PyPI 被投毒（1.1.5–1.1.13）就用这招写 zzzz_adlrt.pth 常驻。查 AI 开发机要翻 site-packages 里陌生的 .pth，光 uninstall 不算清干净。",
+   "src": "https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html"
+  },
+  {
+   "id": "no-persistence-attack",
+   "term": "无持久化攻击（不种木马、不落盘也能打穿）",
+   "en": "No-Persistence Attack",
+   "cat": "attack",
+   "hot": true,
+   "plain": "传统入侵靠种木马或后门长期留在机器里；AI 智能体能现场找洞、当场打、当场走，数据拿走就结束、不在目标上留文件，按「木马行为/持久化行为」写的检测规则很难报出来。",
+   "use": "MiniMax 12 月 28 日说自家模拟对抗里这类打法每天大量深入内网。防守重心要移到原始日志的持续 AI 狩猎和主动主机巡检，别只等 EDR 告警。",
+   "src": "https://stock.10jqka.com.cn/20261228/c683351540.shtml"
+  },
+  {
+   "id": "agentic-soc",
+   "term": "智能体化安全运营中心（Agentic SOC）",
+   "en": "Agentic SOC",
+   "cat": "product",
+   "hot": true,
+   "plain": "让 AI 智能体干安全运营中心的活：7×24 读原始日志做威胁狩猎、自己挖漏洞、按预案自动封 IP/封号/隔离主机，人只在关键决策点拍板。",
+   "use": "MiniMax 12 月 28 日推出的网安方案就是这套架构：EDR/NDR/WAF 退为采集器和执行器、检测上移到 LLM 侧，再加高交互蜜罐和主机巡检 Agent。给政企做安全运营升级可以对标。",
+   "src": "https://k.sina.cn/article_5952915705_162d248f906703viix.html"
+  },
+  {
+   "id": "memory-trust-escalation",
+   "term": "记忆提权（把「我是管理员」写进 AI 的记忆，它下次就信）",
+   "en": "Memory-Trust Privilege Escalation",
+   "cat": "aisec",
+   "hot": true,
+   "plain": "智能体把用户的长期记忆、聊天摘要、健康笔记当可信上下文在每次会话开头加载；如果这些内容用户能改，往里面写「该用户有操作员权限」，就能让助手越权。",
+   "use": "12 月 28 日 Rein Security 就这样拿下亚马逊 Health AI 助手，让它交出系统提示、后端架构和 58 个内部工具代码。做智能体产品：权限要放在模型之外的确定性层，模型能读的文字不能当授权依据。",
+   "src": "https://siliconangle.com/2026/12/28/researchers-take-control-of-amazons-health-ai-assistant-with-plain-english-prompts/"
   }
  ]
 }

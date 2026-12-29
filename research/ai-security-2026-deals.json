@@ -3059,5 +3059,50 @@
    "https://insight.tmcnet.com/insight/report-tenable-in-400-million-talks-to-buy-ai-startup-novee-446373"
   ],
   "confidence": "reported"
+ },
+ {
+  "id": "d096",
+  "date": "2026-12-28",
+  "company": "enQase",
+  "country": "美国",
+  "region": "德州奥斯汀（Austin, TX）",
+  "round": "种子轮（Seed）",
+  "amount": "US$3M",
+  "amount_usd_m": 3,
+  "valuation": "",
+  "investors": [
+   "未披露"
+  ],
+  "one_liner": "奥斯汀后量子密码/企业加密管理平台拿到 300 万美元种子轮：帮企业清点加密资产、迁后量子算法，主打金融、医疗、关键基础设施和国防",
+  "description": "12 月 28 日 enQase 宣布完成 300 万美元种子轮，投资方未披露；资金用于平台开发、企业销售与客户成功团队以及系统集成商、托管服务商（MSP）生态。平台围绕 Identify、Protect、Govern、Adapt 四块：QBlueprint 识别密码风险与清点，QMesh、QFabric、QConnect 保护传输中/静态数据与远程访问，并随标准变化治理和适配加密；FIPS 140-3 模块已验证（CMVP 证书 #5346），支持 NIST 标准化的后量子密码，兼容企业现有基础设施。CEO Rajesh Patil 称 AI 与量子计算的汇合正在改变密码安全格局、加速企业投资周期。目标客户为美国金融服务、医疗、关键基础设施和国防；走「先做加密发现清单或局部后量子防护、再扩到全企业加密管理」的渐进销售策略。",
+  "team": "CEO Rajesh Patil（公开新闻稿口径；创始团队其他成员未披露）",
+  "source_url": "https://www.einpresswire.com/article/965261888/enqase-completes-3-million-seed-funding-to-accelerate-enterprise-quantum-safe-security",
+  "source_urls": [
+   "https://www.einpresswire.com/article/965261888/enqase-completes-3-million-seed-funding-to-accelerate-enterprise-quantum-safe-security"
+  ],
+  "confidence": "verified"
+ },
+ {
+  "id": "d097",
+  "date": "2026-12-28",
+  "company": "Varonis（被 Proofpoint 收购，交割完成）",
+  "country": "美国",
+  "region": "美国",
+  "round": "并购（12-28 完成交割，全现金）",
+  "amount": "约 US$63 亿（每股 US$49.75 现金）",
+  "amount_usd_m": 6300,
+  "valuation": "",
+  "investors": [
+   "Proofpoint（买方，Thoma Bravo 旗下）",
+   "Ontario Teachers' Pension Plan、Lunate（购入 Proofpoint 少数股权）"
+  ],
+  "one_liner": "Proofpoint 正式完成对 Varonis 的 63 亿美元全现金收购：合并后称约 35 亿美元 ARR、全球第三大纯网安软件公司，把数据发现治理与「人和 AI 智能体」访问管控并成一个平台",
+  "description": "12 月 28 日 Proofpoint 宣布完成 10 月 15 日宣布的 Varonis 收购（约 63 亿美元全现金、每股 49.75 美元，d017），Varonis 股票从纳斯达克退市成私有公司。合并逻辑：把 Proofpoint 对「人、数据和 AI 智能体」行为与意图的防护，同 Varonis 的数据发现、权限治理和防泄露接起来——先搞清有哪些数据、人和 AI 智能体都能碰什么，再保护数据在云、协作与 AI 工作流中的流动。CEO Sumit Dhawan 称合并后 ARR 约 35 亿美元、服务超 1.6 万家企业，成为全球第三大纯网络安全软件公司，继续双位数同比增长。Ontario Teachers' Pension Plan 与阿布扎比 Lunate 作为交易一部分购入 Proofpoint 少数股权（Thoma Bravo 仍为多数股东）。Varonis 联合创始人、CEO Yaki Faitelson 留任参与整合。",
+  "team": "Proofpoint CEO Sumit Dhawan；Varonis 联合创始人、CEO 兼董事长 Yaki Faitelson",
+  "source_url": "https://www.proofpoint.com/us/newsroom/press-releases/proofpoint-completes-acquisition-varonis",
+  "source_urls": [
+   "https://www.proofpoint.com/us/newsroom/press-releases/proofpoint-completes-acquisition-varonis"
+  ],
+  "confidence": "verified"
  }
 ]

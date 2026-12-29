@@ -2,9 +2,45 @@
  "meta": {
   "title": "更新通知 · 每日推送日志",
   "note": "每天 08:00 的自动更新只要当天有新内容，就在 updates 数组最前面插一条记录：只写日期、一句话摘要和新增条目的 id，正文由首页通知面板按 id 从 DEALS / SIGNALS / GLOSSARY 实时读取。id 对应的条目不存在时，build_page.py 会告警并把它过滤掉。",
-  "updated": "2026-12-28"
+  "updated": "2026-12-29"
  },
  "updates": [
+  {
+   "date": "2026-12-29",
+   "summary": "《人工智能法（草案）》12 月 28 日提请全国人大常委会初次审议（6 章 81 条，分级分类治理、对「关键人工智能」特别规定、全生命周期安全风险防治）；国家计算机病毒应急处理中心发现针对 Windows 平台 AI 开发环境的挖矿窃密木马（偷 AI 编程助手与 18 款浏览器凭据）；银企直联 AI 攻击最新：上海警方称有公司对公账户被盗转 400 多笔、损失 1800 多万元，金蝶、用友发紧急通知，多家银行发风险提示；奇安信上线「AI 攻击风险雷达」收录 40+ 在野 AI 攻击框架；韩国个保委发智能体 AI 个人信息处理指南（智能体自主行动、责任仍归经营者）；Mistral 承认 Vibe 沙箱 11 月初被入侵、通知用户轮换密钥；Anthropic 从 Claude Desktop 移除隐藏设备检查模块 Umber Finch；AdalFlow 在 PyPI 被投毒 9 个版本（.pth 持久化）；AI 网关成靶子：LiteLLM 被偷 master key 铸出 100 万美元虚拟 key；字节 UI-TARS 的 MCP 服务器 CVSS 10.0 漏洞已在野利用；12 月 28 日一批 MCP 组件漏洞；Group-IB 披露 CaravanCrawler 用 AI 智能体 16 小时扫乌兹别克全网、拒测偷来密码却批准打 Exchange；亚马逊 Health AI 助手被大白话提示词拿下；Offensive Agency 统计全球 7,650 个 AI 黑客智能体 IP；OpenSSH 10.7 因 AI 报洞改快节奏发版；PaperCut 发布 AI 攻击修复补丁；前 OpenAI/Anthropic 研究员指安全测试被压缩；MiniMax 推出 AI 时代网安新范式；欧洲 Q4 网络攻击 +207%；新增 2 笔投融资（enQase 300 万美元种子轮、Proofpoint 完成 63 亿美元收购 Varonis）+ 5 个术语。",
+   "deals": [
+    "d096",
+    "d097"
+   ],
+   "signals": [
+    "s299",
+    "s300",
+    "s301",
+    "s302",
+    "s303",
+    "s304",
+    "s305",
+    "s306",
+    "s307",
+    "s308",
+    "s309",
+    "s310",
+    "s311",
+    "s312",
+    "s313",
+    "s314",
+    "s315",
+    "s316",
+    "s317"
+   ],
+   "glossary": [
+    "critical-ai",
+    "pth-persistence",
+    "no-persistence-attack",
+    "agentic-soc",
+    "memory-trust-escalation"
+   ]
+  },
   {
    "date": "2026-12-28",
    "summary": "财新曝 50 多家第三方支付机构银企直联结算账户遭 AI 攻击、一家被划「大几百万元」；新加坡警方与网安局点名 ARTEX / CyberStrikeAI / Cairn 等 AI 攻击框架与近期数据泄露有关；Google DeepMind 给 Gemini 加密码学护栏（禁止用来破解常用加密）；日本首相指示加速修订 AI 法（高风险 AI 服务商强制安全措施、上报重大事故、可罚款）；日本网络安全战略本部承认数字厅 Mynaportal 等政府系统被未授权访问、下令定 PQC 迁移路线图；日本数字厅称约 30 万人信息可能泄露；skills.sh 榜首技能审计全绿却被过审后换包、专偷 Claude Code / Codex / Gemini CLI 凭据；12 月 27 日 OpenCOOP / ECC / mcp-python-interpreter 等一批 MCP 漏洞；印度发布在线安全咨询文件管深伪和数字逮捕；信通院 IT 新治理论坛谈 AI 安全合规审计；经济日报谈 AI 风险全流程可控；DeepMind 护栏数据被指是 2.2 倍不是近 3 倍；新增 5 个术语。",
