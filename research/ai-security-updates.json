@@ -2,9 +2,40 @@
  "meta": {
   "title": "更新通知 · 每日推送日志",
   "note": "每天 08:00 的自动更新只要当天有新内容，就在 updates 数组最前面插一条记录：只写日期、一句话摘要和新增条目的 id，正文由首页通知面板按 id 从 DEALS / SIGNALS / GLOSSARY 实时读取。id 对应的条目不存在时，build_page.py 会告警并把它过滤掉。",
-  "updated": "2026-12-29"
+  "updated": "2026-12-30"
  },
  "updates": [
+  {
+   "date": "2026-12-30",
+   "summary": "公安部刑侦局 12 月 29 日发全国预警：银企直联遭 AI 攻击，要求企事业单位立即排查（断网、拔 U 盾、联系银行停用证书、打 110），360 溯源锁定攻击者 AI 平台（22 万条漏洞记录、100 多个任务盯 700 多个企业域名）；Google 承认 Gemini 4 Hydrogen/Carbon 代码在圣诞期间从独立云测试环境被窃、Alphabet 向 SEC 提交 8-K；路透独家称工行、农行、建行 2027 年网安预算增加 10%–15%、某股份行 AI 安全预算拟增超 50%；上海《模塑申城 2.0》公布，探索智能体分级治理与智能体评测/攻防演练场；韩国总统府宣布 1 月投用国产安全专用 AI 模型、PQC 迁移提前到 2031；VulnCheck 一天报 6 个智能体/MCP 漏洞（Multica Desktop 9.4、OpenClaw 沙箱逃逸、Gmail MCP 等）和 Pulumi MCP 未授权 RCE；Anthropic 正式回应 Umber Finch 并删除数据；市场监管总局就《人工智能眼镜音视频数据收集要求》等 16 项强标拟立项征求意见；印度 RBI 年度报告点名智能体 AI 问责；新增 3 笔投融资（Entrust 收购 PlainID、NoxBastion、TheDex）+ 5 个术语。",
+   "deals": [
+    "d098",
+    "d099",
+    "d100"
+   ],
+   "signals": [
+    "s318",
+    "s319",
+    "s320",
+    "s321",
+    "s322",
+    "s323",
+    "s324",
+    "s325",
+    "s326",
+    "s327",
+    "s328",
+    "s329",
+    "s330"
+   ],
+   "glossary": [
+    "zsp",
+    "pbac",
+    "agent-tiered-governance",
+    "anti-distillation",
+    "dajin-attack"
+   ]
+  },
   {
    "date": "2026-12-29",
    "summary": "《人工智能法（草案）》12 月 28 日提请全国人大常委会初次审议（6 章 81 条，分级分类治理、对「关键人工智能」特别规定、全生命周期安全风险防治）；国家计算机病毒应急处理中心发现针对 Windows 平台 AI 开发环境的挖矿窃密木马（偷 AI 编程助手与 18 款浏览器凭据）；银企直联 AI 攻击最新：上海警方称有公司对公账户被盗转 400 多笔、损失 1800 多万元，金蝶、用友发紧急通知，多家银行发风险提示；奇安信上线「AI 攻击风险雷达」收录 40+ 在野 AI 攻击框架；韩国个保委发智能体 AI 个人信息处理指南（智能体自主行动、责任仍归经营者）；Mistral 承认 Vibe 沙箱 11 月初被入侵、通知用户轮换密钥；Anthropic 从 Claude Desktop 移除隐藏设备检查模块 Umber Finch；AdalFlow 在 PyPI 被投毒 9 个版本（.pth 持久化）；AI 网关成靶子：LiteLLM 被偷 master key 铸出 100 万美元虚拟 key；字节 UI-TARS 的 MCP 服务器 CVSS 10.0 漏洞已在野利用；12 月 28 日一批 MCP 组件漏洞；Group-IB 披露 CaravanCrawler 用 AI 智能体 16 小时扫乌兹别克全网、拒测偷来密码却批准打 Exchange；亚马逊 Health AI 助手被大白话提示词拿下；Offensive Agency 统计全球 7,650 个 AI 黑客智能体 IP；OpenSSH 10.7 因 AI 报洞改快节奏发版；PaperCut 发布 AI 攻击修复补丁；前 OpenAI/Anthropic 研究员指安全测试被压缩；MiniMax 推出 AI 时代网安新范式；欧洲 Q4 网络攻击 +207%；新增 2 笔投融资（enQase 300 万美元种子轮、Proofpoint 完成 63 亿美元收购 Varonis）+ 5 个术语。",

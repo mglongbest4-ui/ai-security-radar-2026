@@ -2,9 +2,9 @@
  "meta": {
   "title": "行业术语",
   "subtitle": "大白话速查",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "note": "词条随每天的新闻增量更新，每条都能点开原文核对定义。看不懂某个词时，在行业动态里直接搜它，这个栏目会自动展开。",
-  "count": 152
+  "count": 157
  },
  "categories": [
   {
@@ -1558,6 +1558,56 @@
    "plain": "智能体把用户的长期记忆、聊天摘要、健康笔记当可信上下文在每次会话开头加载；如果这些内容用户能改，往里面写「该用户有操作员权限」，就能让助手越权。",
    "use": "12 月 28 日 Rein Security 就这样拿下亚马逊 Health AI 助手，让它交出系统提示、后端架构和 58 个内部工具代码。做智能体产品：权限要放在模型之外的确定性层，模型能读的文字不能当授权依据。",
    "src": "https://siliconangle.com/2026/12/28/researchers-take-control-of-amazons-health-ai-assistant-with-plain-english-prompts/"
+  },
+  {
+   "id": "zsp",
+   "term": "ZSP（零常驻权限，要用时才临时给、用完收回）",
+   "en": "Zero Standing Privileges",
+   "cat": "identity",
+   "hot": true,
+   "plain": "平时不给账号任何固定权限，人或者 AI 智能体每次要读数据、办交易时才按当下场景临时授权一次，事情做完就收回，而不是给账号挂一堆永久管理员权限。",
+   "use": "12 月 29 日 Entrust 收购的 PlainID 就主打这条，专治 AI 智能体拿着长期令牌越权。给政企做智能体身份/授权：把权限从「账号级」改成「动作级」是能卖进去的切口。",
+   "src": "https://www.calcalistech.com/ctechnews/article/rk00igvbmxl"
+  },
+  {
+   "id": "pbac",
+   "term": "PBAC（基于策略的访问控制）",
+   "en": "Policy-Based Access Control",
+   "cat": "identity",
+   "hot": true,
+   "plain": "把「谁在什么情况下能做什么」写成一套集中策略，每个访问请求来时按当下上下文（身份、意图、数据、时间）实时判一次放不放行。",
+   "use": "人和 AI 智能体混在一个系统里，靠它实时决定这个 agent 此刻能不能读这条数据、发这笔钱；比只看角色/属性的 RBAC、ABAC 更贴近智能体场景。",
+   "src": "https://www.calcalistech.com/ctechnews/article/rk00igvbmxl"
+  },
+  {
+   "id": "agent-tiered-governance",
+   "term": "智能体分级治理（按风险高低分开管，不一刀切）",
+   "en": "Tiered Agent Governance",
+   "cat": "gov",
+   "hot": true,
+   "plain": "不按一套规矩管所有 AI 智能体，而是按用途、能力和风险高低分级，配上不同的评测、备案和监管要求；风险越高，管得越严。",
+   "use": "12 月 29 日上海「模塑申城 2.0」方案明确要「探索开展智能体分级治理」，还要建智能体能力评测体系和测训一体攻防演练场——做评测、合规、安全围栏的厂商可以直接对标这几句话。",
+   "src": "https://www.shanghai.gov.cn/nw12344/20261229/05b8f85283d14f2388db7a39b6034ad9.html"
+  },
+  {
+   "id": "anti-distillation",
+   "term": "反蒸馏采样（防别人拿输出训走你的模型）",
+   "en": "Anti-Distillation Sampling",
+   "cat": "aisec",
+   "hot": true,
+   "plain": "模型服务方在 API 返回里加采样扰动、噪声或水印，让对手拿提问和回答去训练「仿制模型」时学不准、学不像，抬高蒸馏成本。",
+   "use": "12 月 29 日 Google 披露 Gemini 4 两个模型代码在测试环境被偷时，说靠自动检测、反蒸馏采样和快速封号对付模型窃取。做模型商要把它列标配；给政企采购模型服务时可以问一句「怎么防蒸馏」。",
+   "src": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+  },
+  {
+   "id": "dajin-attack",
+   "term": "「打金」攻击（钻进财务系统改付款指令偷企业钱）",
+   "en": "Payment-Instruction Hijacking (\"Dajin\")",
+   "cat": "attack",
+   "hot": true,
+   "plain": "黑产行话：不打银行核心，而是摸进企业 OA、ERP 或银企直联前置机，篡改付款指令，借企业自己的数字证书和自动化通道把钱转走。",
+   "use": "12 月 29 日 360 在银企直联 AI 攻击溯源里用它：攻击者平台内置 22 万余条漏洞记录，100 多个任务盯 700 多个企业域名，有的从侦察到验证出款通道只用约 12 小时。给企业排查就抓三点：公网暴露、证书/U 盾管理、自动放行改人工复核。",
+   "src": "https://www.news.cn/tech/20261229/a4777b2350094132a22c453f7d0e0217/c.html"
   }
  ]
 }

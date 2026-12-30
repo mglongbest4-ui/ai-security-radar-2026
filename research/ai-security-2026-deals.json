@@ -3104,5 +3104,75 @@
    "https://www.proofpoint.com/us/newsroom/press-releases/proofpoint-completes-acquisition-varonis"
   ],
   "confidence": "verified"
+ },
+ {
+  "id": "d098",
+  "date": "2026-12-29",
+  "company": "PlainID（被 Entrust 收购）",
+  "country": "以色列",
+  "region": "以色列（2014 年成立；团队在以、美、英）",
+  "round": "并购（金额未披露，Calcalist 估算约 US$250M）",
+  "amount": "约 US$250M（Calcalist 估算，双方未披露）",
+  "amount_usd_m": 250,
+  "valuation": "",
+  "investors": [
+   "Entrust（收购方）",
+   "Viola Ventures、Insight Partners、Capri Ventures、iAngels、INCapital、SAP（PlainID 原投资方）"
+  ],
+  "one_liner": "身份安全公司 Entrust 收购以色列授权管理公司 PlainID（Calcalist 估算约 2.5 亿美元）：约 100 人并入并牵头新业务部门，专做自主 AI 智能体的安全基础设施",
+  "description": "12 月 29 日 Calcalist 独家：身份安全公司 Entrust 收购以色列企业授权管理公司 PlainID，交易金额未披露，Calcalist 估算约 2.5 亿美元。PlainID 2014 年由 Oren Ohayon Harel 和 Gal Helemski 创立，累计融资约 1 亿美元（最近一轮是 2021 年 12 月 Insight Partners 领投的 7500 万美元），投资方包括 Viola Ventures、Insight Partners、Capri Ventures、iAngels、INCapital 和 SAP。约 100 名员工（以色列、美国、英国）加入 Entrust，并牵头新业务部门专门提供自主 AI 智能体安全基础设施；Entrust 将追加投资扩大 PlainID 在以色列的研发和全球开发、产品、销售团队。PlainID 的平台是基于 PBAC 的实时授权引擎，在动作执行当下按具体上下文和意图决定员工、客户和 AI 智能体能访问什么、能执行什么动作、能暴露什么数据，按「零常驻权限」原则执行，可叠加在现有技术上。Entrust CEO Tony Ball 称身份验证只解决「智能体是谁」，授权才决定它此刻能做什么；PlainID CEO 称有行动能力的智能体也可能越权。",
+  "team": "PlainID 联合创始人、CEO Oren Ohayon Harel；联合创始人 Gal Helemski；Entrust CEO Tony Ball",
+  "source_url": "https://www.calcalistech.com/ctechnews/article/rk00igvbmxl",
+  "source_urls": [
+   "https://www.calcalistech.com/ctechnews/article/rk00igvbmxl",
+   "https://cybersecuritycrunch.com/acquisitions/2026-12-29-entrust-plainid"
+  ],
+  "confidence": "verified"
+ },
+ {
+  "id": "d099",
+  "date": "2026-12-29",
+  "company": "NoxBastion",
+  "country": "加拿大",
+  "region": "安大略省多伦多（Toronto）",
+  "round": "种子轮（Seed）",
+  "amount": "US$3.5M",
+  "amount_usd_m": 3.5,
+  "valuation": "",
+  "investors": [
+   "Frontier Lab（唯一披露投资方）"
+  ],
+  "one_liner": "多伦多 AI 安全智能体公司拿到 350 万美元种子轮：给没有专职安全团队的中小企业配 7×24 AI 防守，默认从「只监测、审过再动」起步",
+  "description": "12 月 29 日发布（新闻稿口径称 12 月 26 日宣布）：NoxBastion 获 Frontier Lab 350 万美元种子轮。Frontier Lab 是做数字资产做市和流动性服务的机构，是本轮唯一具名投资方。NoxBastion 的 AI 智能体把网站和 API 活动与身份系统、服务器、云服务的告警串起来查：例如连续登录失败后突然成功、紧接着账号被授予新权限；客户可先选 monitor-only 模式审阅智能体的判断，再逐项授权它限流、临时封某来源流量等响应。资金用于市场推广和下一代智能体研发；估值、客户数未披露。Dealroom 评论：这是 AI 安全热下的早期小额下注，尚无估值或客户数据披露。",
+  "team": "未披露（新闻稿未列创始团队；媒体联系 Tony）",
+  "source_url": "https://www.issuewire.com/noxbastion-raises-us35-million-in-seed-funding-from-frontier-lab-1885825467983904",
+  "source_urls": [
+   "https://www.issuewire.com/noxbastion-raises-us35-million-in-seed-funding-from-frontier-lab-1885825467983904",
+   "https://dealroom.co/news/185341-noxbastion-raises-3-5m-seed-to-build-ai-security-agents/"
+  ],
+  "confidence": "verified"
+ },
+ {
+  "id": "d100",
+  "date": "2026-12-29",
+  "company": "Thedex Inc.（TheDex）",
+  "country": "美国",
+  "region": "加州弗里蒙特（Fremont, CA）",
+  "round": "成长轮（Growth investment；金额未披露）",
+  "amount": "未披露（Dealroom：SEC Form D 显示 200 万美元 SAFE 中已售 30 万美元）",
+  "amount_usd_m": null,
+  "valuation": "",
+  "investors": [
+   "Cresivus Investment LLC（投资方）"
+  ],
+  "one_liner": "Cresivus 投资硅谷 AI 原生安全平台 TheDex：把安全、合规、运营合到一个平台，替用 AI 智能体的企业找风险、修问题、并证明修好了",
+  "description": "12 月 29 日 PRNewswire：北卡 Cary 的投资机构 Cresivus Investment LLC 宣布对 Thedex Inc. 做成长投资，其创始人兼管理合伙人 Sayam Bagade 加入 TheDex 董事会。TheDex 称平台面向「智能体企业」，用一个 AI 原生平台把安全、合规和运营合在一起：在组织的人员、系统和 AI 智能体里找风险、修复并验证修复；称已有生产客户。金额未披露；Dealroom 报道 SEC Form D 显示公司在 200 万美元 SAFE 中已售出 30 万美元、来自单一投资人。TheDex 2026 年成立于加州 Fremont，联合创始人 Ravi Korlimarla（CEO）和 Tamilselvan Tamilmani。Cresivus 称企业在做后量子准备并把更多工作交给 AI 智能体的当下，安全不能再一块块买。",
+  "team": "联合创始人、CEO Ravi Korlimarla；联合创始人 Tamilselvan Tamilmani（Dealroom）；Cresivus 创始人兼管理合伙人 Sayam Bagade（加入董事会）",
+  "source_url": "https://dealroom.co/news/185443-cresivus-backs-ai-security-startup-thedex-in-early-growth-bet/",
+  "source_urls": [
+   "https://dealroom.co/news/185443-cresivus-backs-ai-security-startup-thedex-in-early-growth-bet/",
+   "https://www.prnewswire.com/news-releases/cresivus-investment-llc-invests-in-thedex-inc-a-silicon-valley-based-ai-native-security-platform-302975620.html"
+  ],
+  "confidence": "verified"
  }
 ]
