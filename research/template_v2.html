@@ -4779,9 +4779,15 @@ html[data-theme="light"] .pc-idx{ text-shadow: none; }
 
   --scrim-bg: rgba(4, 2, 3, 0.8);}
 
-/* 全屏问答打开时锁定背景 body 滚动（iOS 也用 position:fixed 顶部补偿，避免穿透滚动） */
-html.rq-fs-lock, html.rq-fs-lock body{overflow:hidden !important;}
-html.rq-fs-lock body{position:fixed; left:0; right:0; width:100%;}
+/* 全屏问答打开时：物理杜绝透底 + 隐藏主站各层。
+   - 不再用 body{position:fixed; top:-scrollY}（iOS Safari 会和 visualViewport.offsetTop 叠加成双重偏移，把顶栏顶飞）；
+   - 改用 overflow:hidden + overscroll-behavior:none + 纯色遮罩（向四周多铺 200px，不依赖 --rq-vv）+ 主站 visibility:hidden；
+   - 关闭时移除 .rq-fs-lock 即刻 100% 原样恢复，主站滚动位置由 JS 记录/还原。 */
+html.rq-fs-lock, html.rq-fs-lock body{overflow:hidden !important; overscroll-behavior:none !important; background:#070405 !important;}
+#rqRoot .fs-backdrop{position:fixed; top:-200px; right:-200px; bottom:-200px; left:-200px;
+  background:#070405; z-index:199; display:none; pointer-events:none;}
+html.rq-fs-lock #rqRoot .fs-backdrop{display:block;}
+html.rq-fs-lock body > :not(#rqRoot){visibility:hidden !important; opacity:0 !important; pointer-events:none !important; touch-action:none !important;}
 
 #rqRoot, #rqRoot *{box-sizing:border-box}
 #rqRoot [hidden]{display:none !important}
@@ -4794,7 +4800,7 @@ html.rq-fs-lock body{position:fixed; left:0; right:0; width:100%;}
 #rqRoot .fs{position:fixed; z-index:200; top:0; right:0; bottom:0; left:0; inset:0;
   width:100vw; max-width:none; height:100vh; height:100dvh; height:var(--rq-vv, 100dvh);
   max-height:none; margin:0; border-radius:0;
-  display:flex; flex-direction:column; overflow:hidden; isolation:isolate;
+  display:flex; flex-direction:column; overflow:hidden; isolation:isolate; overscroll-behavior:none;
   background:var(--fs-bg); color:var(--ink); font-family:var(--font-sans);
   -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
   opacity:0; visibility:hidden; pointer-events:none; transform:scale(.985);
@@ -4846,7 +4852,7 @@ html.rq-fs-lock body{position:fixed; left:0; right:0; width:100%;}
 
 /* ---------------- 对话区 ---------------- */
 #rqRoot .chat-view{position:relative; z-index:1; display:flex; flex-direction:column; flex:1; min-width:0; min-height:0;}
-#rqRoot .messages{flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
+#rqRoot .messages{flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; touch-action:pan-y;
   padding:28px max(20px, calc((100% - var(--rq-col)) / 2)) 10px;
   display:flex; flex-direction:column; gap:20px; scroll-behavior:smooth; scroll-padding:16px 0;}
 #rqRoot .messages::-webkit-scrollbar{width:5px;}
@@ -5093,6 +5099,7 @@ html.rq-fs-lock body{position:fixed; left:0; right:0; width:100%;}
 #rqRoot .toast{bottom:calc(108px + env(safe-area-inset-bottom));}
 }
 @media (pointer: coarse){
+#rqRoot .composer textarea{font-size:16px;}
 #rqRoot .tb-btn{height:44px; min-height:44px;}
 #rqRoot .send-btn{height:44px;}
 #rqRoot .suggestion{min-height:48px;}
@@ -5105,6 +5112,14 @@ html.rq-fs-lock body{position:fixed; left:0; right:0; width:100%;}
 #rqRoot .tb-btn{padding:0 9px; font-size:12px;}
 #rqRoot .tb-back{padding:0 10px;}
 }
+/* ---------------- iOS 键盘弹起态（#rqRoot .fs.is-kb-open）----------------
+   顶栏死钉可视区顶部（收紧 safe-area 顶部留白，避免和 offsetTop 叠加双倍）；
+   输入坞不再叠加 Home 条 safe-area，紧贴键盘上沿；输入框最多 3 行约 88px，给消息区留出空间。 */
+#rqRoot .fs.is-kb-open .fs-top{padding-top:max(6px, env(safe-area-inset-top)); padding-bottom:6px; min-height:56px;}
+#rqRoot .fs.is-kb-open .messages{padding-top:14px;}
+#rqRoot .fs.is-kb-open .composer-dock{padding-bottom:8px;}
+#rqRoot .fs.is-kb-open .composer-foot{padding-top:4px;}
+#rqRoot .fs.is-kb-open .composer textarea{max-height:88px;}
 @media (prefers-reduced-motion: reduce){
 #rqRoot, #rqRoot *{scroll-behavior:auto !important; transition-duration:.01ms !important; animation-duration:.01ms !important;}
 }
@@ -7643,6 +7658,8 @@ __MODULE_TEMPLATES__
      RQ WIDGET · 智能问答全屏沉浸视图 + PIN 弹窗（入口：首页正中间大圆盾 .hero-emblem）
      ====================================================================== -->
 <div id="rqRoot">
+<!-- 全屏问答纯色遮罩（z-index:199，向四周多铺 200px；只在 html.rq-fs-lock 时显示） -->
+<div class="fs-backdrop" aria-hidden="true"></div>
 <!-- PIN 遮罩 -->
 <div class="scrim" id="rqScrim" hidden></div>
 
@@ -7673,7 +7690,7 @@ __MODULE_TEMPLATES__
       <div class="messages" id="rqMessages" aria-live="polite"></div>
       <div class="composer-dock">
         <form class="composer" id="rqAskForm" autocomplete="off">
-          <textarea id="rqQInput" rows="1" maxlength="1000" placeholder="问投融资、动态或术语…" aria-label="输入问题"></textarea>
+          <textarea id="rqQInput" class="composer-input" rows="1" maxlength="1000" placeholder="问投融资、动态或术语…" aria-label="输入问题"></textarea>
           <button class="send-btn" id="rqSendBtn" type="submit">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg>发送
           </button>
@@ -7929,36 +7946,76 @@ __MODULE_TEMPLATES__
 
   /* ---------------- 全屏视图开关 + 背景滚动锁 ---------------- */
   let savedScrollY = 0;
+  /* 瞬时滚动（主站 html{scroll-behavior:smooth} 会让 scrollTo 慢慢滑，还原位置必需瞬时） */
+  function jumpScroll(y){
+    const root = document.documentElement;
+    const prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    try { window.scrollTo(0, y); } catch (e) {}
+    root.style.scrollBehavior = prev;
+  }
   function lockScroll(){
     if (document.documentElement.classList.contains('rq-fs-lock')) return;
     savedScrollY = window.scrollY || document.documentElement.scrollTop || 0;
     document.documentElement.classList.add('rq-fs-lock');
     document.body.classList.add('rq-fs-lock');
-    document.body.style.top = (-savedScrollY) + 'px';
+    /* 不用 body position:fixed（会和 iOS visualViewport.offsetTop 双重偏移）；只把 layout scroll 归零防 iOS 乱滚 */
+    jumpScroll(0);
   }
   function unlockScroll(){
     if (!document.documentElement.classList.contains('rq-fs-lock')) return;
     document.documentElement.classList.remove('rq-fs-lock');
     document.body.classList.remove('rq-fs-lock');
-    document.body.style.top = '';
-    try { window.scrollTo({top: savedScrollY, behavior: 'instant'}); } catch (e) { window.scrollTo(0, savedScrollY); }
+    jumpScroll(savedScrollY);
   }
-  /* iOS 虚拟键盘弹出时 visualViewport 会变小：同步给全屏视图高度，输入坞始终贴着键盘上沿 */
-  function syncViewportVar(){
-    const vv = window.visualViewport;
-    if (!vv) return;
-    el.drawer.style.setProperty('--rq-vv', Math.round(vv.height) + 'px');
+  /* iOS 虚拟键盘：visualViewport 不仅 resize（高度变小），还会 scroll（offsetTop 平移把顶栏顶飞）。
+     两个事件都听 + rAF 节流，精确同步 top/left/width/height，并切 .is-kb-open（顶栏收紧、输入坞贴紧键盘上沿）。 */
+  let vvRaf = 0, kbWasOpen = false;
+  function applyViewportSync(){
+    vvRaf = 0;
+    if (!state.drawerOpen) return;
+    const fs = el.drawer, vv = window.visualViewport;
+    if (!vv) { fs.style.top = '0px'; fs.style.left = '0px'; fs.style.right = 'auto'; fs.style.bottom = 'auto'; fs.style.width = '100%'; fs.style.height = '100dvh'; fs.classList.remove('is-kb-open'); kbWasOpen = false; return; }
+    const kbOpen = (window.innerHeight - vv.height) > 100;
+    fs.style.top = Math.max(0, Math.round(vv.offsetTop)) + 'px';
+    fs.style.left = Math.max(0, Math.round(vv.offsetLeft)) + 'px';
+    fs.style.right = 'auto';
+    fs.style.bottom = 'auto';
+    fs.style.width = Math.round(vv.width) + 'px';
+    fs.style.height = Math.round(vv.height) + 'px';
+    fs.classList.toggle('is-kb-open', kbOpen);
+    const wasOpen = kbWasOpen;
+    kbWasOpen = kbOpen;
+    if (kbOpen !== wasOpen) autoResize();
+    /* 键盘动画期间每帧高度都在变（一帧可能缩 100px 以上），只要 kbOpen 就贴底，保证最新一轮回答不被键盘顶掉；
+       键盘落定后不再有 visualViewport 事件，用户可正常上滑阅读。 */
+    if (kbOpen) snapMessagesToBottom();
+  }
+  function scheduleViewportSync(){
+    if (!state.drawerOpen || vvRaf) return;
+    vvRaf = requestAnimationFrame(applyViewportSync);
+  }
+  function clearViewportSync(){
+    if (vvRaf) { cancelAnimationFrame(vvRaf); vvRaf = 0; }
+    kbWasOpen = false;
+    const fs = el.drawer;
+    fs.style.top = ''; fs.style.left = ''; fs.style.right = ''; fs.style.bottom = '';
+    fs.style.width = ''; fs.style.height = '';
+    fs.classList.remove('is-kb-open');
   }
   if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', () => { if (state.drawerOpen) syncViewportVar(); });
+    window.visualViewport.addEventListener('resize', scheduleViewportSync);
+    window.visualViewport.addEventListener('scroll', scheduleViewportSync);
   }
+  window.addEventListener('resize', scheduleViewportSync);
+  window.addEventListener('orientationchange', scheduleViewportSync);
   function isFinePointer(){ try { return window.matchMedia('(pointer: fine)').matches; } catch (e) { return true; } }
 
   function openDrawer(){
     closeHistory(true);
     lockScroll();
     state.drawerOpen = true;
-    syncViewportVar();
+    applyViewportSync();
     el.drawer.classList.add('is-open');
     el.drawer.setAttribute('aria-hidden', 'false');
     if (isFinePointer()) setTimeout(() => { try { el.qInput.focus({preventScroll: true}); } catch(e){} }, 380);
@@ -7971,6 +8028,7 @@ __MODULE_TEMPLATES__
     el.drawer.classList.remove('is-open');
     el.drawer.setAttribute('aria-hidden', 'true');
     try { el.qInput.blur(); } catch (e) {}
+    clearViewportSync();
     unlockScroll();
     /* 返回主界面：若底层不在首页（理论上入口只在首页大盾），顺手回到首页 */
     const view = document.documentElement.getAttribute('data-view');
@@ -8172,6 +8230,18 @@ __MODULE_TEMPLATES__
   }
   function removeTyping(){ const t = document.getElementById('typingRow'); if (t) t.remove(); }
   function scrollToBottom(){ requestAnimationFrame(() => { el.messages.scrollTop = el.messages.scrollHeight; }); }
+  /* 键盘弹起/聚焦/输入时只滚内部消息区（绝不用 input.scrollIntoView()，会诱发 iOS 把整页顶上去透底） */
+  function snapMessagesToBottom(){
+    const m = el.messages; if (!m) return;
+    const prev = m.style.scrollBehavior;
+    m.style.scrollBehavior = 'auto';
+    m.scrollTop = m.scrollHeight;
+    m.style.scrollBehavior = prev;
+  }
+  function isMessagesNearBottom(){
+    const m = el.messages; if (!m) return true;
+    return (m.scrollHeight - m.scrollTop - m.clientHeight) < 120;
+  }
 
   function renderEmptyState(){
     el.messages.innerHTML = `<div class="rq-empty-state" id="rqEmptyState">
@@ -8239,9 +8309,35 @@ __MODULE_TEMPLATES__
   el.qInput.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); askQuestion(el.qInput.value); }
   });
-  function autoResize(){ el.qInput.style.height = 'auto'; el.qInput.style.height = Math.min(el.qInput.scrollHeight, 132) + 'px'; }
+  /* 自动增高按 CSS 的 min/max-height 现算：键盘弹起态 max-height:88px（约 3 行），普通态 120/132px */
+  function autoResize(){
+    const q = el.qInput;
+    q.style.height = 'auto';
+    const cs = getComputedStyle(q);
+    const maxH = parseFloat(cs.maxHeight);
+    const minH = parseFloat(cs.minHeight) || 0;
+    const next = Math.min(q.scrollHeight, isFinite(maxH) ? maxH : 132);
+    q.style.height = Math.max(minH, next) + 'px';
+  }
   function updateCount(){ el.charCount.textContent = `${el.qInput.value.length} / 1000`; }
-  el.qInput.addEventListener('input', () => { autoResize(); updateCount(); });
+  el.qInput.addEventListener('input', () => {
+    autoResize(); updateCount();
+    if (isMessagesNearBottom()) snapMessagesToBottom();
+  });
+  /* 聚焦时 iOS 会自动平移 layout viewport：立刻归零 + 把消息区滚到底（最新一轮回答与输入坞都保持可见）；
+     iOS 的聚焦滚动发生在 focus 之后一两帧到 300ms 内，所以 60/320ms 各再校正一次。 */
+  el.qInput.addEventListener('focus', () => {
+    if (!state.drawerOpen) return;
+    snapMessagesToBottom();
+    jumpScroll(0);
+    scheduleViewportSync();
+    [60, 320].forEach((ms) => setTimeout(() => {
+      if (!state.drawerOpen || document.activeElement !== el.qInput) return;
+      jumpScroll(0);
+      snapMessagesToBottom();
+      scheduleViewportSync();
+    }, ms));
+  });
 
 
 
