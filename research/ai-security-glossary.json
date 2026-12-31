@@ -2,9 +2,9 @@
  "meta": {
   "title": "行业术语",
   "subtitle": "大白话速查",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "note": "词条随每天的新闻增量更新，每条都能点开原文核对定义。看不懂某个词时，在行业动态里直接搜它，这个栏目会自动展开。",
-  "count": 157
+  "count": 162
  },
  "categories": [
   {
@@ -1608,6 +1608,56 @@
    "plain": "黑产行话：不打银行核心，而是摸进企业 OA、ERP 或银企直联前置机，篡改付款指令，借企业自己的数字证书和自动化通道把钱转走。",
    "use": "12 月 29 日 360 在银企直联 AI 攻击溯源里用它：攻击者平台内置 22 万余条漏洞记录，100 多个任务盯 700 多个企业域名，有的从侦察到验证出款通道只用约 12 小时。给企业排查就抓三点：公网暴露、证书/U 盾管理、自动放行改人工复核。",
    "src": "https://www.news.cn/tech/20261229/a4777b2350094132a22c453f7d0e0217/c.html"
+  },
+  {
+   "id": "aiam",
+   "term": "AIAM（AI 智能体身份管理）",
+   "en": "AI Agent Identity Management (AIAM)",
+   "cat": "identity",
+   "hot": true,
+   "plain": "把企业里每个 AI 智能体当成一名「数字员工」来发身份、定权限、留审计：谁授权的、任务是什么、这次能碰哪些系统、做完怎么收回，都要说得清、查得到。",
+   "use": "12 月 30 日深圳竹云科技把数亿元 D 轮资金投到 AI 智能体治理（AIAM），规划里有智能体身份连接器、意图确认、跨主体委托授权、任务级动态管控和级联撤销。给政企客户讲智能体安全，「给智能体单独身份 + 按任务发权 + 留证据链」最容易对上原有的 IAM 预算科目。",
+   "src": "https://news.pedaily.cn/202612/573860.shtml"
+  },
+  {
+   "id": "hvnc",
+   "term": "HVNC（隐藏远程浏览器会话）",
+   "en": "Hidden Virtual Network Computing (HVNC)",
+   "cat": "attack",
+   "hot": true,
+   "plain": "把受害者的浏览器配置和 cookie 整个克隆一份，在后台悄悄起一个带远程调试的浏览器，攻击者看截图、点鼠标、用你已登录的账号操作——但你屏幕上什么都不会弹出来。",
+   "use": "12 月 29 日 Jamf 曝光的 macOS 木马 RPG Stealer 就带 hvnc_start：偷完 Claude Code、Codex、Gemini 等 AI 编程工具凭据后，再用这种「隐身浏览器」继续用受害者的登录态。蓝队要盯浏览器远程调试端口、异常 profile 克隆和 DevTools 协议连接；个人用户记住别乱粘终端命令、别给来路不明的 App 完全磁盘访问权。",
+   "src": "https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/"
+  },
+  {
+   "id": "symlink-escape",
+   "term": "符号链接逃逸（软链接把工具带出允许目录）",
+   "en": "Symlink Path Traversal / Symbolic Link Escape",
+   "cat": "attack",
+   "hot": true,
+   "plain": "工具只准在指定文件夹里读写，但文件夹里一个指向外面的软链接（Git 仓库会原样还原软链接）能让它读出 ~/.ssh 私钥、改写 ~/.zshrc、写入 ~/.ssh/authorized_keys——检查只看了链接所在目录，没看链接真正指向哪。",
+   "use": "12 月 30 日 StepSecurity 在字节 UI-TARS 文件系统 MCP 服务器 1.2.30（刚补上 CVSS 10.0 那个洞的版本）上复现：全部 72 个 npm 版本都中，切到 stdio 也躲不掉。给客户做智能体工具链体检时，把「MCP 文件系统服务器版本、允许目录、是否跟随软链接」列成检查项；也别用 AI 工具直接打开来路不明的克隆仓库。",
+   "src": "https://www.stepsecurity.io/blog/bytedance-ui-tars-cve-2026-81735-filesystem-server-escape"
+  },
+  {
+   "id": "best-of-n-jailbreak",
+   "term": "Best-of-N 越狱（同一问题换着说法问几百遍）",
+   "en": "Best-of-N Jailbreaking (BoN)",
+   "cat": "aisec",
+   "hot": true,
+   "plain": "拿同一个有害请求做几百个细微变体（换大小写、插随机字符、改语序）分别发给模型，只要有一个变体绕过护栏就算成功——单看每条都像正常请求，只有把多次请求放在一起才看得出模式。",
+   "use": "Anthropic 把 30 天数据保留扩到 Claude Opus 5.6、连签了零数据保留（ZDR）的企业客户也要留，给的理由之一就是防 Best-of-N 越狱和跨请求的国家级间谍行为。做护栏和审计的要按会话、跨请求做关联检测，只做单条内容过滤挡不住；企业采购模型服务时要问清「为防这个会留多少数据、留多久」。",
+   "src": "https://privacy.claude.com/en/articles/15425996-data-retention-practices-for-covered-models"
+  },
+  {
+   "id": "efs-enterprise-frontier-safeguards",
+   "term": "企业前沿护栏（EFS：数据你自己加密存，只让机器看滥用模式）",
+   "en": "Enterprise Frontier Safeguards (EFS)",
+   "cat": "aisec",
+   "hot": false,
+   "plain": "Anthropic 给坚持「零数据保留」的大企业开的一条折中：提示词和输出由客户自己加密存放，Anthropic 的自动系统只能在上面做滥用监测，双方人员都看不到内容——这样既能用 Opus 5.6、Fable 这类「受覆盖模型」，又不等于把数据交给厂商。",
+   "use": "12 月 30 日 The Decoder / The Information 报道 Anthropic 把 30 天保留扩到 Opus 5.6 让部分企业客户不满，EFS 是官方给的豁免通道（公测，仅限符合条件的企业：内部自用，或产品终端用户不能直接给 Claude 下指令）。给金融、医疗这类客户选模型时，「能不能用 EFS 这类客户持钥方案」值得单独写进对比表。",
+   "src": "https://claude.com/changelog/claude-opus-5-6-data-retention"
   }
  ]
 }

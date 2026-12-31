@@ -3174,5 +3174,31 @@
    "https://www.prnewswire.com/news-releases/cresivus-investment-llc-invests-in-thedex-inc-a-silicon-valley-based-ai-native-security-platform-302975620.html"
   ],
   "confidence": "verified"
+ },
+ {
+  "id": "d101",
+  "date": "2026-12-30",
+  "company": "竹云科技（BambooCloud）",
+  "country": "中国",
+  "region": "广东深圳",
+  "round": "D 轮",
+  "amount": "数亿元人民币",
+  "amount_usd_m": 42,
+  "valuation": "",
+  "investors": [
+   "深圳市南山战略性新兴产业投资有限公司（深圳南山战新投）",
+   "湖南能源集团湘投私募基金管理有限公司（湘投私募基金）",
+   "长沙经开区先进制造产业基金"
+  ],
+  "one_liner": "深圳 IAM 老厂竹云科技拿数亿元 D 轮，深圳、湖南两地国资联手投：给每个 AI 智能体发独立身份、按任务动态授权、留防篡改证据链（AIAM），要跟微软 AD 抢目录服务",
+  "description": "12 月 30 日投资界（清科）报道：深圳竹云科技股份有限公司宣布完成数亿元 D 轮融资，由深圳市南山战略性新兴产业投资有限公司、湖南能源集团湘投私募基金管理有限公司及长沙经开区先进制造产业基金共同投资（三家均为国资背景）。资金用于扩大 AI 智能体治理技术优势、加速 AI 智能体身份管理（AIAM）及 BD 目录服务研发：智能体身份连接器、意图确认、可验证身份、跨主体委托授权、任务级动态管控、跨域互认与级联撤销，建覆盖任务、行为和责任的防篡改证据链，从静态权限管理转向持续信任验证；布局模型精准调用与算力成本治理，推进鸿蒙终端 OneID 智能管控中枢落地。竹云是国产 IAM（身份管理与访问控制）中间件厂商，产品覆盖人—组织—设备—应用—数据—智能体，另有零信任产品和作为微软 Active Directory 国产替代的 BD 目录服务，服务制造、能源、电力、航空、汽车、金融、政务等行业，称已交付阿尔及利亚、毛里求斯国家级政府项目及比亚迪泰国、匈牙利、巴西、印尼海外 IAM 项目。现有股东包括华为哈勃、东方富海、达晨财智、红杉中国等。Ventureburn 与 Unite.AI 报道金额约 3 亿元人民币（约 US$45M）。",
+  "team": "创始人兼 CEO 董宁；现有股东包括华为哈勃、东方富海、达晨财智、红杉中国、投控东海、特建发亚商基金等（公司未披露更多执行团队）",
+  "source_url": "https://news.pedaily.cn/202612/573860.shtml",
+  "source_urls": [
+   "https://news.pedaily.cn/202612/573860.shtml",
+   "https://news.10jqka.com.cn/20261230/c683434696.shtml",
+   "https://www.unite.ai/zh-cn/bamboocloud-raises-nearly-rmb-300m-series-d-for-ai-agent-governance/"
+  ],
+  "confidence": "verified"
  }
 ]

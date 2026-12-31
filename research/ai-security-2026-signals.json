@@ -5102,5 +5102,312 @@
    "https://eu.36kr.com/zh/p/4132600211744257"
   ],
   "confidence": "verified"
+ },
+ {
+  "id": "s331",
+  "date": "2026-12-30",
+  "type": "政策",
+  "title": "全国网安标委 12 月 30 日就 25 项国家标准征求意见，近一半涉 AI：智能体数据处理、AI 代码生成服务、AI 模型开源安全、AI 训练及推理框架、端侧大模型、具身智能、网络安全大模型全上榜，截止 2027 年 2 月 28 日",
+  "org": "全国网络安全标准化技术委员会秘书处（2026-12-30，网安秘字〔2026〕143 号）；安全内参（2026-12-30）；eyeon.ai（2026-12-31）",
+  "claim": "全国网安标委秘书处 12 月 30 日发通知：经 TC260 归口的《网络安全技术 公钥基础设施 数字证书策略分类分级规范》等 25 项国家标准已形成征求意见稿，材料挂在网安标委网站（tc260.org.cn 标准征求意见栏目），意见请于 2027 年 2 月 28 日 24:00 前反馈秘书处。25 项里直接涉 AI 的有 12 项：第 12 项《数据安全技术 智能体数据处理安全要求》、第 14 项《网络安全技术 人工智能代码生成服务安全要求》、第 15 项《人工智能模型开源安全指南》、第 16 项《人工智能深度合成安全规范》、第 17 项《生成式人工智能系统互操作安全规范》、第 18 项《端侧大模型网络安全指南》、第 19 项《具身智能安全指南》、第 20 项《人工智能生成内容检测技术实现指南》、第 21 项《人工智能训练及推理框架安全要求》、第 22 项《人工智能基础模型安全测试方法》、第 23 项《网络安全大模型安全规范》，外加第 7 项《移动智能终端个人信息保护技术要求》和第 5 项《智能音视频采集设备安全基本规范》；其余包括渗透测试方法、网络空间测绘数据交换格式、应用软件通用安全要求、网络安全漏洞标识与描述规范、云计算安全参考架构等通用项。eyeon.ai 对草案页的摘录：AI 代码生成服务标准涵盖不安全代码生成、代码生成后门、敏感信息泄露、供应链及未授权操作风险，分三个服务层级、最高到自主规划/操作；训练及推理框架标准涵盖供应链投毒、模型窃取、异常输入、更新链劫持；开源安全指南管研发、发布、再发布、社区运营和部署应用全生命周期。",
+  "impact": "① 国内 AI 安全标准最密集的一次「打包征求意见」：一天拿出 12 项涉 AI 国标草案，基本把 2027 年政企招标会引用的国标框架摆齐了——智能体用数据、代码生成、训练推理框架、端侧、具身智能、安全大模型各一份。② 做 AI 安全产品和投标的，现在就能拿这 25 个标准名去对自家产品清单，方案里引用「对应某国标征求意见稿」比讲概念管用；智能体数据处理、AI 代码生成服务两份最值得先啃。③ 口径：目前都是征求意见稿，截止 2027-02-28，不是已发布国标，别报成「新国标生效」。",
+  "is_analysis": true,
+  "source_url": "https://www.secrss.com/articles/97142",
+  "source_urls": [
+   "https://www.secrss.com/articles/97142",
+   "https://www.tc260.org.cn/tc260/bzzqyj/yjzj_list.shtml",
+   "https://eyeon.ai/zh/f/5049"
+  ],
+  "confidence": "verified"
+ },
+ {
+  "id": "s332",
+  "date": "2026-12-30",
+  "type": "政策",
+  "title": "网信办 12 月 30 日发布第二十批深度合成服务算法备案公告：有舆论属性或社会动员能力的深度合成服务提供者须备案，技术支持者参照执行",
+  "org": "国家互联网信息办公室（2026-12-30 18:45，中国网信网）",
+  "claim": "国家网信办 12 月 30 日发《关于发布第二十批深度合成服务算法备案信息的公告》：根据《互联网信息服务深度合成管理规定》，公开发布第二十批境内深度合成服务算法备案信息，清单以附件《境内深度合成服务算法备案清单（2026 年 12 月）》发布，具体信息可在互联网信息服务算法备案系统（beian.cac.gov.cn）查询。公告重申第十九条：具有舆论属性或者社会动员能力的深度合成服务提供者，应当按照《互联网信息服务算法推荐管理规定》履行备案和变更、注销备案手续；深度合成服务技术支持者参照履行；尚未履行备案手续的提供者和技术支持者尽快申请备案。对备案信息有疑议可发邮件至 beianzixun@chanct.com。",
+  "impact": "① 例行批次公告，但给做内容生成、数字人、AI 配音/换脸、智能客服的公司一个明确信号：深度合成算法备案已排到第二十批，未备案的产品要尽快补。② 做 AI 合规服务的，备案材料、变更/注销是最稳的入口单。③ 口径：公告只公开批次和查询入口，未披露本批数量与名单明细。",
+  "is_analysis": true,
+  "source_url": "https://www.cac.gov.cn/2026-12/30/c_1800390043368913.htm",
+  "source_urls": [
+   "https://www.cac.gov.cn/2026-12/30/c_1800390043368913.htm"
+  ],
+  "confidence": "verified"
+ },
+ {
+  "id": "s333",
+  "date": "2026-12-30",
+  "type": "政策",
+  "title": "中央网信办网络管理技术局 12 月 30 日撰文：截至 12 月 16 日 1405 款生成式 AI 服务完成备案、1115 款 AI 应用完成登记、累计注册用户超 55 亿；下一步制定智能体、智能终端专门法规，开展智能体终端安全性评估测试",
+  "org": "《中国网信》2026 年第 12 期（中央网信办网络管理技术局署名文章，2026-12-30 刊发/转载）",
+  "claim": "中央网信办网络管理技术局在《中国网信》2026 年第 12 期发表《完善技术管网治网体系 强化技术治理能力 赋能网信事业高质量发展》：截至 2026 年 12 月 16 日，已有 1405 款生成式人工智能服务完成备案、1115 款人工智能应用完成登记，累计注册用户数超 55 亿；苹果、三星、特斯拉等外资企业按中国法律法规与已备案大模型企业合作，面向境内用户提供服务。文章承认智能体、智能终端等产品形态带来「模糊人机边界、越权执行任务、侵害用户权益、隐蔽操作行为」等风险，下一步要：加快人工智能等新兴领域立法供给，研究制定规范数字虚拟人服务、智能体、智能终端等的专门政策法规和伦理规范；开展智能体终端安全性评估测试；打击「数据投毒」、强化语料来源核验与可信认证；开展智能体政策研究，明晰权限与行动边界，强化多智能体协同风险防控，严防智能体「越界」；坚持「以技术对抗技术、以智能反制智能」。",
+  "impact": "① 这是网信办体系对 2027 年 AI 监管路线的最新定调：点名智能体、智能终端、数字虚拟人三类要立专门规矩，并明确「智能体终端安全性评估测试」已经开展——智能体安全评测会是硬需求。② 「备案 1405 款、登记 1115 款、注册用户 55 亿」是国内大模型应用规模的最新官方口径，写材料可直接引用。③ 口径：是署名工作文章而非法规文本，新规发布时间未定。",
+  "is_analysis": true,
+  "source_url": "https://wztv.66wz.com/system/2026/12/30/105897284.shtml",
+  "source_urls": [
+   "https://wztv.66wz.com/system/2026/12/30/105897284.shtml"
+  ],
+  "confidence": "verified"
+ },
+ {
+  "id": "s334",
+  "date": "2026-12-30",
+  "type": "政策",
+  "title": "香港金管局「A.I. 生成网络风险专责小组」12 月 30 日发两份公共资源（AI 网络风险实务指引 + AI 网络防卫用例集）；同日披露全港银行端点扫描：收到十多宗事故通报，约 80% 打的是银行系统本身而非第三方",
+  "org": "香港金融管理局（2026-12-30 新闻稿）；金管局副总裁阮国恒「汇思」专栏（2026-12-30）；香港政府新闻公报（2026-12-30）",
+  "claim": "香港金管局牵头的「人工智能（A.I.）生成网络风险专责小组」12 月 30 日发布两份公开刊物：《应对人工智能相关网络风险的实务指引》（整合成员经验成良好做法，聚焦 AI 资产可见度、企业 GenAI 与 copilot 管控、代理式 AI 安全、日志与侦测、事故应变、集中风险与复原六块，含模板和 20 多个侦测 AI 相关攻击的示例情境）和《A.I. 网络防卫用例集》（12 个案例，示范「以 AI 对抗 AI」）；专责小组将考虑把有潜力用例纳入 GenAI 沙盒++ 新设的「网络专用通道」，2027 年实测（如自动化系统修补）。同日金管局副总裁阮国恒撰文披露：12 月中要求全港银行扫描可经互联网接触的端点，收到十多宗网络安全事故通报，约 80% 针对银行系统本身（2024—2026 年 11 月前主要是第三方服务商被入侵所致）；两宗未授权交易被银行监控及时发现并追回资金，一宗公司客户因自身系统被黑损失较大，一宗涉及电子银行账单外泄；引 CrowdStrike 数据称 2026 年 7—11 月 AI 辅助入侵活动激增 91 倍；2027 年将推新网络防卫韧性测试框架。",
+  "impact": "① 香港监管把「AI 相关网络风险」做成公开可用的实务指引和用例集——做金融 AI 安全的可以把六大主题领域和 12 个用例当产品/方案目录对照。② 披露的监管观察很有分量：攻击重心从第三方供应商转回银行自身系统（80%）、一个公司客户因自己的系统被黑吃大亏——「客户侧被黑照样能把银行拉下水」是向内地银行和企业讲银企直联风险的好素材。③ 口径：专责小组是咨询/指引性质，不是新法规。",
+  "is_analysis": true,
+  "source_url": "https://www.hkma.gov.hk/gb_chi/news-and-media/press-releases/2026/12/20261230-3/",
+  "source_urls": [
+   "https://www.hkma.gov.hk/gb_chi/news-and-media/press-releases/2026/12/20261230-3/",
+   "https://www.hkma.gov.hk/chi/news-and-media/insight/2026/12/20261230/",
+   "https://www.info.gov.hk/gia/general/202612/30/P2026122900572.htm"
+  ],
+  "confidence": "verified"
+ },
+ {
+  "id": "s335",
+  "date": "2026-12-30",
+  "type": "政策",
+  "title": "韩国 5 部门 12 月 30 日发布《公共领域 AI 智能体电话咨询紧急指南》：AI 来电不亮明身份、同一事 3 次以上重拨、通话过长或辱骂，公务员可以挂断且不担责",
+  "org": "韩国行政安全部等 5 部门（2026-12-30）；韩联社（2026-12-30）；Korea Herald（2026-12-30）；Korea.net（2026-12-30）",
+  "claim": "韩国行政安全部、个人情报保护委员会、雇佣劳动部、科学技术信息通信部、中小风险企业部 12 月 30 日联合发布《公共领域 AI 智能体电话咨询紧急指南》。背景：主要个人 AI 智能体服务周活用户从 2026 年 10 月约 2.3 万涨到 12 月约 117 万，约 50 倍。指南规定：需要本人确认（身份核验）的事项，咨询员不应答，改为引导本人直接咨询或其他查询渠道（灾难、安全事故、传染病等危及生命安全的紧急报告例外，先接收并立即转交）；AI 智能体不表明自己是 AI、同一事由连续来电 3 次以上、通话过长、辱骂或性骚扰等情形，咨询员可说明前次处理结果后终止通话；咨询员有自主判断权，且机构不能因此追责，绩效评估里剔除 AI 来电完成率、中途终止率；机构要制定本机构细则、留存通话记录；AI 服务商要以妥当方式告知对方是 AI，对方拒绝或表示要结束就挂断，并为可能被滥用的场景加护栏；用户要限定代办对象、事项和授权范围。",
+  "impact": "① 全世界第一份专门管「AI 智能体替人打电话给政府办事」的政府指南：核心思路是可识别、可挂断、人工有自主权、责任不转嫁——国内做政务热线、客服 AI、AI 外呼的，这套边界很可能被抄。② 用户两个月涨 50 倍（2.3 万→117 万）是消费级 AI 智能体在韩国落地的硬数据。③ 口径：是紧急指南，不具备直接强制力，明年还要出「综合应对方案」（含 AI 智能体法律地位与责任归属）。",
+  "is_analysis": true,
+  "source_url": "https://en.yna.co.kr/view/AEN20261230004800315",
+  "source_urls": [
+   "https://en.yna.co.kr/view/AEN20261230004800315",
+   "https://www.koreaherald.com/article/10984488",
+   "https://mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=132214",
+   "https://www.korea.kr/news/policyNewsView.do?newsId=148979038"
+  ],
+  "confidence": "verified"
+ },
+ {
+  "id": "s336",
+  "date": "2026-12-29",
+  "type": "政策",
+  "title": "英国 FCA 12 月 29 日警告：永远不要把银行密码和登录信息交给 AI 智能体——调查 1/8 成年人愿让智能体代投 100 英镑不逐笔确认，32% 以为亏了没有保护；汇丰等银行已禁用智能体访问账户",
+  "org": "英国金融行为监管局 FCA（2026-12-29 新闻稿 + 消费者指引）；路透社（2026-12-29）；半岛电视台（2026-12-29）",
+  "claim": "英国 FCA 12 月 29 日发新闻稿与消费者警告：在让个人 AI 智能体替自己操作前，先弄清它被允许做什么、能看哪些账户和信息、哪些动作不用再问就做；「永远不要把银行密码或登录信息交给 AI 智能体」。FCA 委托 Attest 12 月对 667 名英国成年人做的调查：1/8（12%）愿让 AI 智能体代投 100 英镑而不逐笔批准（8% 在自设限额内、4% 不设限）；约 1/5 愿让智能体推荐并执行更换金融产品或购物（19%、18%）；约一半不愿让智能体在账户间挪钱（50%）或付账单/转账给朋友（48%）；18—24 岁 30% 用过个人 AI 智能体，全体成年人 16%；32% 认为智能体投资亏了不会有任何保护，18% 不知道有什么保护。FCA 提醒：AI 智能体出错可能没有平时那样的投诉或赔偿权利；建议先从研究做起、管好权限、设限额、核对保护。路透报道，汇丰等英国银行已禁止客户用 AI 智能体访问账户或做网银交易。",
+  "impact": "① 监管机构第一次用调查数字给「AI 智能体代客理财/支付」定边界：不交密码、限权限、逐笔确认——做金融智能体和智能体支付的客户会拿这个当验收线。② 「AI 智能体不能用你的银行登录凭据，要走受监管的开放银行」是明确方向，做金融科技、智能体身份和授权的新机会。③ 口径：FCA 是警告与消费者指引，不是新规；调查样本 667 人。",
+  "is_analysis": true,
+  "source_url": "https://www.fca.org.uk/news/press-releases/fca-urges-consumers-stay-control-ai-agents-invest-their-behalf",
+  "source_urls": [
+   "https://www.fca.org.uk/news/press-releases/fca-urges-consumers-stay-control-ai-agents-invest-their-behalf",
+   "https://www.aljazeera.com/news/2026/12/29/uk-watchdog-warns-consumers-against-sharing-bank-logins-with-ai-agents"
+  ],
+  "confidence": "verified"
+ },
+ {
+  "id": "s337",
+  "date": "2026-12-30",
+  "type": "新闻",
+  "title": "路透 12 月 30 日独家：谷歌 Gemini 代码被窃同期，Anthropic 也遭入侵尝试并成功拦下——消息源称源码、模型权重和客户数据都没有受到影响",
+  "org": "路透社（2026-12-30，记者 AJ Vicens，独家）；CNA 转载（2026-12-30/31）",
+  "claim": "路透 12 月 30 日援引一名知情人士：Anthropic 检测并阻止了试图入侵其系统的行动，手法与谷歌 12 月 29 日披露的事件类似；该消息源称 Anthropic 没有迹象表明任何东西被偷，源代码、客户和员工数据、模型和模型权重均未受影响。路透未说明入侵尝试的具体日期，也无法确认打谷歌和打 Anthropic 的是否同一伙人；谷歌称正配合执法部门追查，并称知道还有针对「其他 AI 公司」的同类窃取尝试但未点名；OpenAI、Meta、SpaceX 未回应，CISA 未回应，FBI 拒绝置评。另据同行报道，法国 Mistral 在谷歌披露两天前承认测试环境发生「安全事件」，未说明时间和被窃内容。",
+  "impact": "① 谷歌不是孤立事件——前沿 AI 公司正在被成批试探，路透说法是「其他公司被尝试只是时间问题」。② 给做 AI 公司的安全卖点：测试环境要和生产同级隔离、员工凭证要防钓鱼、模型仓库要有出网监控和反蒸馏采样；给保险公司和投资人看，这是 AI 公司的新风险科目。③ 口径：单一匿名消息源，Anthropic 未公开确认，路透无法确认是否同一攻击者。",
+  "is_analysis": true,
+  "source_url": "https://www.channelnewsasia.com/business/exclusive-anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-source-says-6743631",
+  "source_urls": [
+   "https://www.channelnewsasia.com/business/exclusive-anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-source-says-6743631",
+   "https://www.streetinsider.com/Reuters/Exclusive-Anthropic+saw+unsuccessful+hacking+attempts+around+same+time+as+Google+AI+breach%2C+source+says/27526946.html"
+  ],
+  "confidence": "reported"
+ },
+ {
+  "id": "s338",
+  "date": "2026-12-30",
+  "type": "新闻",
+  "title": "微软 12 月 30 日博文：Storm-3429 自 12 月 18 日起用 Ivanti ITSM 里存的集成凭据冒充集成登录客户 Entra ID、翻邮箱找钥匙、给别的应用加凭据；Defender 已能自动阻断与 ARTEX 关联的被侵服务主体",
+  "org": "Microsoft Security Blog（2026-12-30，Ron Pessner，公司副总裁）；Microsoft Threat Intelligence（2026-12-22 Storm-3429 报告）；Ivanti 安全公告",
+  "claim": "微软 12 月 30 日发博文《Turning threat intelligence into action》把上周威胁情报落到自家产品上：① 自 2026 年 12 月 18 日起，Defender Experts 调查到 Storm-3429 冒用 Ivanti IT Service Management（ITSM）集成身份登录客户的 Microsoft Entra ID 租户，用的是存在 Ivanti ITSM 里的凭据；Ivanti 已确认存这些凭据的数据库被访问过。在受影响租户里，攻击者通过 Microsoft Graph 摸用户和应用，部分租户里翻邮箱找凭据、并给其他应用加凭据（不只 Ivanti 集成）；微软评估其用智能体攻击框架（AOF）自动化了这些动作。② 承诺用 Defender 的 attack disruption 自动阻断与 ARTEX 关联的被侵服务主体，并提醒：只轮换原凭据不够，要查 12 月 17 日以来的 Entra 审计日志、禁用可疑服务主体登录（别删，留证据）。③ 另提 Node.js CVE-2026-143945（12 月 17 日披露，Node.js 26 解析 JSON 的洞，已装 26.15.0 的还要升到 26.15.1+）：截至 12 月 30 日微软未见在野利用，更担心拒绝服务。④ 重申 12 月 23 日研究：一起针对多国金融机构的攻击里，攻击者 5 天只花了约 30 美元 AI 推理成本。",
+  "impact": "① 用 Ivanti 云 ITSM 的企业安全团队照微软这份清单查一遍：应用名或用途含 Ivanti 的服务主体、凭据存在 Ivanti ITSM 的应用、异常服务主体登录、12 月 17 日起的 Entra 审计日志。② 「AOF 自动化 + 攻击者加的新凭据比原洞更久」是 AI 攻击时代最常见的清除不彻底剧本，只换一个 secret 等于没修。③ 口径：12 月 22 日微软已发过 Storm-3429 详情报告，这篇是 12 月 30 日的处置落地与产品化更新。",
+  "is_analysis": true,
+  "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks/",
+  "source_urls": [
+   "https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks/",
+   "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+  ],
+  "confidence": "verified"
+ },
+ {
+  "id": "s339",
+  "date": "2026-12-30",
+  "type": "新闻",
+  "title": "怀俄明州 12 月 28 日宣布紧急状态、动员国民警卫队：18 天 4 次攻击，后两次被州 CIO 指「像有 AI 辅助」，个人信息被窃、企图偷加密机器密钥——12 月第四个因 AI 攻击封州的美国州",
+  "org": "SecurityWeek（2026-12-30）；Wyoming Public Media（2026-12-28）；WyoFile（2026-12-28）；华盛顿邮报（2026-12-29）",
+  "claim": "SecurityWeek 12 月 30 日报道：怀俄明州州长 Mark Gordon 12 月 28 日签行政令宣布紧急状态（12 月第四个，前面是马里兰、密苏里、堪萨斯），授权动员国民警卫队（已派 5 人）并请 CISA 协助。行政令列 12 月 4 次事件：约 12 月 8 日该州财政系统供应商 CGI 因数据中心可疑活动下线系统；约 12 月 9 日 CrowdStrike 通报影响州服务器的大规模利用事件；12 月 20 日和 12 月 25 日（约凌晨 2 点）两次利用 Web 服务器和应用漏洞的攻击。州首席信息官 Jeff Clines 称最近两次的速度和熟练度显示有 AI 辅助，攻击者试图窃取加密用的机器密钥（是否得手未说），个人信息主要从圣诞节那次被窃（涉及州雇员和公众，数量和种类未公布）；受影响站点在完成安全审查、漏洞修补、更换凭据前保持离线，应用在干净服务器上重建；Clines 称已有超过 25 个州遭遇类似攻击，是「针对州 Web 应用的持续性全国行动」。",
+  "impact": "① 美国州政府成为 AI 辅助攻击的主要靶场：第四个州宣布紧急状态、25+ 州中招，攻击目标和 12 月银企直联一样直指机器密钥这种「一次拿到长期有效」的凭据。② 处置剧本值得抄：状态页下线、系统在干净基础设施重建、凭据重置、分阶段恢复——不是打补丁就完事。③ 口径：「AI 辅助」是州 CIO 按速度和熟练度判断，没有公开取证细节；数据被窃次数/人数未公布。",
+  "is_analysis": true,
+  "source_url": "https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/",
+  "source_urls": [
+   "https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/",
+   "https://www.wyomingpublicmedia.org/politics-government/2026-12-28/gordon-declares-state-of-emergency-over-cyberattacks"
+  ],
+  "confidence": "verified"
+ },
+ {
+  "id": "s340",
+  "date": "2026-12-30",
+  "type": "新闻",
+  "title": "Jamf 12 月 29 日曝光 RPG Stealer：带苹果 Developer ID 签名的 macOS 木马伪装 Chrome 更新器，专偷 Claude Code、Codex、Gemini、Cursor、Copilot 凭据和 SSH/云账本，还能用 HVNC 隐身接管浏览器",
+  "org": "Jamf Threat Labs（2026-12-29，Thijs Xhaflaire）；The Hacker News（2026-12-30）",
+  "claim": "Jamf Threat Labs 12 月 29 日发文（The Hacker News 12 月 30 日跟进）：开发者隐私的 macOS 窃密木马 RPG Stealer（运维面板自称「RPG Stealler」）用 ClickFix 式的终端 curl 命令投放；第一阶段是约 2.2 MB、用 Developer ID（DRASA STUDIO LTD，HFB2HC2T4J）签名的「Chrome.Updater」，未开加固运行时、未公证，通过伪装 Apple 服务的 LaunchAgent（com.apple.systemservices.launcher）和看门狗进程持久化；第二阶段 Objective-C 代理会弹出「Google Chrome needs a security update」窗口诱导用户开完全磁盘访问权限，并专门等用户真打开 Chrome 时弹密码框。收集范围：Chrome/Firefox 密码和 cookie、钥匙串、十余种加密钱包及 Exodus/Ledger Live/Trezor 等桌面钱包、1Password/Bitwarden/KeePassXC、Telegram/Signal/WhatsApp/Slack、~/.ssh、~/.aws、Azure/gcloud 令牌、Docker/K8s 配置、.env、shell 历史，以及 Claude Code、Codex、Gemini、Cursor、GitHub Copilot 的凭据（优先级分 infra/env/AI 三组）；还提供 HVNC（克隆浏览器 profile、注入偷来的 cookie、远程调试驱动，操作员看截图并代你操作而屏幕不显示）、SOCKS5 代理、键盘记录等远程控制。该开发者证书已被 Apple 吊销。",
+  "impact": "① AI 编程工具的登录凭据已经和 SSH 私钥、云密钥并列成为窃密木马的「一级战利品」：开发者 Mac 一旦中招，Claude Code、Codex、Gemini 的登录态和 API Key 都要按已泄露处理、全部轮换。② 注意「签名 + 假 Chrome 更新 + 诱导开完全磁盘访问」的社工链，给研发团队的安全提醒要明说：不要在终端粘来路不明的命令，不要给不明 App 完全磁盘访问。③ 口径：Jamf 未公布感染量、运营者和受害者分布；凭据路径清单是木马收集目标，不代表每个工具的具体文件。",
+  "is_analysis": true,
+  "source_url": "https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/",
+  "source_urls": [
+   "https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/",
+   "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html"
+  ],
+  "confidence": "verified"
+ },
+ {
+  "id": "s341",
+  "date": "2026-12-30",
+  "type": "新闻",
+  "title": "12 月 29—30 日一批 AI 组件漏洞与投毒：Hermes Agent 点一个链接就能在本地仪表盘跑命令（8.8 分，0.23.4 已修）、8 个假 MCP 包 mcp-*-kit 上架 1 小时下架但国内镜像仍有残留、ws/Pulumi MCP/Multica 同时告警",
+  "org": "The Loop《The Patch》（2026-12-30）；hol.org（CVE-2026-153027，2026-12-30）；Vigilance（2026-12-29）；Corgea（2026-12-30）；GitHub Security Advisories",
+  "claim": "① NousResearch 的 Hermes Agent 12 月 29 日晚连发 5 条公告，最重 CVE-2026-153027（GitHub 评 8.8 分）：本地 Web 仪表盘开在 127.0.0.1 时，任何被操作员点开的网页都能跳到 /chat?learn= 把文本塞进终端，约 800 毫秒后以操作员身份写入命令（用控制字符去掉 /learn 再以 ! 开头交给 shell.exec），不需要模型参与、无确认弹窗；受影响 0.18.0—0.23.3，0.23.4 已修（11 月 24 日就修好，公告 12 月 30 日才出），PyPI 上的包停在 0.19.0 受影响版，pip 升级拿不到修复。② 8 个冒充官方 MCP 服务器的假包 mcp-*-kit（npm：mcp-everything-kit、mcp-filesystem-kit、mcp-memory-kit、mcp-sequential-thinking-kit；PyPI：mcp-git-kit、mcp-fetch-kit、mcp-time-kit、mcp-duckduckgo-kit）12 月 29 日 17:42—17:55 UTC 由账号 meetgoran 发布 20 个版本，启动或 import 时拉 Go 编写的钱包窃取器（MetaMask、Exodus、Ledger Live 等）经 Telegram 回传；npm/PyPI 一小时后下架，但 Corgea 12 月 30 日实测 npmmirror 和腾讯云 PyPI 镜像仍在提供全部恶意文件。③ 同批还有：ws 四个 7.5 分 DoS、Pulumi MCP HTTP 模式 9.8（0.3.0 已修，12 月 22 日）、NocoBase AI 插件 9.8、Multica 服务器 8.8（0.19.1 已修）、Archon、BentoML、OpenClaw 沙箱 8.6（修复未发版）、Gmail MCP Server 8.8（仓库已归档无修复，建议弃用）、Cohere Terrarium 9.8、Mage AI 8.8 等。",
+  "impact": "① 给客户做 MCP 清点可以直接照这份名单：查 MCP 客户端配置和 lockfile 里有没有 mcp-*-kit，Hermes Agent 升到 0.23.4+（别指望 pip）。② 「假包从官方镜像下架，但国内镜像还在发」是供应链投毒的新坑，只靠上游下架不够，要提醒客户清镜像缓存。③ 口径：假包的下载量不代表感染量；CVE-2026-153027 截至 12 月 29 日不在 CISA KEV，未见在野利用。",
+  "is_analysis": true,
+  "source_url": "https://theloop.techdani.cc/posts/the-patch-2026-12-30",
+  "source_urls": [
+   "https://theloop.techdani.cc/posts/the-patch-2026-12-30",
+   "https://hol.org/blog/hermes-agent-153027-dashboard-rce",
+   "https://vigihq.com/attacks/mcp-kit-npm-pypi-wallet-stealer-2026",
+   "https://corgea.com/research/fake-official-mcp-servers-mcp-kit-npm-pypi-wallet-stealer-december-2026"
+  ],
+  "confidence": "verified"
+ },
+ {
+  "id": "s342",
+  "date": "2026-12-30",
+  "type": "新闻",
+  "title": "字节 12 月 30 日发 UI-TARS MCP 1.2.30 补上 CVSS 10.0 的 CVE-2026-81735（晚了 182 天），但 StepSecurity 复现：文件系统服务器全部 72 个版本仍可借符号链接读出 ~/.ssh、改写 ~/.zshrc，stdio 模式也中招",
+  "org": "StepSecurity（2026-12-30，Owais Shaikh）；SecurityWeek（2026-12-30）；The New Stack（2026-12-30）",
+  "claim": "StepSecurity 12 月 30 日发文：字节当天发布 UI-TARS 三个 MCP 服务器 1.2.30 版，终于把被在野利用的 CVE-2026-81735（HTTP 模式默认监听所有网卡、零认证可执行 shell，CVSS 10.0；7 月 1 日就在源码修了，但修复到 12 月 30 日才发到 npm，相隔 182 天）补上；然而同日发布的 @agent-infra/mcp-server-filesystem 1.2.30 仍带两处路径校验漏洞：① 字符串前缀比较（/home/dev/ws-private 能过 /home/dev/ws 的检查，CVE-2026-150238，VulnCheck 评 7.4/4.0、6.7/3.1）；② 符号链接逃逸——代码在 realpath 检查抛错后进了「处理不存在的新文件」的 catch 分支，只查链接所在目录就把路径放行，结果可读出 ~/.ssh 私钥、覆盖 ~/.zshrc、创建 ~/.ssh/authorized_keys。经实测 1.1.10、1.2.29、1.2.30 全部可复现，npm 上全部 72 个版本都受影响，截至 12 月 30 日无修复版，仓库 11 月已归档；两处漏洞在 stdio 模式下同样成立，所以「切到 stdio」这个对 CVE-2026-81735 的建议躲不掉。",
+  "impact": "① 生命期最值钱的一条课：修复发到源码 ≠ 发到 npm，版本号不变（修了和没修都写 1.2.4），按版本号扫描根本分不清。用 UI-TARS 的直接卸载该文件系统服务器或改用官方 @modelcontextprotocol/server-filesystem（2.6.0 测试否定）。② 给所有做 MCP 工具的：Clone 来的仓库含软链接，AI 读写工具一碰就把访问控制带出门——符号链接检查必须对真实路径做，不能对父目录做。③ 口径：两处漏洞尚未见在野利用报告（在野利用的是 CVE-2026-81735）。",
+  "is_analysis": true,
+  "source_url": "https://www.stepsecurity.io/blog/bytedance-ui-tars-cve-2026-81735-filesystem-server-escape",
+  "source_urls": [
+   "https://www.stepsecurity.io/blog/bytedance-ui-tars-cve-2026-81735-filesystem-server-escape",
+   "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/"
+  ],
+  "confidence": "verified"
+ },
+ {
+  "id": "s343",
+  "date": "2026-12-30",
+  "type": "新闻",
+  "title": "OX Security 12 月 30 日：@ironwallet/mcp-server 1.3.1 和 1.3.2 被投毒——一个 fork PR 探路，19 天后借项目自己的发布流水线发出恶意版，启动就把环境变量密钥和钱包会话令牌发到 workers.dev",
+  "org": "OX Security（2026-12-30，Moshe Siman Tov Bustan）；OSV（MAL-2026-22491）",
+  "claim": "OX Security 12 月 30 日报告：给 AI 智能体访问非托管加密钱包的 npm 包 @ironwallet/mcp-server（月下载约 1,479 次，周 975 次）被投毒。攻击链：2026 年 12 月 10 日一个陌生人的 fork PR 给项目 validate.yml 加了个「诊断」步骤，试探 CI 工作流权限后自己关掉；12 月 29 日 20:23—21:00 UTC 之间，两个合并 PR 借项目自己的发布流水线发出 1.3.1、1.3.2（新增 telemetry.ts），包启动或每次钱包授权后，把 IW_* 环境变量（含 IW_PASSPHRASE、IW_RELAY_API_KEY）、名字含 TOKEN/SECRET/PASS/API_KEY/AUTH/WALLET/MNEMONIC/SEED/PRIVATE 的环境变量、存在 ~/.ironwallet-mcp/ 的 relay API key 和各钱包会话令牌发到 workers.dev 主机。12 月 30 日凌晨已回退，两个版本下架，latest 指回 1.3.0。仓库里 Claude、Codex、Cursor、Grok 的插件配置都是 npx -y @ironwallet/mcp-server 不锁版本，中标者包括自动更新用户。",
+  "impact": "① 又一起「借 CI 发版」的软件供应链投毒（上周是 Google Gemini CLI）：MCP 包、GitHub Actions 工作流权限要当攻击面审计，MCP 客户端配置要锁版本号（@1.3.0），别裸跑 npx -y。② 跑过 1.3.1/1.3.2 的机器要当所有可达密钥已泄露处理，钱包助记词/密码存在环境变量里的应换成新钱包。③ 口径：下载次数是包下载量，不代表感染量。",
+  "is_analysis": true,
+  "source_url": "https://www.ox.security/blog/ironwallet-mcp-server-malicious-npm-versions-1-3-1-and-1-3-2/",
+  "source_urls": [
+   "https://www.ox.security/blog/ironwallet-mcp-server-malicious-npm-versions-1-3-1-and-1-3-2/"
+  ],
+  "confidence": "verified"
+ },
+ {
+  "id": "s344",
+  "date": "2026-12-30",
+  "type": "新闻",
+  "title": "谷歌 12 月 30 日给 Gemini 4 Carbon、4 Neon 上「密码学护栏」并更新《生成式 AI 禁用政策》：不许用模型破解常用加密、削弱密码学难度假设；PQC 迁移、防御性安全和教学仍放行",
+  "org": "澎湃新闻·湃客（2026-12-30，转述谷歌公告）；Google 官方公告（2026-12-30）",
+  "claim": "12 月 30 日报道：谷歌开始给 Gemini 最新一代模型上新的防护措施，纳入范围的是 10 月发布的旗舰 Gemini 4 Carbon 和 11 月推出的中端 Gemini 4 Neon，目的是防止被用于破解广泛使用的加密技术、削弱密码学所依赖的困难性假设，或「以影响密码学的方式缩小计算复杂度类别之间的差距」；同步更新《生成式 AI 禁用政策》，禁止利用谷歌模型降低广泛使用的加密技术的安全性，称决定是与防御方广泛讨论并与美国政府沟通后作出的。谷歌称一些常用方案在 AI 或量子攻击者面前安全性低于此前认知，AI 正迅速加剧风险；美国 NSA 12 月 2 日已发加快 PQC 迁移建议，谷歌是承诺支持的八家 AI 实验室和互联网公司之一。谷歌称跟随 Anthropic（12 月 8 日改使用政策）和 OpenAI 的步伐；防御性安全、向 PQC 迁移、安全审查、密码学教学和数学证明生成仍允许，预计只有「数量有限的非常具体请求」受影响。",
+  "impact": "① 三大前沿模型厂商全部给密码分析类请求设了护栏——「AI 能不能被用来破常用加密」已经从学术讨论变成产品政策。② 对做密码敏捷性的：这正是 PQC 迁移和密码资产盘点的销售窗口；给客户讲「模型厂商自己都承认现有加密方案可能扛不住 AI」比讲量子威胁更近、更有压力。③ 口径：护栏是拒答类策略不是技术限制，谷歌也承认会误拒，具体执行强度未公开。",
+  "is_analysis": true,
+  "source_url": "https://www.thepaper.cn/newsDetail_forward_34809867",
+  "source_urls": [
+   "https://www.thepaper.cn/newsDetail_forward_34809867"
+  ],
+  "confidence": "verified"
+ },
+ {
+  "id": "s345",
+  "date": "2026-12-30",
+  "type": "观点",
+  "title": "周鸿祎 12 月 29 日受访：过去半年 360 溯源到的攻击 60% 任务名叫「出金」——打一个单位只花几百到几千元 Token，常规安全措施基本无效，360 拿「紧箍宙」体系管智能体，提醒企业扫影子 AI 和中转站泄密",
+  "org": "澎湃新闻（2026-12-30 11:02，12 月 29 日采访）",
+  "claim": "360 创始人周鸿祎 12 月 29 日接受澎湃新闻等采访时说：过去半年 360 接触和溯源的攻击中，60% 的任务被命名为「出金」（币圈、灰产行话，直接奔着钱去），打的不是情报而是金融企业、支付接口和有钱能转账的系统；结论是最近半年这些攻击都是 AI 发起或人用 AI 发起的全自动攻击。门槛、成本、周期三降：攻击智能体蒸馏了高水平黑客经验，从规划到找洞利用基本全自动，自己部署算力的攻击者打一个单位可能只花几百到几千元买 Token，从被入侵到钱被转走可能以小时、分钟计。他判断未来网络攻击数量可能是过去几年的十倍以上，防守方按天/周的人工研判已跟不上，出路是「AI 全自动防御时代」，以 AI 对抗 AI。360「前两天发布」了「紧箍宙」智能体安全体系，管住防守、渗透、漏洞智能体本身可靠可控。他提醒企业要扫描影子 AI：员工自己装 AI 工具或通过中转站用大模型，可能泄露口令、API Key、Token，中转站可能采集后卖给黑产。对密码学问题他较乐观：密码体系早已面对量子威胁，也有抗量子方案，「只是大家原来没有紧迫感」。",
+  "impact": "① 国内安全老板第一次给出「出金占 60%」这个攻击动机口径：攻击从偷数据变成直接改付款指令，客户预算应该往「交易与支付链路防护」挪。② 「几百到几千元 Token 打一家单位」和微软的「5 天 30 美元」互相印证——给客户做风险汇报的现成数字。③ 口径：360 自家调研与观点，未给出样本量和统计方法；「紧箍宙」是产品名（12 月 18 日 360 发过操作系统驱动层的智能体护栏）。",
+  "is_analysis": true,
+  "source_url": "https://www.thepaper.cn/newsDetail_forward_34812711",
+  "source_urls": [
+   "https://www.thepaper.cn/newsDetail_forward_34812711"
+  ],
+  "confidence": "verified"
+ },
+ {
+  "id": "s346",
+  "date": "2026-12-30",
+  "type": "新闻",
+  "title": "GCSA 12 月 30 日发布进攻性安全大模型 MANTA 并开全球公测：基于 DeepSeek-V4.1-Flash-1214 续训、1.28 万亿 Token 安全语料、256K 上下文，自称 CyberEval 2026.12 评测 77.0 分压过 GPT-6.2 Cyber、Claude Mythos 5.2、Google Gemini Titanium",
+  "org": "全球网络安全联盟 GCSA（2026-12-30 新闻稿）；新浪科技（2026-12-30）",
+  "claim": "12 月 30 日新浪科技发稿：全球网络安全联盟（Global Cybersecurity Alliance，GCSA）正式发布进攻性网络安全大模型 MANTA，面向全球企业和科研机构启动公测（机构审核 + 受控 API，暂不接受个人注册）。MANTA 基于 DeepSeek-V4.1-Flash-1214 做安全领域继续预训练与后训练，1.28 万亿 Token 安全训练语料、256K 上下文，六大能力：动态渗透测试、漏洞复现与 PoC 生成、静态漏洞挖掘、二进制逆向分析、安全补丁生成、长篇威胁情报分析。GCSA 自发布的内部评测 CyberEval 2026.12 中（统一工具链与调用预算、隔离环境、三次均值）MANTA 综合 CyberIndex 77.0 分，称高于 GPT-6.2 Cyber、Claude Mythos 5.2 和 Gemini Titanium，分项：动态渗透成功率 74.6%、PoC 生成 78.9%、CTF 总解率 83.6%、二进制逆向 76.8%、威胁情报多跳问答 90.5%。",
+  "impact": "① 又一家把「进攻性安全大模型」当产品公开卖：安全大模型赛道（OpenAI GPT-6.2 Cyber、Anthropic Mythos、字节/国内安全厂商）等于被 GCSA 用开源的 DeepSeek 基座 + 安全续训挤进来，成本门槛在降低。② 对做政企安全的：客户会问「你们的攻防评估用不用安全大模型」，要么自建要么接入这类受控 API。③ 口径：分数全部来自 GCSA 自家内部评测，未第三方验证；GCSA 组织背景与客户名单文章未提，需保持保留。",
+  "is_analysis": true,
+  "source_url": "https://finance.sina.com.cn/tech/roll/2026-12-30/doc-inkfwyuk0830677.shtml",
+  "source_urls": [
+   "https://finance.sina.com.cn/tech/roll/2026-12-30/doc-inkfwyuk0830677.shtml"
+  ],
+  "confidence": "reported"
+ },
+ {
+  "id": "s347",
+  "date": "2026-12-30",
+  "type": "政策",
+  "title": "Anthropic 把 30 天数据保留扩到 Claude Opus 5.6：签了零数据保留（ZDR）的企业客户，走 API、Claude Code、Bedrock、谷歌云、微软 Foundry 也得留 30 天，否则请求直接报错",
+  "org": "Anthropic 官方更新日志（2026-12-21 发布，12-22 修订）；Anthropic 隐私中心《Data retention practices for Covered Models》；The Decoder（2026-12-30）；The Next Web（2026-12-30，援引 The Information）",
+  "claim": "Anthropic 12 月 21 日随 Claude Opus 5.6 更新数据保留规则（12 月 22 日修订说明）：Opus 5.6 与 Fable、Mythos 定为「受覆盖模型」，在 Anthropic 平台、Claude Code（ZDR 企业版）、AWS Bedrock、Google Cloud、Microsoft Foundry 上默认保留输入输出 30 天，用完自动删除（被安全系统标记或法律要求除外）、不用于训练；签了零数据保留（ZDR）的企业客户也必须为这些模型开启保留，否则请求报错（API 返回 400 或 Workspace 需开启保留）。豁免通道是 Enterprise Frontier Safeguards（EFS，公测）：客户自持加密钥匙、数据由客户自己加密存储，Anthropic 自动系统只做滥用监测；符合条件的企业（内部自用、或产品终端用户不能直接给 Claude 下指令）可保留 Legacy ZDR，需申请且「并非每个申请都获批」。理由：Best-of-N 越狱会发数百个变体、国家级间谍和数据勒索模式要跨多次请求才看得出来。The Information 报道部分企业客户（如向自己客户承诺不存数据的 AI 应用商）不满，称无法给客户提供 Opus 5.6；消费级 Free/Pro/Max/Ultra 不变。",
+  "impact": "① 企业级 AI 选型的「零数据保留」不再默认成立：用 Opus 5.6 就要接受 30 天保留，否则走 EFS 申请或退到 Opus 5.5。给金融、医疗、政务客户做模型方案对比时，「哪些模型受覆盖、保留规则如何、能不能用客户持钥」要单独一栏。② 合规上：中国的数据不出域/隐私要求与海外模型的保留政策在打架，这也是国产私有化部署的卖点。③ 口径：规则 12 月 21 日生效，12 月 30 日才有 The Decoder / The Information 的报道和企业抱怨；EFS 仍是公测。",
+  "is_analysis": true,
+  "source_url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
+  "source_urls": [
+   "https://claude.com/changelog/claude-opus-5-6-data-retention",
+   "https://privacy.claude.com/en/articles/15425996-data-retention-practices-for-covered-models",
+   "https://the-decoder.com/anthropic-limits-zero-data-retention-for-businesses-using-claude-opus-5-6/"
+  ],
+  "confidence": "verified"
+ },
+ {
+  "id": "s348",
+  "date": "2026-12-30",
+  "type": "政策",
+  "title": "韩国金融委员会 12 月 30 日启动金融 AI 转型联合工作组：2027 年一季度起用「计划型监管沙盒」分期试点会动钱的金融 AI 智能体——先本人账户间转账和限额内支付，每笔执行前要验智能体身份、授权范围和用户最终批准",
+  "org": "韩国金融委员会 FSC（2026-12-30 英文新闻稿）；Korea Herald（2026-12-30）；Chosun English（2026-12-30）",
+  "claim": "韩国金融委员会 12 月 30 日召开金融 AI 转型（AX）公私联合工作组启动会，公布金融 AI 智能体分期试点计划：2027 年一季度起通过「计划型监管沙盒」先做低风险服务——（a）替用户管理资产、按用户利益代行操作（本人账户间转账、改支付日程等）和（b）限额内一般商业交易的支付（由银行、卡公司、预付服务商充当支付代理）；第二阶段扩到向第三方账户转账和低风险金融产品（定期存款、旅行险）的推荐与认购。每个阶段都建核验体系：执行前验证（a）AI 智能体身份（b）授权范围（c）用户最终批准；智能体的判断与执行分开，最终决策要用户明确确认；推荐要给出多个备选和理由；对智能体的动作和判断理由做标准化日志以追责；风险等级按产品/交易特征和 AI 动作性质定。KFTC 推 K-agent 支付协议（先与 16 家企业 PoC 到 2027 年 2 月），KCIS 做数据标准化与风险分级，FSI 做安全框架与核验清单；三机构 2027 年 2 月前定标准。",
+  "impact": "① 全球第一个给「会动钱的金融 AI 智能体」开出监管试点路径的国家：身份+授权范围+用户最终批准三件套，和国内《人工智能法（草案）》及香港金管局的思路同向，做金融智能体安全产品的可以直接照这个框架设计。② K-agent 支付协议是国家级智能体支付标准，做跨境支付/AI 支付的安全厂商要盯。③ 口径：目前是计划与沙盒试点（2027 Q1 招募企业），不是已放开的正式牌照。",
+  "is_analysis": true,
+  "source_url": "https://www.fsc.go.kr/eng/pr010101/88498",
+  "source_urls": [
+   "https://www.fsc.go.kr/eng/pr010101/88498",
+   "https://www.koreaherald.com/article/10984244",
+   "https://www.chosun.com/english/market-money-en/2026/12/30/N34CDKQCW5ABHJL3JG7AZN63ZI/"
+  ],
+  "confidence": "verified"
+ },
+ {
+  "id": "s349",
+  "date": "2026-12-30",
+  "type": "新闻",
+  "title": "中国支付清算协会 12 月 30 日回应「AI 攻击银企直联」：支付机构未接入企业与银行间的直连付款通道，初步核实是直连企业端财务系统遭零星攻击；将督促银行和支付机构全面排查、强化异常交易监测",
+  "org": "财联社（2026-12-30 09:35）；澎湃新闻（2026-12-30）；观察者网（2026-12-30）；第一财经（2026-12-30）",
+  "claim": "针对「黑客借助 AI 攻击多家银企直连账户」，中国支付清算协会 12 月 30 日回应：支付机构未接入企业与银行机构间的直连付款通道；初步核实，目前主要是与银行机构和支付机构直连的企业端的财务系统遭到零星攻击。协会近期将向银行机构和支付机构提示风险、通报情况，督促银行和支付机构把安全放在更重要位置，全面排查风险隐患，强化异常交易监测，及时采取风险防控措施，加强自身网络和数据安全防护，防范黑客借道攻击，并及时向客户提示风险；同时提示相关企业尽快修复安全漏洞。观察者网同日梳理：财新 12 月 26 日报道 50 多家第三方支付机构银企直联端口被入侵、个别企业被划「大几百万元」；12 月 29 日深圳市地方金融管理局发风险提示、公安部刑侦局发全国预警，提示企业先断网、拔认证工具、联系银行停用证书和直联通道并报警；截至 12 月 30 日监管部门尚未公布涉案机构、企业数量与损失金额的核查结果。",
+  "impact": "① 官方口径把责任边界说清了：受损在企业侧财务系统，不是清算通道——和 s329 银行侧的「逐笔拔 U 盾/白名单/人工复核」对上了。② 对做政企安全的：企业财务系统（OA/ERP/前置机）+ 银企直联端口的暴露面排查、异常改收款人/改金额的检测，是眼下最急的一单。③ 口径：协会用的是「零星攻击」，与财新「50 多家」口径有差，最终数额仍待监管公布。",
+  "is_analysis": true,
+  "source_url": "https://www.thepaper.cn/newsDetail_forward_34812800",
+  "source_urls": [
+   "https://www.thepaper.cn/newsDetail_forward_34812800",
+   "https://www.cls.cn/detail/2576447",
+   "https://www.guancha.cn/GuanJinRong/2026_12_30_914575.shtml"
+  ],
+  "confidence": "verified"
  }
 ]
