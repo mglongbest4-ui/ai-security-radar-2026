@@ -665,7 +665,7 @@ html[data-view="workspace"] #view-workspace { display: block; }
   border: none;
   padding: 0;
   color: var(--ink);
-  cursor: pointer;
+  cursor: default;
 }
 .brand-crest {
   width: 34px;
@@ -4699,29 +4699,39 @@ html[data-theme="light"] .pc-idx{ text-shadow: none; }
 }
 /* ==========================================================================
    RQ WIDGET（智能问答 · 从 radar/chat-widget-demo.html 嵌入；全部作用域在 #rqRoot 下，不改原站任何既有样式）
-   入口：顶部红盾 .brand-crest（role=button）→ 4 位 PIN → 抽屉。
+   入口：首页正中间的大圆盾 .hero-emblem（role=button）→ 4 位 PIN → 抽屉。
    性能红线：仅抽屉与 PIN 弹窗允许 backdrop-filter，其余卡片/气泡零实时 blur。
    ========================================================================== */
 
 /* ==========================================================================
-   RQ WIDGET · 隐蔽入口：顶部红盾（点击弹出 4 位 PIN 解锁框；无明文按钮）
+   RQ WIDGET · 隐蔽入口：首页正中间的大圆盾 .hero-emblem（点击弹出 4 位 PIN 解锁框；无明文按钮）
+   左上角小盾 .brand-crest 只作品牌徽章，不再触发问答。
    ========================================================================== */
-.brand-crest[role="button"] {
+/* 大圆盾整层 z-index:-1（光环/雷达落在玻璃后面），在涂色顺序上压在 #view-home / .home-center
+   的块背景之后，点击会被这两层截走。解法：这两层自身不吃指针事件，子元素各自恢复，
+   大圆盾就能接到鼠标 / 触摸；点击照常冒泡到 document，不影响任何事件委托。 */
+#view-home { pointer-events: none; }
+#view-home > * { pointer-events: auto; }
+#view-home > .home-center { pointer-events: none; }
+.home-center > * { pointer-events: auto; }
+.hero-emblem[role="button"] {
   cursor: pointer;
+  border-radius: 50%;
+  -webkit-tap-highlight-color: transparent;
   transition: box-shadow .4s var(--ease-fluid), filter .4s var(--ease-fluid), transform .35s var(--ease-spring);
 }
-.brand-crest[role="button"]:hover,
-.brand-crest[role="button"]:focus-visible,
-.brand-crest[role="button"].rq-unlocked {
+.hero-emblem[role="button"]:hover,
+.hero-emblem[role="button"]:focus-visible,
+.hero-emblem[role="button"].rq-unlocked {
   box-shadow:
     inset 0 0 0 1px rgba(242, 67, 86, 0.55),
-    inset 0 1px 1px rgba(255, 255, 255, 0.28),
-    0 10px 30px rgba(220, 38, 59, 0.6),
-    0 0 0 4px rgba(220, 38, 59, 0.14);
+    0 0 0 3px rgba(242, 67, 86, 0.20),
+    0 0 34px 6px rgba(220, 38, 59, 0.50),
+    0 0 0 7px rgba(220, 38, 59, 0.10);
   filter: saturate(1.12) brightness(1.06);
 }
-.brand-crest[role="button"]:focus-visible { outline: 2px solid var(--crimson-line); outline-offset: 2px; }
-.brand-crest[role="button"]:active { transform: scale(0.96); }
+.hero-emblem[role="button"]:focus-visible { outline: 2px solid var(--crimson-line); outline-offset: 5px; }
+.hero-emblem[role="button"]:active { transform: scale(0.96); }
 
 /* ==========================================================================
    RQ WIDGET · 智能问答（Scoped under #rqRoot；暗夜朱砂配色不随主题变）
@@ -5147,7 +5157,7 @@ html[data-theme="light"] .pc-idx{ text-shadow: none; }
   <section id="view-home" aria-label="战略情报门户主页">
     <header class="home-top">
       <div class="brand-lockup" role="banner">
-        <div class="brand-crest" role="button" tabindex="0" aria-label="打开智能问答" title="智能问答（点红盾）">
+        <div class="brand-crest">
           <img src="data:image/webp;base64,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" alt="" width="128" height="128" decoding="async">
         </div>
         <div class="brand-text">
@@ -5197,7 +5207,7 @@ html[data-theme="light"] .pc-idx{ text-shadow: none; }
     </button>
 
     <main class="home-center">
-      <div class="hero-emblem" aria-hidden="true">
+      <div class="hero-emblem" role="button" tabindex="0" aria-label="打开智能问答" title="智能问答">
         <span class="emblem-fx">
           <span class="ef-pool"></span>
           <span class="ef-orbit ef-orbit-dash"></span>
@@ -7861,7 +7871,7 @@ html[data-theme="light"] .pc-idx{ text-shadow: none; }
 })();
 </script>
 <!-- ======================================================================
-     RQ WIDGET · 智能问答抽屉 + PIN 弹窗（入口：顶部红盾 .brand-crest）
+     RQ WIDGET · 智能问答抽屉 + PIN 弹窗（入口：首页正中间大圆盾 .hero-emblem）
      ====================================================================== -->
 <div id="rqRoot">
 <!-- 遮罩 -->
@@ -7955,7 +7965,7 @@ html[data-theme="light"] .pc-idx{ text-shadow: none; }
   };
 
   const el = {
-    shieldBtn: $('.brand-crest[role="button"]'), brandLockup: $('.brand-lockup'),
+    shieldBtn: $('.hero-emblem[role="button"]'),
     scrim: $('#rqScrim'), drawer: $('#rqDrawer'), messages: $('#rqMessages'),
     chatView: $('#rqChatView'), historyView: $('#rqHistoryView'), historyList: $('#rqHistoryList'),
     askForm: $('#rqAskForm'), qInput: $('#rqQInput'), sendBtn: $('#rqSendBtn'), charCount: $('#rqCharCount'),
@@ -8157,13 +8167,10 @@ html[data-theme="light"] .pc-idx{ text-shadow: none; }
     }
     openPin();
   }
-  /* 红盾（role=button）可鼠标点、可键盘 Enter/Space；点品牌文字也等效 */
-  if (el.brandLockup) {
-    el.brandLockup.addEventListener('click', onShieldActivate);
-  } else if (el.shieldBtn) {
-    el.shieldBtn.addEventListener('click', onShieldActivate);
-  }
+  /* 首页正中间的大圆盾（role=button）是唯一入口：鼠标点、键盘 Enter/Space 都能弹 PIN。
+     左上角小盾 .brand-crest 只是品牌徽章，不再绑任何问答事件。 */
   if (el.shieldBtn) {
+    el.shieldBtn.addEventListener('click', onShieldActivate);
     el.shieldBtn.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); onShieldActivate(); }
     });
