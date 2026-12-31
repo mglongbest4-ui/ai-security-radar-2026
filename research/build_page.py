@@ -36,6 +36,11 @@ def load(path, default):
     return default
 
 
+def safe_json(obj):
+    r"""JSON 内联进 <script>：把 </ 转义成 <\/ ，防止正文里的 </script> 提前闭合脚本。"""
+    return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
 # ---- 数据 ----------------------------------------------------------------
 all_deals = load(p("research", "ai-security-2025-deals.json"), []) \
     + load(p("research", "ai-security-2026-deals.json"), [])
@@ -136,9 +141,8 @@ MODULES = [
     },
 ]
 
-MODULE_LIST_JSON = json.dumps(
-    [{k: m[k] for k in ("id", "tab", "date", "version", "title", "summary")} for m in MODULES],
-    ensure_ascii=False, separators=(",", ":"),
+MODULE_LIST_JSON = safe_json(
+    [{k: m[k] for k in ("id", "tab", "date", "version", "title", "summary")} for m in MODULES]
 )
 
 
@@ -165,8 +169,7 @@ def default_module_ids():
         cur = latest.get(m["tab"])
         if cur is None or (m["date"], m["version"]) > (cur["date"], cur["version"]):
             latest[m["tab"]] = m
-    return json.dumps({tab: mm["id"] for tab, mm in latest.items()},
-                      ensure_ascii=False, separators=(",", ":"))
+    return safe_json({tab: mm["id"] for tab, mm in latest.items()})
 
 
 # ---- 内联图标（红盾）：单文件离线打开也能显示，不请求外部图片 -----------------
@@ -187,11 +190,11 @@ SHIELD_CREST_URI = data_uri(p("research", "assets", "shield-crest.webp"))
 TEMPLATE = io.open(TEMPLATE_PATH, encoding="utf-8").read()
 
 html = (TEMPLATE
-        .replace("__DEALS_JSON__", json.dumps(deals, ensure_ascii=False, separators=(",", ":")))
-        .replace("__SIGNALS_JSON__", json.dumps(signals, ensure_ascii=False, separators=(",", ":")))
+        .replace("__DEALS_JSON__", safe_json(deals))
+        .replace("__SIGNALS_JSON__", safe_json(signals))
         .replace("__MODULES_JSON__", MODULE_LIST_JSON)
-        .replace("__GLOSSARY_JSON__", json.dumps(GLOSSARY_JSON, ensure_ascii=False, separators=(",", ":")))
-        .replace("__UPDATES_JSON__", json.dumps({"updates": UPDATES_JSON}, ensure_ascii=False, separators=(",", ":")))
+        .replace("__GLOSSARY_JSON__", safe_json(GLOSSARY_JSON))
+        .replace("__UPDATES_JSON__", safe_json({"updates": UPDATES_JSON}))
         .replace("__MODULE_TEMPLATES__", module_templates())
         .replace("__SHIELD_EMBLEM__", SHIELD_EMBLEM_URI)
         .replace("__SHIELD_CREST__", SHIELD_CREST_URI)
