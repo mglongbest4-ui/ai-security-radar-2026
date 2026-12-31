@@ -665,7 +665,7 @@ html[data-view="workspace"] #view-workspace { display: block; }
   border: none;
   padding: 0;
   color: var(--ink);
-  cursor: pointer;
+  cursor: default;
 }
 .brand-crest {
   width: 34px;
@@ -4699,29 +4699,39 @@ html[data-theme="light"] .pc-idx{ text-shadow: none; }
 }
 /* ==========================================================================
    RQ WIDGET（智能问答 · 从 radar/chat-widget-demo.html 嵌入；全部作用域在 #rqRoot 下，不改原站任何既有样式）
-   入口：顶部红盾 .brand-crest（role=button）→ 4 位 PIN → 抽屉。
+   入口：首页正中间的大圆盾 .hero-emblem（role=button）→ 4 位 PIN → 抽屉。
    性能红线：仅抽屉与 PIN 弹窗允许 backdrop-filter，其余卡片/气泡零实时 blur。
    ========================================================================== */
 
 /* ==========================================================================
-   RQ WIDGET · 隐蔽入口：顶部红盾（点击弹出 4 位 PIN 解锁框；无明文按钮）
+   RQ WIDGET · 隐蔽入口：首页正中间的大圆盾 .hero-emblem（点击弹出 4 位 PIN 解锁框；无明文按钮）
+   左上角小盾 .brand-crest 只作品牌徽章，不再触发问答。
    ========================================================================== */
-.brand-crest[role="button"] {
+/* 大圆盾整层 z-index:-1（光环/雷达落在玻璃后面），在涂色顺序上压在 #view-home / .home-center
+   的块背景之后，点击会被这两层截走。解法：这两层自身不吃指针事件，子元素各自恢复，
+   大圆盾就能接到鼠标 / 触摸；点击照常冒泡到 document，不影响任何事件委托。 */
+#view-home { pointer-events: none; }
+#view-home > * { pointer-events: auto; }
+#view-home > .home-center { pointer-events: none; }
+.home-center > * { pointer-events: auto; }
+.hero-emblem[role="button"] {
   cursor: pointer;
+  border-radius: 50%;
+  -webkit-tap-highlight-color: transparent;
   transition: box-shadow .4s var(--ease-fluid), filter .4s var(--ease-fluid), transform .35s var(--ease-spring);
 }
-.brand-crest[role="button"]:hover,
-.brand-crest[role="button"]:focus-visible,
-.brand-crest[role="button"].rq-unlocked {
+.hero-emblem[role="button"]:hover,
+.hero-emblem[role="button"]:focus-visible,
+.hero-emblem[role="button"].rq-unlocked {
   box-shadow:
     inset 0 0 0 1px rgba(242, 67, 86, 0.55),
-    inset 0 1px 1px rgba(255, 255, 255, 0.28),
-    0 10px 30px rgba(220, 38, 59, 0.6),
-    0 0 0 4px rgba(220, 38, 59, 0.14);
+    0 0 0 3px rgba(242, 67, 86, 0.20),
+    0 0 34px 6px rgba(220, 38, 59, 0.50),
+    0 0 0 7px rgba(220, 38, 59, 0.10);
   filter: saturate(1.12) brightness(1.06);
 }
-.brand-crest[role="button"]:focus-visible { outline: 2px solid var(--crimson-line); outline-offset: 2px; }
-.brand-crest[role="button"]:active { transform: scale(0.96); }
+.hero-emblem[role="button"]:focus-visible { outline: 2px solid var(--crimson-line); outline-offset: 5px; }
+.hero-emblem[role="button"]:active { transform: scale(0.96); }
 
 /* ==========================================================================
    RQ WIDGET · 智能问答（Scoped under #rqRoot；暗夜朱砂配色不随主题变）
@@ -5147,7 +5157,7 @@ html[data-theme="light"] .pc-idx{ text-shadow: none; }
   <section id="view-home" aria-label="战略情报门户主页">
     <header class="home-top">
       <div class="brand-lockup" role="banner">
-        <div class="brand-crest" role="button" tabindex="0" aria-label="打开智能问答" title="智能问答（点红盾）">
+        <div class="brand-crest">
           <img src="__SHIELD_CREST__" alt="" width="128" height="128" decoding="async">
         </div>
         <div class="brand-text">
@@ -5197,7 +5207,7 @@ html[data-theme="light"] .pc-idx{ text-shadow: none; }
     </button>
 
     <main class="home-center">
-      <div class="hero-emblem" aria-hidden="true">
+      <div class="hero-emblem" role="button" tabindex="0" aria-label="打开智能问答" title="智能问答">
         <span class="emblem-fx">
           <span class="ef-pool"></span>
           <span class="ef-orbit ef-orbit-dash"></span>
@@ -7534,7 +7544,7 @@ __MODULE_TEMPLATES__
 })();
 </script>
 <!-- ======================================================================
-     RQ WIDGET · 智能问答抽屉 + PIN 弹窗（入口：顶部红盾 .brand-crest）
+     RQ WIDGET · 智能问答抽屉 + PIN 弹窗（入口：首页正中间大圆盾 .hero-emblem）
      ====================================================================== -->
 <div id="rqRoot">
 <!-- 遮罩 -->
@@ -7628,7 +7638,7 @@ __MODULE_TEMPLATES__
   };
 
   const el = {
-    shieldBtn: $('.brand-crest[role="button"]'), brandLockup: $('.brand-lockup'),
+    shieldBtn: $('.hero-emblem[role="button"]'),
     scrim: $('#rqScrim'), drawer: $('#rqDrawer'), messages: $('#rqMessages'),
     chatView: $('#rqChatView'), historyView: $('#rqHistoryView'), historyList: $('#rqHistoryList'),
     askForm: $('#rqAskForm'), qInput: $('#rqQInput'), sendBtn: $('#rqSendBtn'), charCount: $('#rqCharCount'),
@@ -7830,13 +7840,10 @@ __MODULE_TEMPLATES__
     }
     openPin();
   }
-  /* 红盾（role=button）可鼠标点、可键盘 Enter/Space；点品牌文字也等效 */
-  if (el.brandLockup) {
-    el.brandLockup.addEventListener('click', onShieldActivate);
-  } else if (el.shieldBtn) {
-    el.shieldBtn.addEventListener('click', onShieldActivate);
-  }
+  /* 首页正中间的大圆盾（role=button）是唯一入口：鼠标点、键盘 Enter/Space 都能弹 PIN。
+     左上角小盾 .brand-crest 只是品牌徽章，不再绑任何问答事件。 */
   if (el.shieldBtn) {
+    el.shieldBtn.addEventListener('click', onShieldActivate);
     el.shieldBtn.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); onShieldActivate(); }
     });
