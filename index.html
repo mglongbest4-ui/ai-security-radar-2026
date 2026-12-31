@@ -10,13 +10,9 @@
 <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- 字体异步加载：media="print" 让浏览器不把它当首屏阻塞资源，加载完成后 onload 再切回 all。
-     国内无代理或微信内置浏览器直连 fonts.googleapis.com 时会长时间超时，同步 link 会白屏等到超时；
-     这里没拿到字体也不影响阅读（CSS 里已有 Songti SC / PingFang SC / 系统字体兜底）。 -->
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all';this.onload=null">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<!-- 第 2 刀（字体与首屏减负）：已彻底移除全部外部字体加载（2 条预连接 + 异步样式表 + noscript 兜底链接）。
+     字体全部走下方 :root 的零外链系统回退栈：衬线（Georgia / Songti SC）· 无衬线（system-ui / PingFang SC）· 等宽（ui-monospace / SF Mono）。
+     页面零外部请求 → 国内直连、微信内置浏览器下不再因等待境外字体域名而超时。 -->
 <style>
 /* ==========================================================================
    AI SECURITY STRATEGIC INTELLIGENCE PORTAL — LUXURY CRIMSON × LIQUID GLASS
@@ -27,10 +23,11 @@
 
 :root {
   /* Typography */
-  --font-display: 'Noto Serif SC', 'Cormorant Garamond', 'Songti SC', 'STSong', 'Source Han Serif SC', Georgia, serif;
-  --font-serif-en: 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
-  --font-mono: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
+  /* 第 2 刀：零外链系统回退栈（原 5 套外部网络字体已移除） */
+  --font-display: Georgia, 'Songti SC', 'STSong', 'Noto Serif SC', 'Source Han Serif SC', 'PMingLiU', serif;
+  --font-serif-en: Georgia, 'Songti SC', 'STSong', 'Noto Serif SC', 'Source Han Serif SC', 'PMingLiU', serif;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
 
   /* Motion Curves */
   --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
@@ -207,6 +204,7 @@ a { color: inherit; }
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
+  contain: layout paint;
 }
 .ambient-orb {
   position: absolute;
@@ -282,8 +280,6 @@ a { color: inherit; }
 .lg-surface {
   position: relative;
   background: var(--lg-dock-bg);
-  backdrop-filter: blur(28px) saturate(180%) contrast(104%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%) contrast(104%);
   border: 1px solid var(--line);
   box-shadow:
     inset 0 1px 0.5px var(--lg-rim-top),
@@ -297,8 +293,6 @@ a { color: inherit; }
   appearance: none;
   border: 1px solid var(--line-2);
   background: var(--lg-bg);
-  backdrop-filter: blur(22px) saturate(175%);
-  -webkit-backdrop-filter: blur(22px) saturate(175%);
   color: var(--ink);
   border-radius: var(--r-pill);
   padding: 8px 15px;
@@ -525,8 +519,6 @@ a { color: inherit; }
   padding: 4px;
   border-radius: var(--r-pill);
   background: var(--lg-dock-bg);
-  backdrop-filter: blur(26px) saturate(185%);
-  -webkit-backdrop-filter: blur(26px) saturate(185%);
   border: 1px solid var(--line-2);
   box-shadow:
     inset 0 1px 0.5px var(--lg-rim-top),
@@ -902,8 +894,6 @@ html[data-theme="light"] .hs-text {
   padding: 12px;
   border-radius: calc(var(--r-xl) + 6px);
   background: var(--lg-dock-bg);
-  backdrop-filter: blur(36px) saturate(190%);
-  -webkit-backdrop-filter: blur(36px) saturate(190%);
   border: 1px solid var(--line-2);
   box-shadow:
     inset 0 1px 1px var(--lg-rim-top),
@@ -935,8 +925,6 @@ html[data-theme="light"] .hs-text {
   border-radius: var(--r-lg);
   border: 1px solid var(--line-2);
   background: var(--lg-bg);
-  backdrop-filter: blur(28px) saturate(185%) contrast(105%);
-  -webkit-backdrop-filter: blur(28px) saturate(185%) contrast(105%);
   color: var(--ink);
   cursor: pointer;
   overflow: hidden;
@@ -1080,13 +1068,18 @@ html[data-theme="light"] .hs-text {
   gap: 8px;
 }
 .pc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
+  line-height: 1.5;
   color: var(--ink-3);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1 1 auto;
 }
+.pc-meta .pm-stat { white-space: nowrap; }
+.pc-badge .pb-slim { display: none; }
 .pc-arrow {
   width: 28px;
   height: 28px;
@@ -1170,12 +1163,7 @@ html[data-theme="light"] .hs-text {
   .pc-meta {
     font-size: 8.5px;
     letter-spacing: 0;
-    white-space: normal;
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    line-height: 1.4;
+    line-height: 1.45;
   }
   .pc-arrow { display: none; }
   .home-foot { display: none; }
@@ -1247,8 +1235,6 @@ html[data-theme="light"] .hs-text {
   background: transparent;
   border: none;
   box-shadow: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
   padding: 2px;
 }
 .ws-nav-center .lg-seg .glass-slider { top: 2px; height: calc(100% - 4px); }
@@ -1658,7 +1644,9 @@ html[data-theme="light"] .hs-text {
   border: 1px solid var(--line-2);
   color: var(--ink-2);
   background: var(--surface-subtle);
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
   flex: 0 0 auto;
   line-height: 1.5;
 }
@@ -2567,7 +2555,7 @@ body.sheet-open .mobile-sheet { transform: translateY(0); }
   }
   .lg-seg { justify-content: flex-start; }
   /* 换行后滑块会跨行错位，直接隐藏；改用胶囊自身的高亮背景 */
-  .lg-seg .glass-slider { display: none !important; }
+  .lg-seg .glass-slider { display: none; }
   .lg-seg .seg-btn {
     flex: 1 1 auto;
     justify-content: center;
@@ -2805,34 +2793,19 @@ html[data-theme="light"] .ambient-grid{
 }
 
 /* --------------------------------------------------------------------------
-   3. 玻璃基座：更清的模糊 + 更高饱和（让背后的颜色透上来）
+   3. 玻璃基座（第 4 刀收口：实时 backdrop-filter 只留给顶栏 / 弹窗 / 抽屉，
+      其余卡片与面板用不透明渐变底保玻璃质感，不再各自创建离屏模糊层）
    -------------------------------------------------------------------------- */
-.portal-deck-wrap,
-.lg-portal-card,
-.lg-btn,
-.lg-seg,
 .upd-modal,
 .cmd-modal,
 .mobile-sheet,
-.sub-deck,
-.dossier-desktop,
-.toc-sidebar,
-.manuscript,
 .ws-header{
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(1.03) contrast(1.06);
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(1.03) contrast(1.06);
 }
-html[data-theme="light"] .portal-deck-wrap,
-html[data-theme="light"] .lg-portal-card,
-html[data-theme="light"] .lg-btn,
-html[data-theme="light"] .lg-seg,
 html[data-theme="light"] .upd-modal,
 html[data-theme="light"] .cmd-modal,
 html[data-theme="light"] .mobile-sheet,
-html[data-theme="light"] .sub-deck,
-html[data-theme="light"] .dossier-desktop,
-html[data-theme="light"] .toc-sidebar,
-html[data-theme="light"] .manuscript,
 html[data-theme="light"] .ws-header{
   backdrop-filter: blur(var(--glass-blur)) saturate(210%) brightness(1.02) contrast(1.01);
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(210%) brightness(1.02) contrast(1.01);
@@ -3637,8 +3610,6 @@ body.sheet-open .mobile-sheet{
     radial-gradient(120% 220% at 4% 0%, rgba(242, 67, 86, 0.20) 0%, transparent 58%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.012) 52%, rgba(226, 44, 66, 0.045) 100%),
     rgba(18, 8, 12, 0.42);
-  backdrop-filter: blur(22px) saturate(190%) brightness(1.03);
-  -webkit-backdrop-filter: blur(22px) saturate(190%) brightness(1.03);
   box-shadow:
     inset 0 1px 0.5px rgba(255, 238, 242, 0.34),
     inset 0 -1px 0.5px rgba(255, 146, 128, 0.16),
@@ -4605,21 +4576,13 @@ html[data-theme="light"] .pc-idx{ text-shadow: none; }
 /* ==== VISUAL V4 END ==== */
 
 /* ==========================================================================
-   PERFORMANCE · 2026-12-23 · iOS WebKit 崩溃修复
-   1) 海量列表卡片（201 投融资 / 249 动态 / 121 术语 / 版本卡 / KPI / 月份头）
-      不再创建实时 backdrop-filter 离屏合成层，保留原有渐变底色、高光描边与阴影。
-   2) 手机端（含粗指针触屏）关掉大半径模糊光斑动画与全屏噪点，玻璃容器统一
+   PERFORMANCE · 2026-12-23 · iOS WebKit 崩溃修复（2026-12-31 第 4 刀收口）
+   1) 批量列表卡片（投融资 / 动态 / 术语 / 版本卡 / KPI / 月份头）本来就不挂
+      实时 backdrop-filter；第 4 刀把首页四卡、筛选台、阅读面板、胶囊按钮也一并
+      卸掉 → 实时模糊只留给顶栏 / 弹窗 / 抽屉这类极少数固定浮层。
+   2) 手机端（含粗指针触屏）关掉大半径模糊光斑动画与全屏噪点，固定浮层统一
       10px 轻模糊、去掉 brightness/contrast 叠加滤镜，浮层遮罩降到 4px。
    ========================================================================== */
-.entry-card,
-.gloss-card,
-.kpi-chip,
-.ver-card,
-.edition-pill,
-.month-head {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
 
 /* 长串路径/标识符在 390px 窄屏会撑破术语卡（如 HKCU\Software\Classes\CLSID\...\InprocServer32） */
 .gc-term,
@@ -4640,53 +4603,405 @@ html[data-theme="light"] .pc-idx{ text-shadow: none; }
   .ambient-orb.o1,
   .ambient-orb.o2,
   .ambient-orb.o3 {
-    filter: none !important;
-    -webkit-filter: none !important;
-    will-change: auto !important;
-    animation: none !important;
+    filter: none;
+    -webkit-filter: none;
+    will-change: auto;
+    animation: none;
   }
 
   /* 全屏 feTurbulence 噪点不再光栅化 */
   .ambient-grain {
-    display: none !important;
+    display: none;
   }
 
-  /* 玻璃容器：轻模糊、去掉叠加的 brightness/contrast，避免嵌套玻璃爆显存 */
-  .lg-surface,
-  .portal-deck-wrap,
-  .lg-portal-card,
-  .lg-btn,
-  .lg-seg,
-  .upd-modal,
-  .cmd-modal,
-  .mobile-sheet,
-  .sub-deck,
-  .dossier-desktop,
-  .toc-sidebar,
-  .manuscript,
-  .ws-header,
-  .intel-brief {
+  /* 只给固定浮层留轻模糊：顶栏 / 弹窗 / 抽屉（含亮色主题同权覆盖，不再靠 !important） */
+  :is(.upd-modal, .cmd-modal, .mobile-sheet, .ws-header),
+  html[data-theme="light"] :is(.upd-modal, .cmd-modal, .mobile-sheet, .ws-header) {
     --glass-blur: 10px;
     --glass-sat: 170%;
-    backdrop-filter: blur(10px) saturate(170%) !important;
-    -webkit-backdrop-filter: blur(10px) saturate(170%) !important;
+    backdrop-filter: blur(10px) saturate(170%);
+    -webkit-backdrop-filter: blur(10px) saturate(170%);
   }
 
   /* 全屏浮层遮罩：只留轻量半透明 + 4px 模糊 */
   .sheet-backdrop,
   .cmd-overlay,
   .upd-overlay {
-    backdrop-filter: blur(4px) !important;
-    -webkit-backdrop-filter: blur(4px) !important;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
   }
 
   /* 抽屉关闭时（屏外 / 透明）不保留模糊合成层，展开时才启用玻璃 */
   body:not(.sheet-open) .sheet-backdrop,
   body:not(.sheet-open) .mobile-sheet {
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 }
+
+/* ==========================================================================
+   SLICE 4 · 2026-12-31 · 手机端收口（390px：2×2 网格、零孤儿、零重叠、零截断）
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* 轻量收尾：隐藏微尘噪点与流光短线，光纤束只留近层且静止，降低手机 GPU 负担 */
+  .fx-dust,
+  .fx-pulse,
+  .fx-fiber-far { display: none; }
+  .fx-fiber { animation: none; }
+}
+
+@media (max-width: 620px) {
+  /* 顶栏四栏切换 / 投融资范围 / 动态分类：一律 2 列网格，不再出现 3+1 孤儿行 */
+  #primary-seg,
+  #deal-scope-seg,
+  #sig-type-seg {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 4px;
+    border-radius: 18px;
+    padding: 4px;
+  }
+  #primary-seg .seg-btn,
+  #deal-scope-seg .seg-btn,
+  #sig-type-seg .seg-btn {
+    width: 100%;
+    min-width: 0;
+    min-height: 32px;
+    padding: 6px 6px;
+    border-radius: 12px;
+    justify-content: center;
+    font-size: 12.2px;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  /* 主站 KPI：2×2 等高（3 项时走一行 3 列，不留孤儿） */
+  .ws-zone-kpis {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    align-items: stretch;
+  }
+  .ws-zone-kpis.kpi-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ws-zone-kpis .kpi-chip { min-width: 0; height: 100%; }
+  .ws-zone-kpis.kpi-3 .kpi-chip { padding: 7px 9px; }
+  .ws-zone-kpis.kpi-3 .kpi-chip .k { letter-spacing: 0.02em; }
+  .ws-zone-kpis.kpi-3 .kpi-chip .v { font-size: 13.5px; }
+
+  /* 首页四卡头部：胶囊放不下时整颗换到下一行，绝不压住 ZONE 文案；手机用紧凑短徽章 */
+  .pc-head { flex-wrap: wrap; row-gap: 5px; }
+  .pc-idx-wrap { flex: 0 0 auto; gap: 3px; }
+  .pc-badge { max-width: 100%; font-size: 8px; padding: 2px 4px; }
+  .pc-idx { font-size: 7.5px; letter-spacing: 0.01em; }
+  .pc-badge .pb-slim { display: inline; }
+  .pc-badge .pb-full { display: none; }
+}
+/* ==========================================================================
+   RQ WIDGET（智能问答 · 从 radar/chat-widget-demo.html 嵌入；全部作用域在 #rqRoot 下，不改原站任何既有样式）
+   入口：顶部红盾 .brand-crest（role=button）→ 4 位 PIN → 抽屉。
+   性能红线：仅抽屉与 PIN 弹窗允许 backdrop-filter，其余卡片/气泡零实时 blur。
+   ========================================================================== */
+
+/* ==========================================================================
+   RQ WIDGET · 隐蔽入口：顶部红盾（点击弹出 4 位 PIN 解锁框；无明文按钮）
+   ========================================================================== */
+.brand-crest[role="button"] {
+  cursor: pointer;
+  transition: box-shadow .4s var(--ease-fluid), filter .4s var(--ease-fluid), transform .35s var(--ease-spring);
+}
+.brand-crest[role="button"]:hover,
+.brand-crest[role="button"]:focus-visible,
+.brand-crest[role="button"].rq-unlocked {
+  box-shadow:
+    inset 0 0 0 1px rgba(242, 67, 86, 0.55),
+    inset 0 1px 1px rgba(255, 255, 255, 0.28),
+    0 10px 30px rgba(220, 38, 59, 0.6),
+    0 0 0 4px rgba(220, 38, 59, 0.14);
+  filter: saturate(1.12) brightness(1.06);
+}
+.brand-crest[role="button"]:focus-visible { outline: 2px solid var(--crimson-line); outline-offset: 2px; }
+.brand-crest[role="button"]:active { transform: scale(0.96); }
+
+/* ==========================================================================
+   RQ WIDGET · 智能问答（Scoped under #rqRoot；暗夜朱砂配色不随主题变）
+   ========================================================================== */
+
+#rqRoot{--font-display: Georgia, 'Songti SC', 'STSong', 'Noto Serif SC', 'Source Han Serif SC', 'PMingLiU', serif;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+  --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.25, 0.64, 1);
+  --r-xs: 8px; --r-sm: 12px; --r-md: 18px; --r-lg: 24px; --r-xl: 30px; --r-pill: 999px;
+
+  --bg: #080506;
+  --bg-elev: #110A0C;
+  --surface: rgba(24, 14, 17, 0.76);
+  --surface-solid: #140C0E;
+  --surface-hover: rgba(34, 19, 23, 0.88);
+  --surface-subtle: rgba(255, 230, 234, 0.035);
+
+  --ink: #F6F0EC;
+  --ink-2: #BEB0B2;
+  --ink-3: #9A888C;
+  --ink-invert: #FFFFFF;
+
+  --crimson: #DC263B;
+  --crimson-bright: #F24356;
+  --crimson-deep: #8C1121;
+  --crimson-soft: rgba(220, 38, 59, 0.14);
+  --crimson-soft-2: rgba(220, 38, 59, 0.24);
+  --crimson-line: rgba(242, 67, 86, 0.42);
+
+  --gold: #E2B874;
+  --gold-soft: rgba(226, 184, 116, 0.13);
+  --gold-line: rgba(226, 184, 116, 0.42);
+
+  --verified: #63D2A5;
+  --verified-soft: rgba(99, 210, 165, 0.11);
+  --verified-line: rgba(99, 210, 165, 0.34);
+
+  --line: rgba(255, 224, 228, 0.085);
+  --line-2: rgba(255, 224, 228, 0.16);
+  --line-strong: rgba(255, 228, 232, 0.26);
+
+  --lg-bg: linear-gradient(155deg, rgba(255, 236, 239, 0.105) 0%, rgba(190, 28, 48, 0.075) 45%, rgba(20, 11, 14, 0.48) 100%);
+  --lg-bg-hover: linear-gradient(155deg, rgba(255, 236, 239, 0.155) 0%, rgba(220, 38, 59, 0.14) 50%, rgba(28, 14, 18, 0.56) 100%);
+  --lg-dock-bg: linear-gradient(180deg, rgba(32, 18, 22, 0.72) 0%, rgba(16, 9, 12, 0.78) 100%);
+  --lg-pill-bg: linear-gradient(180deg, rgba(255, 236, 240, 0.16) 0%, rgba(220, 38, 59, 0.22) 100%);
+  --lg-rim-top: rgba(255, 242, 244, 0.34);
+  --lg-rim-side: rgba(255, 230, 234, 0.12);
+  --lg-rim-bot: rgba(235, 58, 76, 0.28);
+  --lg-glint: rgba(255, 224, 228, 0.16);
+  --lg-shadow: 0 24px 64px rgba(0, 0, 0, 0.62), 0 6px 20px rgba(0, 0, 0, 0.42), 0 0 0 0.5px rgba(255, 225, 230, 0.10);
+  --lg-shadow-hover: 0 32px 80px rgba(0, 0, 0, 0.72), 12px 34px 34px rgba(178, 20, 40, 0.26), 0 0 0 0.5px rgba(255, 170, 182, 0.28);
+
+  --orb-1: radial-gradient(circle at center, rgba(196, 20, 42, 0.46) 0%, rgba(128, 12, 28, 0.20) 42%, transparent 72%);
+  --orb-2: radial-gradient(circle at center, rgba(235, 54, 72, 0.28) 0%, rgba(140, 16, 32, 0.12) 48%, transparent 74%);
+  --orb-3: radial-gradient(circle at center, rgba(130, 14, 30, 0.34) 0%, rgba(72, 8, 18, 0.12) 52%, transparent 76%);
+  --scrim-bg: rgba(4, 2, 3, 0.72);
+  --sheet-bg: rgba(19, 11, 14, 0.94);}
+#rqRoot, #rqRoot *{box-sizing:border-box}
+#rqRoot [hidden]{display:none !important}
+#rqRoot button, #rqRoot input, #rqRoot textarea{font-family:inherit; color:inherit}
+#rqRoot a{color:inherit}
+#rqRoot ::selection{background:rgba(242,67,86,.32)}
+@keyframes rq-pulse{50%{box-shadow:0 0 0 6px rgba(99,210,165,.04)}}
+#rqRoot .scrim{position:fixed; inset:0; z-index:105; background:var(--scrim-bg);
+  opacity:0; transition:opacity .35s var(--ease-fluid);}
+#rqRoot .scrim.is-open{opacity:1}
+#rqRoot .drawer{position:fixed; z-index:110; top:0; right:0; height:100dvh; width:min(460px, 100vw);
+  display:flex; flex-direction:column;
+  background:var(--lg-dock-bg);
+  border-left:1px solid var(--line-2);
+  box-shadow:-24px 0 80px rgba(0,0,0,.6), inset 1px 0 0 rgba(255,242,244,.10);
+  -webkit-backdrop-filter:blur(22px) saturate(140%);
+  backdrop-filter:blur(22px) saturate(140%);
+  transform:translateX(104%);
+  transition:transform .5s var(--ease-fluid);
+  visibility:hidden;}
+#rqRoot .drawer.is-open{transform:translateX(0); visibility:visible}
+#rqRoot .drawer::before{content:""; position:absolute; inset:0 0 auto 0; height:1px;
+  background:linear-gradient(90deg, transparent, var(--lg-rim-top), transparent);
+  pointer-events:none;}
+#rqRoot .drawer-head{display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:16px 16px 12px 18px; border-bottom:1px solid var(--line);}
+#rqRoot .drawer-title{font-family:var(--font-display); font-size:17px; font-weight:600; letter-spacing:.04em; line-height:1.2}
+#rqRoot .drawer-title .sub{display:block; font-family:var(--font-mono); font-size:9px; letter-spacing:.2em; color:var(--ink-3); margin-top:4px; text-transform:uppercase}
+#rqRoot .drawer-tools{display:flex; align-items:center; gap:6px}
+#rqRoot .icon-btn{min-height:36px; height:36px; padding:0 12px; border-radius:var(--r-pill); border:1px solid var(--line-2);
+  background:rgba(255,230,234,.03); color:var(--ink-2); font-size:12px; cursor:pointer;
+  transition:all .25s var(--ease-fluid); display:inline-flex; align-items:center; justify-content:center; gap:5px; white-space:nowrap;}
+#rqRoot .icon-btn:hover{background:var(--crimson-soft); border-color:var(--crimson-line); color:var(--ink)}
+#rqRoot .icon-btn.close{width:36px; padding:0; font-size:19px; line-height:1}
+#rqRoot .icon-btn svg{width:13px; height:13px}
+#rqRoot .chat-view{display:flex; flex-direction:column; min-height:0; flex:1}
+#rqRoot .messages{flex:1; min-height:0; overflow-y:auto; padding:18px 16px 8px; display:flex; flex-direction:column; gap:16px;
+  scroll-behavior:smooth; -webkit-overflow-scrolling:touch;}
+#rqRoot .messages::-webkit-scrollbar{width:5px}
+#rqRoot .messages::-webkit-scrollbar-thumb{background:rgba(255,224,228,.14); border-radius:5px}
+#rqRoot .rq-empty-state{margin:auto 0; text-align:center; padding:20px 8px}
+#rqRoot .rq-empty-state .es-badge{width:54px; height:54px; margin:0 auto 14px; border-radius:16px; display:grid; place-items:center;
+  background:var(--crimson-soft); border:1px solid var(--crimson-line);
+  font-family:var(--font-display); font-size:24px; color:var(--crimson-bright);}
+#rqRoot .rq-empty-state h3{margin:0 0 6px; font-family:var(--font-display); font-size:17px; font-weight:600; letter-spacing:.03em}
+#rqRoot .rq-empty-state p{margin:0 0 16px; color:var(--ink-3); font-size:13px}
+#rqRoot .suggestions{display:flex; flex-direction:column; gap:8px; text-align:left}
+#rqRoot .suggestion{min-height:44px; padding:11px 14px; border-radius:14px; border:1px solid var(--line); background:rgba(255,230,234,.025);
+  color:var(--ink-2); font-size:13px; cursor:pointer; text-align:left; line-height:1.5;
+  transition:all .28s var(--ease-fluid);}
+#rqRoot .suggestion:hover{border-color:var(--crimson-line); background:var(--crimson-soft); color:var(--ink); transform:translateX(2px)}
+#rqRoot .msg{display:flex; flex-direction:column; max-width:100%}
+#rqRoot .msg-user{align-items:flex-end}
+#rqRoot .bubble-user{max-width:86%; padding:10px 14px; border-radius:16px 16px 4px 16px; font-size:14px; line-height:1.6;
+  background:linear-gradient(160deg, rgba(220,38,59,.95) 0%, rgba(160,20,38,.96) 100%);
+  color:#fff; box-shadow:0 8px 22px rgba(150,16,34,.35), inset 0 1px 0 rgba(255,255,255,.25);
+  word-break:break-word; white-space:pre-wrap;}
+#rqRoot .msg-bot{align-items:flex-start}
+#rqRoot .bubble-bot{width:100%; padding:14px 15px 12px; border-radius:4px 18px 18px 18px; position:relative;
+  border:1px solid var(--line-2);
+  background:linear-gradient(160deg, rgba(255,236,239,.075) 0%, rgba(190,28,48,.055) 42%, rgba(18,10,13,.78) 100%);
+  box-shadow:0 14px 34px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,242,244,.22);
+  font-size:14px; line-height:1.74; color:var(--ink); word-break:break-word;}
+#rqRoot .bubble-bot.is-error{border-color:var(--crimson-line); background:var(--crimson-soft)}
+#rqRoot .bot-answer strong{color:#fff; font-weight:650}
+#rqRoot .bot-answer .line{display:block; min-height:.4em; text-wrap:pretty}
+#rqRoot .bot-answer .md-li{display:block; padding-left:10px; position:relative}
+#rqRoot .bot-answer .md-li::before{content:"·"; position:absolute; left:0; color:var(--crimson-bright)}
+#rqRoot .cite-ref{position:relative; display:inline-flex; align-items:center; justify-content:center; min-width:19px; height:19px; padding:0 5px;
+  margin:0 1px; border-radius:5px; border:1px solid var(--crimson-line); background:var(--crimson-soft);
+  color:var(--crimson-bright); font-family:var(--font-mono); font-size:10.5px; font-weight:600; line-height:1; vertical-align:1px;
+  cursor:pointer; transition:all .2s var(--ease-fluid);}
+#rqRoot .cite-ref:hover{background:var(--crimson); color:#fff}
+#rqRoot .cite-keep{white-space:nowrap}
+#rqRoot .bot-foot{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:10px; padding-top:9px; border-top:1px solid var(--line); font-family:var(--font-mono); font-size:10.5px; letter-spacing:.05em; color:var(--ink-3)}
+#rqRoot .mode-tag{padding:2px 7px; border-radius:5px; border:1px solid var(--line-2); text-transform:uppercase}
+#rqRoot .mode-tag.sql{color:var(--gold); border-color:var(--gold-line); background:var(--gold-soft)}
+#rqRoot .mode-tag.rag{color:var(--ink-2)}
+#rqRoot .mode-tag.refuse{color:var(--ink-3)}
+#rqRoot .stat-card{margin-top:12px; border-radius:14px; border:1px solid var(--gold-line);
+  background:linear-gradient(160deg, rgba(226,184,116,.10) 0%, rgba(20,12,14,.65) 70%);
+  padding:11px 12px;}
+#rqRoot .stat-head{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px}
+#rqRoot .stat-head b{font-family:var(--font-display); font-size:13px; letter-spacing:.04em; color:var(--gold); font-weight:600}
+#rqRoot .stat-head span{font-size:10.5px; color:var(--ink-3); font-family:var(--font-mono)}
+#rqRoot .stat-grid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:7px}
+#rqRoot .stat-cell{padding:8px 8px; border-radius:10px; background:rgba(255,230,234,.035); border:1px solid var(--line)}
+#rqRoot .stat-cell .k{font-size:10.5px; color:var(--ink-3); display:block; margin-bottom:2px}
+#rqRoot .stat-cell .v{font-family:var(--font-mono); font-size:13px; color:var(--ink); font-weight:600; line-height:1.25; word-break:break-all}
+#rqRoot .stat-cell .s{display:block; font-family:var(--font-mono); font-size:9.5px; color:var(--ink-3); margin-top:2px}
+#rqRoot .stat-label{margin-top:8px; font-size:11px; color:var(--ink-3)}
+#rqRoot .stat-groups{margin-top:8px; display:flex; flex-direction:column; gap:4px}
+#rqRoot .stat-group-row{display:flex; justify-content:space-between; gap:8px; font-size:11.5px; color:var(--ink-2); padding:4px 6px; border-radius:6px; background:rgba(255,230,234,.025)}
+#rqRoot .stat-group-row b{font-family:var(--font-mono); font-weight:500; color:var(--ink)}
+#rqRoot .citations{margin-top:12px; display:flex; flex-direction:column; gap:8px}
+#rqRoot .citations-title{font-family:var(--font-mono); font-size:10.5px; letter-spacing:.16em; color:var(--ink-3); text-transform:uppercase}
+#rqRoot .cite-card{display:block; position:relative; padding:10px 12px 10px 14px; border-radius:12px; text-decoration:none;
+  border:1px solid var(--line); background:rgba(255,230,234,.028);
+  transition:all .28s var(--ease-fluid);}
+#rqRoot .cite-card::before{content:""; position:absolute; left:0; top:10px; bottom:10px; width:2px; border-radius:2px; background:var(--crimson-line)}
+#rqRoot .cite-card:hover{border-color:var(--line-strong); background:rgba(255,230,234,.055); transform:translateY(-1px)}
+#rqRoot .cite-card.is-flash{animation:rq-flashCard 1.2s var(--ease-fluid)}
+@keyframes rq-flashCard{0%{background:var(--crimson-soft-2); border-color:var(--crimson-line)}100%{background:rgba(255,230,234,.028)}}
+#rqRoot .cite-top{display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-bottom:4px}
+#rqRoot .cite-num{font-family:var(--font-mono); font-size:10.5px; color:var(--crimson-bright); border:1px solid var(--crimson-line); border-radius:5px; padding:1px 5px}
+#rqRoot .cite-kind{font-size:10.5px; padding:1px 6px; border-radius:5px; background:var(--gold-soft); color:var(--gold); border:1px solid var(--gold-line)}
+#rqRoot .cite-kind.k-orig{background:var(--verified-soft); color:var(--verified); border-color:var(--verified-line)}
+#rqRoot .cite-date{font-family:var(--font-mono); font-size:10.5px; color:var(--ink-3); margin-left:auto}
+#rqRoot .cite-title{font-size:13px; font-weight:600; color:var(--ink); line-height:1.45; margin-bottom:3px}
+#rqRoot .cite-snip{font-size:12px; color:var(--ink-2); line-height:1.55; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+#rqRoot .cite-link{display:inline-flex; align-items:center; gap:4px; margin-top:6px; font-family:var(--font-mono); font-size:10.5px; color:var(--crimson-bright); letter-spacing:.04em}
+#rqRoot .cite-link svg{width:10px; height:10px}
+#rqRoot .composer{margin:0 14px; padding:8px 8px 8px 14px; border-radius:20px; border:1px solid var(--line-2); background:rgba(20,11,14,.72); display:flex; align-items:flex-end; gap:8px; transition:border-color .3s var(--ease-fluid), box-shadow .3s var(--ease-fluid)}
+#rqRoot .composer:focus-within{border-color:var(--crimson-line); box-shadow:0 0 0 3px rgba(220,38,59,.12)}
+#rqRoot .composer textarea{flex:1; min-height:24px; max-height:132px; resize:none; background:transparent; border:0; outline:0;
+  padding:6px 0; font-size:14px; line-height:1.6; color:var(--ink);}
+#rqRoot .composer textarea::placeholder{color:var(--ink-3); opacity:1}
+#rqRoot .send-btn{flex:0 0 auto; height:44px; padding:0 16px; border-radius:14px; border:1px solid rgba(255,180,190,.34);
+  background:linear-gradient(180deg, rgba(220,38,59,.99), rgba(176,22,42,.99));
+  color:#fff; font-size:13px; font-weight:600; cursor:pointer; letter-spacing:.03em;
+  box-shadow:0 8px 20px rgba(180,20,40,.36), inset 0 1px 0 rgba(255,255,255,.28);
+  transition:all .25s var(--ease-fluid); display:inline-flex; align-items:center; gap:6px;}
+#rqRoot .send-btn:hover:not(:disabled){transform:translateY(-1px); box-shadow:0 10px 26px rgba(220,38,59,.5), inset 0 1px 0 rgba(255,255,255,.3)}
+#rqRoot .send-btn:disabled{opacity:.45; cursor:not-allowed}
+#rqRoot .composer-foot{display:flex; justify-content:space-between; gap:10px; padding:8px 20px max(14px, env(safe-area-inset-bottom)); font-size:10.5px; color:var(--ink-3)}
+#rqRoot .composer-foot .count{font-family:var(--font-mono)}
+#rqRoot .typing{display:inline-flex; align-items:center; gap:6px; color:var(--ink-2); font-size:12.5px}
+#rqRoot .typing i{width:5px; height:5px; border-radius:50%; background:var(--crimson-bright); animation:rq-blink 1.2s infinite}
+#rqRoot .typing i:nth-child(2){animation-delay:.18s}
+#rqRoot .typing i:nth-child(3){animation-delay:.36s}
+@keyframes rq-blink{0%,80%,100%{opacity:.25; transform:translateY(0)}40%{opacity:1; transform:translateY(-3px)}}
+#rqRoot .history-view{flex:1; min-height:0; display:flex; flex-direction:column; padding:14px 14px 0}
+#rqRoot .history-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:12px; color:var(--ink-3); font-family:var(--font-mono); letter-spacing:.08em}
+#rqRoot .history-list{flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:8px; padding-bottom:max(20px, env(safe-area-inset-bottom))}
+#rqRoot .hist-item{display:flex; align-items:center; gap:8px; padding:8px 8px 8px 13px; border-radius:14px;
+  border:1px solid var(--line); background:rgba(255,230,234,.028); transition:all .25s var(--ease-fluid);}
+#rqRoot .hist-item:hover{border-color:var(--line-strong); background:rgba(255,230,234,.05)}
+#rqRoot .hist-item.is-active{border-color:var(--crimson-line); background:var(--crimson-soft)}
+#rqRoot .hist-main{flex:1; min-width:0; min-height:44px; text-align:left; background:none; border:0; padding:4px 0; cursor:pointer; color:var(--ink); display:flex; flex-direction:column; justify-content:center}
+#rqRoot .hist-title{display:block; font-size:13.5px; font-weight:600; line-height:1.4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#rqRoot .hist-meta{display:block; font-family:var(--font-mono); font-size:10.5px; color:var(--ink-3); margin-top:3px}
+#rqRoot .hist-del{width:38px; height:38px; flex:0 0 auto; border-radius:10px; border:1px solid transparent; background:transparent; color:var(--ink-3); cursor:pointer; display:grid; place-items:center; transition:all .22s var(--ease-fluid)}
+#rqRoot .hist-del:hover{color:var(--crimson-bright); border-color:var(--crimson-line); background:var(--crimson-soft)}
+#rqRoot .hist-del svg{width:14px; height:14px}
+#rqRoot .hist-empty{text-align:center; color:var(--ink-3); font-size:12.5px; padding:40px 10px}
+#rqRoot .modal{position:fixed; inset:0; z-index:120; display:flex; align-items:center; justify-content:center; padding:20px}
+#rqRoot .modal-card{width:min(360px, 100%); border-radius:22px; padding:24px 22px 20px; text-align:center; position:relative;
+  border:1px solid var(--line-2);
+  background:linear-gradient(160deg, rgba(46,24,29,.95) 0%, rgba(30,14,18,.95) 45%, rgba(12,7,9,.97) 100%);
+  box-shadow:var(--lg-shadow), inset 0 1px 0 rgba(255,242,244,.3), inset 0 0 0 1px rgba(242,67,86,.12);
+  -webkit-backdrop-filter:blur(24px) saturate(140%);
+  backdrop-filter:blur(24px) saturate(140%);
+  animation:rq-popIn .42s var(--ease-spring);}
+@keyframes rq-popIn{from{opacity:0; transform:translateY(10px) scale(.96)}to{opacity:1; transform:none}}
+#rqRoot .pin-crest{width:44px; height:44px; margin:0 auto 12px; border-radius:13px; overflow:hidden; box-shadow:0 10px 26px rgba(204,24,46,.45), inset 0 0 0 1px rgba(242,67,86,.4); background:#12070A}
+#rqRoot .pin-crest img{width:100%; height:100%; object-fit:cover; display:block}
+#rqRoot .pin-title{font-family:var(--font-display); font-size:18px; font-weight:600; letter-spacing:.05em; margin-bottom:5px}
+#rqRoot .pin-sub{font-size:12.5px; color:var(--ink-3); margin-bottom:18px; line-height:1.5; text-wrap:balance}
+#rqRoot .pin-boxes{display:flex; justify-content:center; gap:10px; margin-bottom:12px}
+#rqRoot .pin-box{width:50px; height:58px; border-radius:14px; border:1px solid var(--line-2); background:rgba(8,5,6,.55);
+  text-align:center; font-family:var(--font-mono); font-size:24px; color:var(--ink); outline:none;
+  transition:all .25s var(--ease-fluid); caret-color:var(--crimson-bright);}
+#rqRoot .pin-box:focus{border-color:var(--crimson-line); box-shadow:0 0 0 3px rgba(220,38,59,.16); background:rgba(24,14,17,.8)}
+#rqRoot .pin-box.is-filled{border-color:var(--line-strong)}
+#rqRoot .pin-msg{min-height:21px; font-size:12.5px; line-height:1.5; color:#FF8893; font-weight:500; margin-bottom:8px}
+#rqRoot .pin-msg.is-info{color:var(--ink-2); font-weight:400}
+#rqRoot .modal-actions{display:flex; gap:10px}
+#rqRoot .modal-actions button{flex:1; height:44px; border-radius:13px; font-size:14px; cursor:pointer; transition:all .25s var(--ease-fluid); letter-spacing:.04em}
+#rqRoot .btn-ghost{border:1px solid var(--line-2); background:rgba(255,230,234,.03); color:var(--ink-2)}
+#rqRoot .btn-ghost:hover{border-color:var(--line-strong); color:var(--ink)}
+#rqRoot .btn-primary{border:1px solid rgba(255,180,190,.34); background:linear-gradient(180deg, rgba(220,38,59,.99), rgba(176,22,42,.99)); color:#fff; font-weight:600; box-shadow:0 8px 20px rgba(180,20,40,.35), inset 0 1px 0 rgba(255,255,255,.26)}
+#rqRoot .btn-primary:hover:not(:disabled){transform:translateY(-1px)}
+#rqRoot .btn-primary:disabled{opacity:.45; cursor:not-allowed}
+#rqRoot .toast{position:fixed; left:50%; bottom:clamp(18px, 4vh, 40px); transform:translate(-50%, 16px); z-index:130;
+  padding:10px 16px; border-radius:var(--r-pill); font-size:13px; color:var(--ink);
+  background:rgba(28,14,18,.92); border:1px solid var(--crimson-line); box-shadow:0 14px 40px rgba(0,0,0,.55);
+  opacity:0; pointer-events:none; transition:all .35s var(--ease-fluid); max-width:calc(100vw - 32px); text-align:center;}
+#rqRoot .toast.is-show{opacity:1; transform:translate(-50%, 0)}
+@media (max-width: 720px){
+#rqRoot .drawer{top:auto; bottom:0; left:0; width:100vw; height:min(88dvh, 780px);
+    border-left:0; border-top:1px solid var(--line-2); border-radius:22px 22px 0 0;
+    transform:translateY(104%);
+    box-shadow:0 -24px 70px rgba(0,0,0,.62), inset 0 1px 0 rgba(255,242,244,.16);
+    -webkit-backdrop-filter:blur(16px) saturate(130%);
+    backdrop-filter:blur(16px) saturate(130%);}
+#rqRoot .drawer.is-open{transform:translateY(0)}
+#rqRoot .drawer::after{content:""; position:absolute; top:7px; left:50%; transform:translateX(-50%); width:36px; height:4px; border-radius:4px; background:rgba(255,230,234,.22)}
+#rqRoot .drawer-head{padding:18px 10px 10px 16px; gap:8px}
+#rqRoot .drawer-title{font-size:16px}
+#rqRoot .icon-btn{height:44px; min-height:44px; padding:0 12px; font-size:12.5px}
+#rqRoot .icon-btn.close{width:44px; height:44px}
+#rqRoot .messages{padding:16px 12px 8px}
+#rqRoot .suggestion{min-height:44px; padding:11px 14px; font-size:13px}
+#rqRoot .composer{margin:0 12px; padding:8px 8px 8px 14px; border-radius:18px}
+#rqRoot .composer textarea{font-size:16px; line-height:1.45; padding:8px 0; min-height:44px}
+#rqRoot .send-btn{height:44px; padding:0 15px; font-size:13.5px}
+#rqRoot .composer-foot{padding:8px 16px max(14px, env(safe-area-inset-bottom)); font-size:10.5px}
+#rqRoot .history-view{padding:12px 12px 0}
+#rqRoot .hist-del{width:44px; height:44px}
+#rqRoot .stat-grid{grid-template-columns:repeat(2, minmax(0,1fr))}
+#rqRoot .pin-box{width:46px; height:54px; font-size:22px}
+#rqRoot .pin-sub{font-size:12.5px}
+#rqRoot .pin-msg{font-size:13px}
+#rqRoot .modal{padding:16px; padding-bottom:max(16px, env(safe-area-inset-bottom))}
+#rqRoot .modal-actions button{height:46px}
+}
+@media (pointer: coarse){
+#rqRoot .icon-btn{height:44px; min-height:44px}
+#rqRoot .icon-btn.close{width:44px; height:44px}
+#rqRoot .send-btn{height:44px}
+#rqRoot .suggestion{min-height:44px}
+#rqRoot .modal-actions button{height:46px}
+#rqRoot .cite-ref{min-width:20px; height:20px; font-size:11px; margin:0 1px}
+#rqRoot .cite-ref::after{content:""; position:absolute; inset:-12px; border-radius:8px}
+}
+@media (max-width: 360px){
+#rqRoot .drawer-title .sub{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+#rqRoot, #rqRoot *{scroll-behavior:auto !important}
+}
+
 </style>
 </head>
 <body>
@@ -4832,7 +5147,7 @@ html[data-theme="light"] .pc-idx{ text-shadow: none; }
   <section id="view-home" aria-label="战略情报门户主页">
     <header class="home-top">
       <div class="brand-lockup" role="banner">
-        <div class="brand-crest" aria-hidden="true">
+        <div class="brand-crest" role="button" tabindex="0" aria-label="打开智能问答" title="智能问答（点红盾）">
           <img src="data:image/webp;base64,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" alt="" width="128" height="128" decoding="async">
         </div>
         <div class="brand-text">
@@ -5892,7 +6207,7 @@ html[data-theme="light"] .pc-idx{ text-shadow: none; }
     $('cmd-count').textContent = `全库 ${DEALS.length + SIGNALS.length + TOTAL_TERMS + MODULE_SECTIONS.length} 条索引就绪`;
 
     $('hc-deals').textContent = DEALS.length + ' 笔';
-    $('hc-signals').textContent = `${SIGNALS.length} 条 · ${TOTAL_TERMS} 术语`;
+    $('hc-signals').innerHTML = `${SIGNALS.length} 条<span class="pb-slim">·${TOTAL_TERMS}术语</span><span class="pb-full"> · ${TOTAL_TERMS} 术语</span>`;
     const meMods = MODULES.filter(m => m.tab === 'me');
     const aiMods = MODULES.filter(m => m.tab === 'ai');
     $('hc-me').textContent = meMods.length + ' 版档案';
@@ -5906,12 +6221,12 @@ html[data-theme="light"] .pc-idx{ text-shadow: none; }
     const aiMeta = $('hm-ai-meta');
     if (aiMeta && aiLatest) aiMeta.textContent = `${aiLatest.title} · ${sectionCount(aiLatest.id)} 章节`;
 
-    $('hm-deals-meta').textContent = `披露总额 约 ${rmbText(TOTAL_CAPITAL_M * 1e6)}（${fmtMoney(TOTAL_CAPITAL_M)}） · 国内 ${TOTAL_CN} 笔`;
+    $('hm-deals-meta').innerHTML = `<span class="pm-stat">披露约 ${rmbText(TOTAL_CAPITAL_M * 1e6)}（${fmtMoney(TOTAL_CAPITAL_M)}）</span><span class="pm-stat">· 国内 ${TOTAL_CN} 笔</span>`;
     const pCnt = SIGNALS.filter(s => s.type === '政策').length;
     const rCnt = SIGNALS.filter(s => s.type === '研究').length;
     const nCnt = SIGNALS.filter(s => s.type === '新闻').length;
     const vCnt = SIGNALS.filter(s => s.type === '观点').length;
-    $('hm-signals-meta').textContent = `政策 ${pCnt} · 研究 ${rCnt} · 新闻 ${nCnt} · 观点 ${vCnt}`;
+    $('hm-signals-meta').innerHTML = [`政策 ${pCnt}`, `研究 ${rCnt}`, `新闻 ${nCnt}`, `观点 ${vCnt}`].map((s, i) => `<span class="pm-stat">${i ? ' · ' : ''}${s}</span>`).join('');
 
     $('nav-n-deals').textContent = DEALS.length;
     $('nav-n-signals').textContent = SIGNALS.length;
@@ -6327,6 +6642,7 @@ html[data-theme="light"] .pc-idx{ text-shadow: none; }
       <div class="kpi-chip"><span class="k">中国项目</span><span class="v">${cnCnt} 笔</span></div>
       <div class="kpi-chip"><span class="k">强对标</span><span class="v gold">★ ${bmCnt}</span></div>
     `;
+    $('ws-kpis').classList.remove('kpi-3');
     const sm = $('deal-summary-meta');
     if (sm) sm.innerHTML = `当前 <b>${items.length}</b> 笔 · 总额 <b class="sum-amt">约 ${rmbText(sumM * 1e6)}（${fmtMoney(sumM)}）</b>`;
 
@@ -6609,6 +6925,7 @@ html[data-theme="light"] .pc-idx{ text-shadow: none; }
       <div class="kpi-chip"><span class="k">官方核实</span><span class="v">${items.filter(s => s.confidence === 'verified').length} 条</span></div>
       <div class="kpi-chip"><span class="k">术语速查</span><span class="v">${TOTAL_TERMS} 条</span></div>
     `;
+    $('ws-kpis').classList.add('kpi-3');
     const sm = $('sig-summary-meta');
     if (sm) sm.innerHTML = `当前显示 <b>${items.length}</b> 条行业动态`;
 
@@ -7543,5 +7860,588 @@ html[data-theme="light"] .pc-idx{ text-shadow: none; }
   applyRouteFromHash();
 })();
 </script>
+<!-- ======================================================================
+     RQ WIDGET · 智能问答抽屉 + PIN 弹窗（入口：顶部红盾 .brand-crest）
+     ====================================================================== -->
+<div id="rqRoot">
+<!-- 遮罩 -->
+<div class="scrim" id="rqScrim" hidden></div>
+
+<!-- 问答抽屉 -->
+<aside class="drawer" id="rqDrawer" aria-hidden="true" aria-label="智能问答面板">
+  <div class="drawer-head">
+    <div class="drawer-title">智能问答<span class="sub">Radar Intel · Ask</span></div>
+    <div class="drawer-tools">
+      <button class="icon-btn" id="rqBtnHistory" type="button" title="历史对话">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg>历史
+      </button>
+      <button class="icon-btn" id="rqBtnNew" type="button" title="新对话">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>新对话
+      </button>
+      <button class="icon-btn close" id="rqBtnClose" type="button" aria-label="收起面板">×</button>
+    </div>
+  </div>
+
+  <div class="chat-view" id="rqChatView">
+    <div class="messages" id="rqMessages" aria-live="polite"></div>
+    <form class="composer" id="rqAskForm" autocomplete="off">
+      <textarea id="rqQInput" rows="1" maxlength="1000" placeholder="问投融资、动态或术语…" aria-label="输入问题"></textarea>
+      <button class="send-btn" id="rqSendBtn" type="submit">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg>发送
+      </button>
+    </form>
+    <div class="composer-foot">
+      <span>只依据站内数据库与原文作答 · 查不到会直说</span>
+      <span class="count" id="rqCharCount">0 / 1000</span>
+    </div>
+  </div>
+
+  <div class="history-view" id="rqHistoryView" hidden>
+    <div class="history-head">
+      <span>历史对话</span>
+      <button class="icon-btn" id="rqBtnBackChat" type="button">返回对话</button>
+    </div>
+    <div class="history-list" id="rqHistoryList"></div>
+  </div>
+</aside>
+
+<!-- PIN 弹窗 -->
+<div class="modal" id="rqPinModal" hidden role="dialog" aria-modal="true" aria-labelledby="rqPinTitle">
+  <div class="modal-card">
+    <div class="pin-crest"><img src="data:image/webp;base64,UklGRtgMAABXRUJQVlA4IMwMAABwNQCdASqAAIAAPjEYikMiIaETjAVcIAMEsQBZYbRJYk0WH/K/jrmnDqd5WdP0meYJ+pfUA80X7cesX6Tv7p6hP9V/03WYftv7AHlv/ur8In9l/4P7h+056gHoAXvblL+H+KGiN9l/3HE/wCHy9F3iZ+xPLL+KDQD/QXobf9X+e9Bn0r/4f8x8BX8s/rP+x/Of4sfZJ6G/7GMxxEVNnBzpnCVFAZHQ/NXMpyexzeUffJHd0rTOQ9mlaPrOIxCVy19puz5zf6FpdQKiCZ5q66+wX5efHi1goPetTjHJd0iq+DtpTccS646ys66aZHUJ/yaHcY/lOP3zP7pPqPC6T3Srdc3BMMC3I2QtQ5ZoQnGr6V9BPS44Or7NtSDhizsLF8Ci7KLk5BOK5r79O2rZU2GCO/VCkazbQptxZ+MwfP+n1IhOKGI8nf1gTUbtOyCHEML6vZUfiRdNuTDPO8lNICvhBTlomKdiGadurHqNlGdhyHyWtXg+9x1tFqICSnIMIPt8kLZ57PLKr/E9N2sf65mUX16MA/nZLRAEYZUVayw5VOlcAaYz6TlVdPdERhc+VOg32DwAAP7/V/CT+4vKtT8dUFCg8Hm370GDQISZVAJvGh3KPAy8oCoPW23fuXaaUDXahXZb4ha04XYbtwwc8/65K8wR57j5wKjfSJuSYtBp+3MS0BDPhFSZSAWwrHZGr+yp379YpVTeZ+XG7fFBeol3JPOY1xZ9VRmqqmxbFAbuzcxc//epyPNbOQdf5cTViWb1ZKcJhNoKF73jsRKNYxTqyg9Ceju1qcp0qzyQQXeNd5AhF67z1b3JdSod3sISYR/DJtzkIv6WGNTSnRnmhMoWJ+Z3mLAujSimWoM9ennjwAR7GuUBOvciSfeGj1+f38SsZWBODE3mcAmHtsII2/R7Xe1ghLbdJwra/ZiU3bEJbG7hKuu3f/0dUFqaChR+neqtvbPwblRBXTW+9QDV4Wft7/cQpkPYgWwtwjFgo/G+0XznmslDrvwO76I2yPuL9jzWc93pxGEMZmtA+JyoWRARWN8+1rd593VJrpPN8sH/i3ccAa9xCM6nR2PcSY1xB7mh88yEl+86INvqns4L7bBr0A3M2wJIMCOsSPkWwBLwoMe02XkQCWCzBZs199/uQhmT/B0IeK7P+6sWMfLhRv43e0Bqql+xc2x0SlU9jxTmrIQhaz879zlEZNDjB9fEgabqAiPgNSLZ0K0jc1binZhehhsEHQq/v5PiQozGbMwH8LPNS8jrTgJ3E149JBOvkF0PLHTWdW+UzeTOfdGW4WQwUbf8wcJGr829lMqqS5UZbN8ZJBvbBzTIZojVJDLIX400vLmraOkMtmjN/MzCPLjlzD1/jYquwS51aIxtpWNdII8TZv+pd6GYQRnhdu5+d47r5eKw9TaADARQYwesK2KubMYG4jjiO8bJv58GOd++7Iol5zxVrp3ND62MbU3yK5YRDOmXdT/soKN3RukWhWWF4dDkbEfDQZZ1k6SYbSs5xwbCwPO2fgDic+SnvWQCqR8loLCdbB/N4mVRXHaCthOgrEPg/1jHe+j2vvbP5NU5eeYExGtP6HH8lhcw2LNr/Dn+0LvvTgyrR/2MFNxN5wFWhgnbaOmjJ69ukvMcXoN3otM4PxzR06BwOELt6Q2ywdsw4Pt6HPglXVyD18jDj9dGF3tO4R4W76gKcWeuHXpVPo+u0VdvYeTcyx1vm4QdLVXeq05vlzxIFdHbfpjE+nxZ5rcr3C6Y4hRhuTuaN6c4qplIANP/g1ZOLFgVFwojFkXOcR2yXJR4sT1swO8tJuNlP5X7e2XVvq56e9TR1uzdpgNty1+QLgnj11LFVeKvHttHNgn+cagC3kM312/02LeAGmOJvqE312ibR9Q24Vfm4j3pnV4doehKJnHcl9HnI4KVph9kL1yEEz3lzSz5kx+bXgTNQXyrmiJKnk+wOO4Efvy/lwooAoZNb6ZtfnSkRKZsELuHLtyG/TBvdlAMNvHl+ZU2ZrVWT5Hr7Orv8iP3CJmdKn8t8/Et/mpAlJ1ygWXKBK5D9XTlZMn49anjHXSD7aUfVyOdDehtW1dzAnPVrE5Xy0wO6M7SeDtH1zwcEE13W9wuyUNsinvHNRt2ujwqb5+E7e8G+qocXa96eB0JpHbJnXuVI5B/1ebuZkkrmCGBsQY1QXTu2rYgIW0ltPj4sy/TR4JAkQ2HGGwVyz2dTw2YtoXc9NZtxnah1Yv8OsXZrqu0Acu5/+6fYGa2Eoh6zis/5AZpb7Ihix6sdy2oKVxfzCXJAnCyrmljmyl0X4JtgIPTLSRBX8p8Fl69A3ZnpoaaLfwLxtkbM3ZN+rCckiI6cUqw1KAjkw+1ykYqDDYuIUJITXGwhXaVMFFG8/YdJdr3BYQIAOKDwztwQen8z74/SsGHq8o+ZUvZXJMibbdMtZyG6vlSFqa3b1WP5DhYt+x32gE7HjGujkFj+B2vYm/C7vsuWV+AgE4pat4kuJg+ltqo5956E5YaebEY4a6CcUUtuTLVpxjKv0+NzLYzq8c074q/smgRtZq/vRCR4qT6q6PmA6XfTc3XIc1W23AO20wobXP2lf1Ln8DRIvn4+Zx6+B4l2uxz67mI1uj4dY+DdzFNjMv9yUr/N+OK9QeS+6GrtL3qakle3AVVPMkY5g/MNpROH+s5ISbmlQY4zAzHemkiP//H9BhR/4M+pZ/OxAZhTVgeY/kmPJ/A3j3N14o6xgddkNMvU1kWX/Nqvxgyc5NouPm/wzemz+GQ+LfVU0CLzXkSyV2BgxexumqzBKqC7tRxtz6fxX7p+Z3JKm91zgSfq39WiB8bNFzp3aa1KK6olRauXpRgQ1Dfy4ArzHJZ7XLc3+EZdr7ZPW7Gv0yU0ocXPPToJ3RLOcj4cidWaJkCWz8BAoXeoOCM/iPYGfGGsGoK0aQyTTtxXOuYZSsTeK/q94rsGfn+lNwWRQNGkFl7kLNO1HP9NAIEHLyRwIDdpum3xo8mlj7BhnLaAAedd79g/o9tTX/JYH8Asj/3MQ3tOax4p/T0noqSiYIq/sgyv1Uzyszd1vH1OH9/CUG05xwmAsTFVtKnCvA4/PUO4SkxqinZUSeh8P3+wSF0jgRIexsDKRe788GJejKc9QzQxuwjh6RcmF1RgFxkizK3mOj1h+vFLG6UgiRn5uBfHBVSa+4kOJSygQqYIETg0b4VRQuHlq3jKdqJNG/lbdH7Db7jPe0XzSKDfP2lPjtPFafbveRWY9jBtDnbmKd+3T3Ev5bL48f397T5q2tDZ8JN8Px5U3UN14KJqTh1Y5IPBzs7k9kzKsILZPBf3drW1LR+k9Sj5SYFg9ta5mF0Uy06Wcc7gVKa5QVf+9vBfp85KRUrk03yat+CQYy9pT5WbaVBeUSTOwndbe2e+7cL4wEJV9AzrrDutlgrEdLRsg+DnYPknBaCglsvmFAJ2QUHWqNH6iq0Ssa/J65P3kIrz06xYas6ipsK/NLIUrxjOfwInAdeHAk2weN57yg/HNx5mSFAluvRyXQhm61l/3+O1ivzwSBmuuzmvK/EZcBZNCwaCzf2xmvOIeNiW+uh+Q/nMtoAfzqBNlffixifJL2ObtfqycDChPSWCXTX5jbQumyOAIXhX5JJGQKnwS3XvH4VfP4i+GTmCMG/0rcV5LQO/7PZ5Phs9Igp/grW3Us5L8gT4f3zdxdA0oSnHmw1FAUdL0g3DdeNAA8Awu75/dwSzIxlaGUn11WXCbYTuJ3GtKFpStJCEpej3DFilpbkIwsnCd3Iq0ZZx8GIPoQsx6Ep7e7bb3Jxjse/QYfwK0lXeY7VUCelTQfZXAjf9TQ2WOHMW8mu90f9thz33Py3g2z4t5tmOk9hxAtxvlS2NxdT5H5f5s76BYZAsXrkZKE/rThGRQyqgukornRDwEnCVQvV/e1r3Xi/GAnjMQVQvF9vSo0rMwgWuP2fo/JR7njjQfCQLAqT5mdY5IErVbuYV/DZD85QNXCsPb8yii4PIyqG8KKnkI93D8NGMk1qy3jsnD2VHSQiTrbQUYWDPv9cxOKfjGtTvk+mv0CsxmE22imyFK0ziDwA4V+TkVzxkYVVwmvk/vLK7pRwekIUSHiCcpvBqOy6TmC6vUzCdXDrDV4AGsAleeljfE2JN1e5FOzBEi1K6rnoXnvAg4Y0WoCpFHkKvZJ4JuMu0qfBy2zo8JDjGBpVPx4bdDYIHwDSlA4sO7aEVP8F6GnUji6jLCAek0roxqZeNNZvs1LFal9NfzHswkLSc/QFnxRoN5LFsU8X9NH5s6noCtYFhSMbaTTpwTbzSdTE/bXs0On5NykCoOibW+58+kg5B8BUBpJN58WYd2U1qK4LXUC082dUABTlAAA=" alt=""></div>
+    <div class="pin-title" id="rqPinTitle">输入 4 位访问 PIN</div>
+    <div class="pin-sub">仅用于解锁智能问答，不保存输入 · 连错 5 次会退避</div>
+    <div class="pin-boxes" id="rqPinBoxes">
+      <input class="pin-box" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="PIN 第 1 位">
+      <input class="pin-box" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="PIN 第 2 位">
+      <input class="pin-box" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="PIN 第 3 位">
+      <input class="pin-box" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="PIN 第 4 位">
+    </div>
+    <div class="pin-msg" id="rqPinMsg" role="alert"></div>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="rqPinCancel" type="button">取消</button>
+      <button class="btn-primary" id="rqPinSubmit" type="button">解锁</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="rqToast" role="status"></div>
+</div>
+
+<!-- ======================================================================
+     RQ WIDGET SCRIPT · 智能问答（滚动锁不引入；仅本 IIFE 内部作用域）
+     ====================================================================== -->
+<script>
+(function(){
+  'use strict';
+  /* API 地址：
+     - 生产站 ai.neomingze.ccwu.cc → 独立问答子域 https://qa.neomingze.ccwu.cc（后端 ALLOWED_ORIGINS 默认已放行）
+     - 本地测试（127.0.0.1 / localhost）或其它同源部署 → 同源 ''；可用 window.__RADAR_QA_BASE__ 覆盖 */
+  const QA_OVERRIDE = (typeof window.__RADAR_QA_BASE__ === 'string') ? window.__RADAR_QA_BASE__.replace(/\/+$/, '') : null;
+  const HOST = location.hostname;
+  const API_BASE = QA_OVERRIDE !== null ? QA_OVERRIDE
+    : (HOST === 'ai.neomingze.ccwu.cc' ? 'https://qa.neomingze.ccwu.cc' : '');
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+  const state = {
+    token: sessionStorage.getItem('radar_token') || '',
+    tokenExp: parseInt(sessionStorage.getItem('radar_token_exp') || '0', 10),
+    unlocked: false,
+    drawerOpen: false,
+    sessionId: null,
+    sessions: [],
+    busy: false,
+  };
+
+  const el = {
+    shieldBtn: $('.brand-crest[role="button"]'), brandLockup: $('.brand-lockup'),
+    scrim: $('#rqScrim'), drawer: $('#rqDrawer'), messages: $('#rqMessages'),
+    chatView: $('#rqChatView'), historyView: $('#rqHistoryView'), historyList: $('#rqHistoryList'),
+    askForm: $('#rqAskForm'), qInput: $('#rqQInput'), sendBtn: $('#rqSendBtn'), charCount: $('#rqCharCount'),
+    btnHistory: $('#rqBtnHistory'), btnNew: $('#rqBtnNew'), btnClose: $('#rqBtnClose'), btnBackChat: $('#rqBtnBackChat'),
+    pinModal: $('#rqPinModal'), pinBoxes: $$('#rqRoot .pin-box'), pinMsg: $('#rqPinMsg'),
+    pinSubmit: $('#rqPinSubmit'), pinCancel: $('#rqPinCancel'), toast: $('#rqToast'),
+  };
+
+  /* ---------------- 基础工具 ---------------- */
+  let toastTimer = null;
+  function toast(msg){
+    el.toast.textContent = msg;
+    el.toast.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.toast.classList.remove('is-show'), 2600);
+  }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  /* 只允许 http/https 链接，防止 javascript: 等注入 */
+  function safeUrl(u){
+    try {
+      const url = new URL(String(u || ''), location.href);
+      if (url.protocol === 'http:' || url.protocol === 'https:') return url.href;
+    } catch (e) {}
+    return '';
+  }
+  function fmtTime(iso){
+    if (!iso) return '';
+    const t = new Date(iso);
+    if (isNaN(t)) return String(iso).slice(0, 16).replace('T', ' ');
+    const p = (n) => String(n).padStart(2, '0');
+    return `${t.getMonth() + 1}-${p(t.getDate())} ${p(t.getHours())}:${p(t.getMinutes())}`;
+  }
+  function setUnlockedUI(){
+    if (el.shieldBtn) el.shieldBtn.classList.toggle('rq-unlocked', state.unlocked);
+  }
+  function saveToken(token, exp){
+    state.token = token; state.tokenExp = exp || 0;
+    sessionStorage.setItem('radar_token', token);
+    sessionStorage.setItem('radar_token_exp', String(state.tokenExp));
+  }
+  function clearToken(){
+    state.token = ''; state.tokenExp = 0;
+    sessionStorage.removeItem('radar_token'); sessionStorage.removeItem('radar_token_exp');
+  }
+
+  async function api(path, opts){
+    opts = opts || {};
+    const headers = Object.assign({'Content-Type': 'application/json'}, opts.headers || {});
+    if (state.token) headers['Authorization'] = 'Bearer ' + state.token;
+    let resp;
+    try {
+      resp = await fetch(API_BASE + path, {method: opts.method || 'GET', headers, body: opts.body ? JSON.stringify(opts.body) : undefined});
+    } catch (e) {
+      return {ok: false, status: 0, data: {error: 'network', message: '连不上问答服务，请稍后再试'}};
+    }
+    let data = {};
+    try { data = await resp.json(); } catch (e) {}
+    return {ok: resp.ok, status: resp.status, data};
+  }
+
+  /* ---------------- PIN 弹窗 ---------------- */
+  let pinCooldownTimer = null, pinCooldownUntil = 0;
+  function openPin(){
+    clearPin();
+    el.pinMsg.textContent = '';
+    el.pinMsg.className = 'pin-msg';
+    el.pinModal.hidden = false;
+    el.scrim.hidden = false;
+    requestAnimationFrame(() => { el.scrim.classList.add('is-open'); el.pinBoxes[0].focus(); });
+  }
+  function closePin(){
+    el.pinModal.hidden = true;
+    if (!state.drawerOpen) { el.scrim.classList.remove('is-open'); setTimeout(() => { if (!state.drawerOpen && el.pinModal.hidden) el.scrim.hidden = true; }, 320); }
+  }
+  function clearPin(){ el.pinBoxes.forEach(b => { b.value = ''; b.classList.remove('is-filled'); }); el.pinSubmit.disabled = false; }
+  function pinValue(){ return el.pinBoxes.map(b => b.value).join(''); }
+
+  el.pinBoxes.forEach((box, idx) => {
+    box.addEventListener('input', () => {
+      box.value = box.value.replace(/\D/g, '').slice(0, 1);
+      box.classList.toggle('is-filled', !!box.value);
+      if (box.value && idx < el.pinBoxes.length - 1) el.pinBoxes[idx + 1].focus();
+      if (pinValue().length === 4) submitPin();
+    });
+    box.addEventListener('keydown', (e) => {
+      if (e.key === 'Backspace' && !box.value && idx > 0) { el.pinBoxes[idx - 1].focus(); el.pinBoxes[idx - 1].value = ''; el.pinBoxes[idx - 1].classList.remove('is-filled'); e.preventDefault(); }
+      if (e.key === 'Enter') { e.preventDefault(); if (pinValue().length === 4) submitPin(); }
+      if (e.key === 'ArrowLeft' && idx > 0) el.pinBoxes[idx - 1].focus();
+      if (e.key === 'ArrowRight' && idx < 3) el.pinBoxes[idx + 1].focus();
+    });
+    box.addEventListener('paste', (e) => {
+      const txt = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 4);
+      if (txt) {
+        e.preventDefault();
+        txt.split('').forEach((ch, i) => { const b = el.pinBoxes[i]; b.value = ch; b.classList.add('is-filled'); });
+        (el.pinBoxes[Math.min(txt.length, 3)]).focus();
+        if (txt.length === 4) submitPin();
+      }
+    });
+    box.addEventListener('focus', () => box.select());
+  });
+
+  function startCooldown(seconds){
+    pinCooldownUntil = Date.now() + seconds * 1000;
+    el.pinSubmit.disabled = true;
+    el.pinBoxes.forEach(b => b.disabled = true);
+    clearInterval(pinCooldownTimer);
+    const tick = () => {
+      const left = Math.ceil((pinCooldownUntil - Date.now()) / 1000);
+      if (left <= 0) {
+        clearInterval(pinCooldownTimer);
+        el.pinSubmit.disabled = false;
+        el.pinBoxes.forEach(b => { b.disabled = false; });
+        el.pinMsg.textContent = '可以重新输入 PIN';
+        el.pinMsg.className = 'pin-msg is-info';
+        el.pinBoxes[0].focus();
+      } else {
+        el.pinMsg.textContent = `尝试次数过多，请 ${left} 秒后再试`;
+      }
+    };
+    tick();
+    pinCooldownTimer = setInterval(tick, 500);
+  }
+
+  let pinSubmitting = false;
+  async function submitPin(){
+    if (pinSubmitting) return;
+    const pin = pinValue();
+    if (!/^\d{4}$/.test(pin)) { el.pinMsg.textContent = '请输入 4 位数字 PIN'; return; }
+    pinSubmitting = true; el.pinSubmit.disabled = true;
+    const r = await api('/api/radar/pin', {method: 'POST', body: {pin}});
+    pinSubmitting = false;
+    if (r.ok && r.data.ok) {
+      saveToken(r.data.token, r.data.expires_at);
+      state.unlocked = true; setUnlockedUI();
+      clearPin(); closePin(); openDrawer();
+      return;
+    }
+    clearPin();
+    if (r.status === 429) {
+      startCooldown(Math.max(1, r.data.retry_after || 30));
+    } else if (r.status === 401) {
+      el.pinSubmit.disabled = false;
+      el.pinMsg.className = 'pin-msg';
+      const left = r.data.attempts_left_before_backoff;
+      el.pinMsg.textContent = (left != null && left > 0) ? `PIN 不对，再错 ${left} 次会触发退避` : 'PIN 不对';
+      el.pinBoxes[0].focus();
+    } else if (r.status === 503) {
+      el.pinMsg.className = 'pin-msg';
+      el.pinMsg.textContent = '服务端未配置 RADAR_PIN（需设置环境变量后启动）';
+      el.pinSubmit.disabled = false;
+    } else {
+      el.pinMsg.className = 'pin-msg';
+      el.pinMsg.textContent = r.data.message || '校验失败，请稍后再试';
+      el.pinSubmit.disabled = false;
+    }
+  }
+  el.pinSubmit.addEventListener('click', submitPin);
+  el.pinCancel.addEventListener('click', closePin);
+
+  /* ---------------- 抽屉开关 ---------------- */
+  function openDrawer(){
+    showChatView();
+    el.drawer.classList.add('is-open');
+    el.drawer.setAttribute('aria-hidden', 'false');
+    el.scrim.hidden = false; requestAnimationFrame(() => el.scrim.classList.add('is-open'));
+    state.drawerOpen = true;
+    setTimeout(() => { try { el.qInput.focus({preventScroll: true}); } catch(e){} }, 320);
+    loadSessions();
+  }
+  function closeDrawer(){
+    state.drawerOpen = false;
+    el.drawer.classList.remove('is-open');
+    el.drawer.setAttribute('aria-hidden', 'true');
+    el.scrim.classList.remove('is-open');
+    try { el.qInput.blur(); } catch (e) {}
+    setTimeout(() => { if (!state.drawerOpen && el.pinModal.hidden) el.scrim.hidden = true; }, 320);
+  }
+  function showChatView(){ el.chatView.hidden = false; el.historyView.hidden = true; }
+  function showHistoryView(){ el.chatView.hidden = true; el.historyView.hidden = false; loadSessions(); }
+
+  el.btnClose.addEventListener('click', closeDrawer);
+  el.scrim.addEventListener('click', () => { if (!el.pinModal.hidden) closePin(); else closeDrawer(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { if (!el.pinModal.hidden) closePin(); else if (state.drawerOpen) closeDrawer(); }
+  });
+  el.btnHistory.addEventListener('click', showHistoryView);
+  el.btnBackChat.addEventListener('click', showChatView);
+
+  async function onShieldActivate(){
+    if (!el.shieldBtn) return;
+    if (state.unlocked) { state.drawerOpen ? closeDrawer() : openDrawer(); return; }
+    if (state.token) {
+      const r = await api('/api/radar/sessions');
+      if (r.ok) { state.unlocked = true; setUnlockedUI(); openDrawer(); return; }
+      clearToken();
+    }
+    openPin();
+  }
+  /* 红盾（role=button）可鼠标点、可键盘 Enter/Space；点品牌文字也等效 */
+  if (el.brandLockup) {
+    el.brandLockup.addEventListener('click', onShieldActivate);
+  } else if (el.shieldBtn) {
+    el.shieldBtn.addEventListener('click', onShieldActivate);
+  }
+  if (el.shieldBtn) {
+    el.shieldBtn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); onShieldActivate(); }
+    });
+  }
+
+  /* ---------------- 消息渲染 ---------------- */
+  const KIND_CLASS = {'原文': 'k-orig'};
+  function renderAnswer(text, msgId){
+    const raw = String(text || '');
+    const lines = raw.split(/\r?\n/);
+    const out = [];
+    lines.forEach((line) => {
+      let t = line.trim();
+      if (!t) { out.push('<span class="line" style="height:6px"></span>'); return; }
+      let cls = 'line';
+      if (/^[-•·]\s+/.test(t)) { t = t.replace(/^[-•·]\s+/, ''); cls = 'line md-li'; }
+      else if (/^\d+[.、)]\s+/.test(t)) { cls = 'line md-li'; }
+      t = t.replace(/^#{1,4}\s+/, '');
+      let html = esc(t);
+      html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+      html = html.replace(/\[(\d{1,2})\]([。，、；：！？）】》.,;:!?]?)/g, (m, n, p) => `<span class="cite-keep"><button class="cite-ref" type="button" data-n="${n}" data-msg="${esc(msgId)}">${n}</button>${p}</span>`);
+      html = html.replace(/\[([^\[\]<>]{1,4})\]/g, '<span class="cite-keep">[$1]</span>');
+      out.push(`<span class="${cls}">${html}</span>`);
+    });
+    return out.join('');
+  }
+
+  function renderStatCard(sql){
+    if (!sql) return '';
+    if (sql.kind === 'signals') {
+      return `<div class="stat-card"><div class="stat-head"><b>结构化统计 · 行业动态</b><span>SQL 精确计数</span></div>
+        <div class="stat-grid"><div class="stat-cell"><span class="k">条数</span><span class="v">${esc(sql.total_count)}</span></div></div>
+        <div class="stat-label">筛选：${esc(sql.label || '')}</div></div>`;
+    }
+    if (sql.total_count == null) return '';
+    const fmt = (n) => Number(n).toLocaleString('en-US', {maximumFractionDigits: 2});
+    const groups = Array.isArray(sql.groups) && sql.groups.length ? `
+      <div class="stat-groups">${sql.groups.slice(0, 8).map(g => `<div class="stat-group-row"><span>${esc(g.key)} · ${esc(g.n)} 笔（未披露 ${esc(g.undisclosed)}）</span><b>${esc(fmt(g.sum_usd_m))} M USD · ${esc(fmt(g.sum_rmb_yi))} 亿元</b></div>`).join('')}</div>` : '';
+    return `<div class="stat-card">
+      <div class="stat-head"><b>结构化统计 · SQL 精确计算</b><span>1 USD = 7.25 CNY</span></div>
+      <div class="stat-grid">
+        <div class="stat-cell"><span class="k">总笔数</span><span class="v">${esc(sql.total_count)}</span><span class="s">投融资交易</span></div>
+        <div class="stat-cell"><span class="k">已披露</span><span class="v">${esc(sql.disclosed_count)} 笔</span><span class="s">合计 ${esc(fmt(sql.sum_usd_m))} M USD</span></div>
+        <div class="stat-cell"><span class="k">未披露</span><span class="v">${esc(sql.undisclosed_count)} 笔</span><span class="s">不计入合计</span></div>
+        <div class="stat-cell"><span class="k">折合人民币</span><span class="v">${esc(fmt(sql.sum_rmb_yi))} 亿</span><span class="s">已披露口径</span></div>
+      </div>
+      ${groups}
+      <div class="stat-label">筛选：${esc(sql.label || '')}</div>
+    </div>`;
+  }
+
+  function renderCitationCard(c, msgId){
+    const kindCls = KIND_CLASS[c.kind] || '';
+    const href = safeUrl(c.source_url);
+    const hasUrl = !!href;
+    const tag = hasUrl ? 'a' : 'div';
+    const attrs = hasUrl ? ` href="${esc(href)}" target="_blank" rel="noopener noreferrer"` : '';
+    return `<${tag} class="cite-card" id="cite-${esc(msgId)}-${esc(c.n)}"${attrs}>
+      <div class="cite-top">
+        <span class="cite-num">${esc(c.n)}</span>
+        <span class="cite-kind ${kindCls}">${esc(c.kind || '来源')}</span>
+        <span class="cite-date">${esc(c.date || '')}${c.ref_id ? ' · ' + esc(c.ref_id) : ''}</span>
+      </div>
+      <div class="cite-title">${esc(c.title || '')}</div>
+      ${c.snippet ? `<div class="cite-snip">${esc(c.snippet)}</div>` : ''}
+      ${hasUrl ? `<span class="cite-link">查看原文<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>` : ''}
+    </${tag}>`;
+  }
+
+  let msgSeq = 0;
+  function nextMsgId(){ msgSeq += 1; return 'm' + Date.now().toString(36) + msgSeq; }
+
+  function appendUser(text){
+    const wrap = document.createElement('div');
+    wrap.className = 'msg msg-user';
+    wrap.innerHTML = `<div class="bubble-user">${esc(text)}</div>`;
+    el.messages.appendChild(wrap);
+    scrollToBottom();
+  }
+
+  function appendBot(payload, presetId){
+    clearEmptyState();
+    const msgId = presetId || nextMsgId();
+    const wrap = document.createElement('div');
+    wrap.className = 'msg msg-bot';
+    wrap.dataset.msgId = msgId;
+    const mode = payload.mode || '';
+    const modeCls = ['sql', 'rag', 'refuse'].includes(mode) ? mode : '';
+    const modeLabel = mode === 'sql' ? 'SQL 精确统计' : (mode === 'rag' ? '检索 + 生成' : (mode === 'refuse' ? '库内无记录' : mode));
+    const cites = payload.citations || [];
+    const citesHtml = cites.length ? `<div class="citations"><div class="citations-title">来源引用 · ${cites.length} 条</div>${cites.map(c => renderCitationCard(c, msgId)).join('')}</div>` : '';
+    wrap.innerHTML = `<div class="bubble-bot ${payload.isError ? 'is-error' : ''}">
+        <div class="bot-answer">${renderAnswer(payload.answer || '', msgId)}</div>
+        ${payload.sql ? renderStatCard(payload.sql) : ''}
+        ${citesHtml}
+        <div class="bot-foot">
+          ${modeLabel ? `<span class="mode-tag ${modeCls}">${esc(modeLabel)}</span>` : ''}
+          ${payload.meta && payload.meta.timings ? `<span>${esc(payload.meta.timings.total_ms || 0)} ms</span>` : ''}
+          ${cites.length ? '<span>点 [编号] 跳到来源卡</span>' : ''}
+        </div>
+      </div>`;
+    el.messages.appendChild(wrap);
+    // 回答较长（含统计卡 + 多张来源卡）时，把最新回答的顶部滚到视口最上方，先看到答案与数字
+    requestAnimationFrame(() => {
+      const mr = el.messages.getBoundingClientRect();
+      const wr = wrap.getBoundingClientRect();
+      const target = el.messages.scrollTop + (wr.top - mr.top) - 8;
+      el.messages.scrollTo({top: Math.max(0, target), behavior: 'smooth'});
+    });
+    return msgId;
+  }
+
+  function appendTyping(){
+    clearEmptyState();
+    const wrap = document.createElement('div');
+    wrap.className = 'msg msg-bot';
+    wrap.id = 'typingRow';
+    wrap.innerHTML = `<div class="bubble-bot"><span class="typing"><i></i><i></i><i></i>&nbsp;正在检索证据并生成回答…</span></div>`;
+    el.messages.appendChild(wrap);
+    scrollToBottom();
+  }
+  function removeTyping(){ const t = document.getElementById('typingRow'); if (t) t.remove(); }
+  function scrollToBottom(){ requestAnimationFrame(() => { el.messages.scrollTop = el.messages.scrollHeight; }); }
+
+  function renderEmptyState(){
+    el.messages.innerHTML = `<div class="rq-empty-state" id="rqEmptyState">
+      <div class="es-badge">问</div>
+      <h3>直接问，用大白话</h3>
+      <p>投融资统计 · 具体事件 / 漏洞 / 政策 · 行业术语<br>回答只依据站内证据，每条带原文链接</p>
+      <div class="suggestions">
+        <button class="suggestion" type="button" data-q="2026年12月有哪些融资？总额多少？">2026年12月有哪些融资？总额多少？</button>
+        <button class="suggestion" type="button" data-q="今年国内 AI 安全融资一共多少笔、总额多少？">今年国内 AI 安全融资一共多少笔、总额多少？</button>
+        <button class="suggestion" type="button" data-q="PaperCut 12 月 29 日安全公告修了几个漏洞，最严重的两个多少分？">PaperCut 12 月 29 日安全公告修了几个漏洞？</button>
+        <button class="suggestion" type="button" data-q="后量子密码（PQC）是什么？对政企有什么用？">后量子密码（PQC）是什么？对政企有什么用？</button>
+      </div>
+    </div>`;
+  }
+  function clearEmptyState(){ const e = document.getElementById('rqEmptyState'); if (e) e.remove(); }
+
+  el.messages.addEventListener('click', (e) => {
+    const ref = e.target.closest('.cite-ref');
+    if (ref) {
+      const card = document.getElementById(`cite-${ref.dataset.msg}-${ref.dataset.n}`);
+      if (card) {
+        card.scrollIntoView({behavior: 'smooth', block: 'center'});
+        card.classList.remove('is-flash');
+        void card.offsetWidth;
+        card.classList.add('is-flash');
+      }
+      return;
+    }
+    const sug = e.target.closest('.suggestion');
+    if (sug) askQuestion(sug.dataset.q);
+  });
+
+  /* ---------------- 提问 ---------------- */
+  async function askQuestion(q){
+    q = (q || '').trim();
+    if (!q) return;
+    if (state.busy) { toast('正在回答上一个问题，请稍候'); return; }
+    if (q.length > 1000) { toast('问题太长了（最多 1000 字）'); return; }
+    if (!state.drawerOpen) openDrawer();
+    showChatView();
+    state.busy = true;
+    el.sendBtn.disabled = true;
+    appendUser(q);
+    el.qInput.value = ''; autoResize(); updateCount();
+    appendTyping();
+    const r = await api('/api/radar/ask', {method: 'POST', body: {question: q, session_id: state.sessionId}});
+    removeTyping();
+    state.busy = false; el.sendBtn.disabled = false;
+    if (r.ok && r.data.ok) {
+      state.sessionId = r.data.session_id;
+      appendBot({answer: r.data.answer, mode: r.data.mode, citations: r.data.citations, sql: r.data.sql, meta: r.data.meta});
+      loadSessions();
+    } else if (r.status === 401) {
+      state.unlocked = false; clearToken(); setUnlockedUI();
+      appendBot({answer: '登录已过期，请重新点击红盾输入 PIN。', mode: '', citations: [], isError: true});
+      openPin();
+    } else if (r.status === 429) {
+      appendBot({answer: r.data.message || '正在回答上一个问题，请稍候再试。', mode: '', citations: [], isError: true});
+    } else {
+      appendBot({answer: (r.data && (r.data.message || r.data.error)) || '提问失败，请稍后再试。', mode: '', citations: [], isError: true});
+    }
+    setTimeout(() => { try { el.qInput.focus({preventScroll: true}); } catch(e){} }, 60);
+  }
+
+  el.askForm.addEventListener('submit', (e) => { e.preventDefault(); askQuestion(el.qInput.value); });
+  el.qInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); askQuestion(el.qInput.value); }
+  });
+  function autoResize(){ el.qInput.style.height = 'auto'; el.qInput.style.height = Math.min(el.qInput.scrollHeight, 132) + 'px'; }
+  function updateCount(){ el.charCount.textContent = `${el.qInput.value.length} / 1000`; }
+  el.qInput.addEventListener('input', () => { autoResize(); updateCount(); });
+
+
+
+  /* ---------------- 会话历史 ---------------- */
+  async function loadSessions(){
+    const r = await api('/api/radar/sessions');
+    if (!r.ok) return;
+    state.sessions = r.data.sessions || [];
+    renderHistoryList();
+  }
+  function renderHistoryList(){
+    if (!state.sessions.length) {
+      el.historyList.innerHTML = `<div class="hist-empty">还没有历史对话<br>回到对话里问第一个问题吧</div>`;
+      return;
+    }
+    el.historyList.innerHTML = state.sessions.map(s => `
+      <div class="hist-item ${s.id === state.sessionId ? 'is-active' : ''}" data-id="${esc(s.id)}">
+        <button class="hist-main" type="button" data-act="open">
+          <span class="hist-title">${esc(s.title || '新对话')}</span>
+          <span class="hist-meta">${esc(s.message_count || 0)} 条消息 · ${esc(fmtTime(s.updated_at))}</span>
+        </button>
+        <button class="hist-del" type="button" data-act="del" aria-label="删除这条对话" title="删除">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+        </button>
+      </div>`).join('');
+  }
+  el.historyList.addEventListener('click', async (e) => {
+    const item = e.target.closest('.hist-item');
+    if (!item) return;
+    const sid = item.dataset.id;
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    if (btn.dataset.act === 'del') {
+      const s = state.sessions.find(x => x.id === sid);
+      if (!confirm(`删除对话「${(s && s.title) || '新对话'}」？删除后无法恢复。`)) return;
+      const r = await api('/api/radar/sessions/' + encodeURIComponent(sid), {method: 'DELETE'});
+      if (r.ok) {
+        toast('已删除');
+        if (state.sessionId === sid) { state.sessionId = null; renderEmptyState(); }
+        await loadSessions();
+      } else toast('删除失败，请稍后重试');
+      return;
+    }
+    if (btn.dataset.act === 'open') await openSession(sid);
+  });
+
+  async function openSession(sid){
+    const r = await api('/api/radar/sessions/' + encodeURIComponent(sid));
+    if (!r.ok) { toast('读取对话失败'); return; }
+    state.sessionId = sid;
+    el.messages.innerHTML = '';
+    const msgs = r.data.messages || [];
+    if (!msgs.length) renderEmptyState();
+    msgs.forEach((m) => {
+      appendUser(m.question);
+      appendBot({answer: m.answer, mode: m.mode, citations: m.citations || [], sql: m.sql || null, meta: null}, 'h' + m.id);
+    });
+    showChatView();
+    loadSessions();
+    scrollToBottom();
+  }
+
+  el.btnNew.addEventListener('click', () => {
+    state.sessionId = null;
+    renderEmptyState();
+    showChatView();
+    loadSessions();
+    try { el.qInput.focus(); } catch(e){}
+  });
+
+  /* ---------------- 启动 ---------------- */
+  renderEmptyState();
+  updateCount();
+  setUnlockedUI();
+  if (state.token && state.tokenExp && Date.now() / 1000 < state.tokenExp) {
+    api('/api/radar/sessions').then((r) => {
+      if (r.ok) { state.unlocked = true; setUnlockedUI(); }
+      else if (r.status === 401) { clearToken(); }
+    });
+  } else if (state.token) {
+    clearToken();
+  }
+})();
+</script>
+
 </body>
 </html>
