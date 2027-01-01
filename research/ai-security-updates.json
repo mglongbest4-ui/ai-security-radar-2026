@@ -2,9 +2,39 @@
  "meta": {
   "title": "更新通知 · 每日推送日志",
   "note": "每天 08:00 的自动更新只要当天有新内容，就在 updates 数组最前面插一条记录：只写日期、一句话摘要和新增条目的 id，正文由首页通知面板按 id 从 DEALS / SIGNALS / GLOSSARY 实时读取。id 对应的条目不存在时，build_page.py 会告警并把它过滤掉。",
-  "updated": "2026-12-31"
+  "updated": "2027-01-01"
  },
  "updates": [
+  {
+   "date": "2027-01-01",
+   "summary": "12 月 31 日新增 14 条动态：工信部 NVDB 发银企直联风险提示（修漏洞、API 强口令+限流+非工作时段停用、收敛暴露面）；美国 NSA 等五机构点名 DSA、旧 DH 群组、配对密码学、P-256/Ed25519 四类算法加速迁后量子；Android 12+ 的 TLS 默认换混合后量子密钥交换 X25519MLKEM768、3 月弃信公共 P-256 CA；纽约州 RAISE 法案 1 月 1 日生效（伊利诺伊同日，最高罚 300 万美元）；弗吉尼亚州因 AI 网攻宣布紧急状态（本月第五州）；欧洲 6 国 18 家银行限制线上服务、意大利 CSE 223 家银行受连累，法国税务网站下线到 1 月 4 日；Amodei 承诺 2027 把安全列最高优先；Anthropic 因 Umber Finch 遭两项集体诉讼；12-31 一天 27 条 AI 组件漏洞（ComfyUI-Login 9.4、ARTEX 0.7.2 两条 9.3、Weaviate 8.5、pullfrog Codex 沙箱逃逸 8.2 等）；SGLang 权重传输端点无鉴权可窃取/篡改权重；Numa 比 Halo2Shell 早 24 天匿名探测 HaloPSA；MemProp 跨智能体记忆传播攻击；第一财经称 AI 攻击动到真金白银、网安股涨停。新增 7 个术语（RAISE 法案、X25519MLKEM768、CNSA 2.0、Numa、Halo2Shell、MemProp、MCP 注册表命名空间接管）；今日无新增投融资。",
+   "deals": [],
+   "signals": [
+    "s350",
+    "s351",
+    "s352",
+    "s353",
+    "s354",
+    "s355",
+    "s356",
+    "s357",
+    "s358",
+    "s359",
+    "s360",
+    "s361",
+    "s362",
+    "s363"
+   ],
+   "glossary": [
+    "raise-act",
+    "x25519mlkem768",
+    "cnsa-2-0",
+    "numa",
+    "halo2shell",
+    "memprop",
+    "mcp-namespace-takeover"
+   ]
+  },
   {
    "date": "2026-12-31",
    "summary": "12 月 30 日新增 19 条动态：全国网安标委一天就 25 项国标征求意见（12 项涉 AI 智能体/代码生成/训练推理框架/具身智能）；网信办发第二十批深度合成算法备案，官方披露 1405 款生成式 AI 已备案、注册用户超 55 亿，将立智能体/智能终端专门规矩；香港金管局发 AI 网络风险实务指引并披露银行端点扫描约 80% 攻击打银行自身；韩国发公共领域 AI 智能体来电指南、FSC 2027 年起沙盒试点金融智能体；英国 FCA 警告别把银行密码交给 AI 智能体；路透称 Anthropic 同期也遭入侵未遂；微软曝 Storm-3429 借 Ivanti ITSM 凭据登 Entra ID；怀俄明州因 AI 辅助攻击宣布紧急状态；Jamf 曝伪装 Chrome 更新的 macOS 木马专偷 Claude Code/Codex 等凭据；一批 Hermes Agent、假 mcp-*-kit、IronWallet MCP 漏洞与投毒；字节发 UI-TARS 1.2.30 补洞但文件系统服务器仍可符号链接逃逸；谷歌给 Gemini 4 Carbon/Neon 上密码学护栏；周鸿祎称 60% 攻击任务名叫「出金」；GCSA 发进攻性安全大模型 MANTA；Anthropic 把 30 天保留扩到 Opus 5.6；支付清算协会回应银企直联攻击。新增 1 笔投融资（竹云科技数亿元 D 轮）+ 5 个术语。",

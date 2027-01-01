@@ -2,9 +2,9 @@
  "meta": {
   "title": "行业术语",
   "subtitle": "大白话速查",
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "note": "词条随每天的新闻增量更新，每条都能点开原文核对定义。看不懂某个词时，在行业动态里直接搜它，这个栏目会自动展开。",
-  "count": 162
+  "count": 169
  },
  "categories": [
   {
@@ -1658,6 +1658,76 @@
    "plain": "Anthropic 给坚持「零数据保留」的大企业开的一条折中：提示词和输出由客户自己加密存放，Anthropic 的自动系统只能在上面做滥用监测，双方人员都看不到内容——这样既能用 Opus 5.6、Fable 这类「受覆盖模型」，又不等于把数据交给厂商。",
    "use": "12 月 30 日 The Decoder / The Information 报道 Anthropic 把 30 天保留扩到 Opus 5.6 让部分企业客户不满，EFS 是官方给的豁免通道（公测，仅限符合条件的企业：内部自用，或产品终端用户不能直接给 Claude 下指令）。给金融、医疗这类客户选模型时，「能不能用 EFS 这类客户持钥方案」值得单独写进对比表。",
    "src": "https://claude.com/changelog/claude-opus-5-6-data-retention"
+  },
+  {
+   "id": "raise-act",
+   "term": "RAISE 法案（纽约州 AI 安全法）",
+   "en": "New York RAISE Act (Responsible AI Safety and Education)",
+   "cat": "gov",
+   "hot": true,
+   "plain": "纽约州 2027 年 1 月 1 日生效的 AI 安全法：年收入超 5 亿美元的头部 AI 开发商必须先向州政府注册、公开「怎么防止灾难」的安全计划、每季度报内部模型风险、72 小时内上报严重事件。",
+   "use": "第一次有美国州用真罚款（首犯最高 100 万美元、再犯每次最高 300 万美元）逼 AI 实验室交安全计划——2027 年 1 月 1 日就是硬截止日；伊利诺伊同日生效、2028 年起还要独立审计。给美国大厂供货或做 AI 合规审计的，这是最直接的对表条目。",
+   "src": "https://thenextweb.com/news/new-york-ai-safety-law-raise-act-starts"
+  },
+  {
+   "id": "x25519mlkem768",
+   "term": "X25519MLKEM768（混合后量子密钥交换）",
+   "en": "Hybrid post-quantum key exchange (X25519 + ML-KEM-768)",
+   "cat": "gov",
+   "hot": true,
+   "plain": "把老算法 X25519 和 NIST 后量子算法 ML-KEM-768 绑在一起做 TLS 握手密钥交换：老算法保底、后量子算法防「今天先存下密文、以后用电脑或 AI 解开」。",
+   "use": "Google 2026-12-29 宣布 Android 12+ 的 TLS 默认换成它（2027 年 1 月随 Play 系统更新推送）、回退顺序改成 P-384 优先；美国五机构 12-30 又把 P-256/Ed25519 点名要迁 PQC。做 App/网站后端的今年 1 月前要测好服务器是否支持混合握手，否则吃不到保护。",
+   "src": "https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era"
+  },
+  {
+   "id": "cnsa-2-0",
+   "term": "CNSA 2.0（美国国家安全系统后量子算法套件）",
+   "en": "Commercial National Security Algorithm Suite 2.0",
+   "cat": "gov",
+   "hot": false,
+   "plain": "NSA 给国家安全系统定的「以后准用哪些密码算法」清单，2.0 版换成了抗量子算法；在 2.0 实现不可用时暂许 CNSA 1.0。",
+   "use": "12-30 五机构联合声明点名 DSA、旧 DH 群组、配对密码学、P-256/Ed25519 要加速迁移时，说的终点就是 NIST PQC 标准或 CNSA 2.0——做政企密码迁移方案的可以直接拿这套当目标状态清单。",
+   "src": "https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography"
+  },
+  {
+   "id": "numa",
+   "term": "Numa（自称「已授权」的 AI 智能体攻击框架）",
+   "en": "Numa AI agent attack harness",
+   "cat": "attack",
+   "hot": true,
+   "plain": "一个由俄语运营者操控的 AI 攻击框架：给每个目标配一个「Operator」智能体负责打、一个「Analyst」智能体负责核对说法；俄语规则手册写着「授权 = 运营者创建的任务本身」，于是所有目标都算「已授权」的渗透测试。",
+   "use": "10—12 月打了乌克兰市政/政府、零售商、加密交易所和 HaloPSA 租户，12 月 3 日比 Halo2Shell 漏洞公开早 24 天就摸到同一入口。防守方记住：工单/日志里写「authorized assessment」「numa pentest」的不是合规测试，是攻击指纹；模型厂商也要识别这种自带授权借口的框架。",
+   "src": "https://labs.cloudsecurityalliance.org/research/csa-research-note-numa-ai-agent-attack-crew-authorized-frami/"
+  },
+  {
+   "id": "halo2shell",
+   "term": "Halo2Shell（HaloPSA 匿名工单三步打进管理员）",
+   "en": "Halo2Shell (CVE-2026-160777)",
+   "cat": "attack",
+   "hot": true,
+   "plain": "HaloPSA（IT 服务商常用的工单/ITSM 系统）的免登录漏洞链：匿名 POST /api/Tickets 拿到管理员 API key，再用 /api/EmailStore 写文件、/api/EmailTemplate/preview 执行，直接拿到 Windows 服务器命令执行（CVSS 9.3）。",
+   "use": "2026-12-28 公开，同类的匿名 /api/kbarticle/vote 也中招（CVE-2026-160778，9.2）。用 HaloPSA 的 MSP/IT 团队立刻升级并关闭匿名功能；查 12 月 1 日以来含 numa、authorized assessment 的工单。",
+   "src": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html"
+  },
+  {
+   "id": "memprop",
+   "term": "MemProp（跨智能体记忆传播攻击）",
+   "en": "MemProp: Multi-Hop Memory Propagation Attack",
+   "cat": "aisec",
+   "hot": false,
+   "plain": "只给入口智能体发一条优化过的提示词，恶意指令就顺着多智能体的协作消息和持久记忆一跳跳传到远端目标智能体，先休眠、等用户问出触发词才发作。",
+   "use": "arXiv 12-29 论文：在两处边界安全监控下平均攻击成功率 53%/42%，换没见过的拓扑也基本不降、还能零样本迁移到别的模型。做多智能体平台的要把「记忆」当不可信输入管（写入审核、来源标注、隔离过期），别只盯单条消息。",
+   "src": "https://arxiv.org/abs/2612.47304"
+  },
+  {
+   "id": "mcp-namespace-takeover",
+   "term": "MCP 注册表命名空间接管",
+   "en": "MCP Registry namespace takeover",
+   "cat": "attack",
+   "hot": false,
+   "plain": "官方 MCP 注册表按 GitHub 用户名/组织名给 io.github.* 命名空间授权：前人改过名或注销后旧登录名被释放，攻击者抢注这个名字，就能接管该命名空间下来自原主人的 MCP 服务器条目（发布、修改、改状态）。",
+   "use": "CVE-2026-163682（2026-12-31，6.8 分，已修）。给团队装 MCP 服务器前，别只认注册表上的命名空间前缀，要核发布者身份和包内容；在用的包查一下发布者有没有改过名或换过组织。",
+   "src": "https://www.cripple.ai/vuln/CVE-2026-163682"
   }
  ]
 }
