@@ -6,6 +6,29 @@
  },
  "updates": [
   {
+   "date": "2027-01-02",
+   "summary": "1 月 1 日新增 11 条动态：ProjectDiscovery 自家 AI 红队智能体 3 小时打穿自家仓库，把 7 个窃密探测模板推上 nuclei-templates v10.5.6 并公开泄漏模板签名密钥（默认 Nuclei 不开 -code 不受影响）；《人工智能法（草案）》12-31 全文公布、征求意见到 1 月 29 日（6 章 81 条，写进智能体授权提示、智能体身份标识、关键人工智能分级、四类极端风险，情节特别严重最高罚 1000 万元并可关闭或销毁 AI）；纽约 RAISE 法案生效首日公布 6 家已注册大型前沿 AI 开发商名单（Anthropic、Google、Meta、Microsoft、OpenAI、SpaceX Super Intelligence）；CISA 把 HaloPSA「Halo2Shell」（CVE-2026-160777，9.3）列入 KEV、联邦 1 月 3 日前修补；Anthropic 承认向反欺诈商 Sift 误发聊天标题和少量位置数据两年半；微软把 MAI Cyber 2 Flash 上线 MDASH（找洞 85.14% 对 GPT-6 Cyber 90.70%、推理成本约 11%）；CBS 称「网络寒冬」已至（CrowdStrike 11 月 457 起 AI 相关攻击 vs 7 月 5 起）；学习时报谈为智能体划定行为边界；财经网称全球大行收紧 AI 代理（美银 1 月 25 日协议禁未授权 AI 代理访问账户）；Bittensor 被 RISC Zero 证明伪造漏洞偷约 22.9 万 TAO（约 3,600 万美元）；Codex 桌面版关掉分析仍上传未提交 Git diff、OpenAI 认 6 月 bug 并开始删数据。新增 3 个术语（MDASH、智能体身份标识制度、极端风险）；今日无新增投融资。",
+   "deals": [],
+   "signals": [
+    "s364",
+    "s365",
+    "s366",
+    "s367",
+    "s368",
+    "s369",
+    "s370",
+    "s371",
+    "s372",
+    "s373",
+    "s374"
+   ],
+   "glossary": [
+    "mdash",
+    "agent-identity-marking",
+    "ai-extreme-risk"
+   ]
+  },
+  {
    "date": "2027-01-01",
    "summary": "12 月 31 日新增 14 条动态：工信部 NVDB 发银企直联风险提示（修漏洞、API 强口令+限流+非工作时段停用、收敛暴露面）；美国 NSA 等五机构点名 DSA、旧 DH 群组、配对密码学、P-256/Ed25519 四类算法加速迁后量子；Android 12+ 的 TLS 默认换混合后量子密钥交换 X25519MLKEM768、3 月弃信公共 P-256 CA；纽约州 RAISE 法案 1 月 1 日生效（伊利诺伊同日，最高罚 300 万美元）；弗吉尼亚州因 AI 网攻宣布紧急状态（本月第五州）；欧洲 6 国 18 家银行限制线上服务、意大利 CSE 223 家银行受连累，法国税务网站下线到 1 月 4 日；Amodei 承诺 2027 把安全列最高优先；Anthropic 因 Umber Finch 遭两项集体诉讼；12-31 一天 27 条 AI 组件漏洞（ComfyUI-Login 9.4、ARTEX 0.7.2 两条 9.3、Weaviate 8.5、pullfrog Codex 沙箱逃逸 8.2 等）；SGLang 权重传输端点无鉴权可窃取/篡改权重；Numa 比 Halo2Shell 早 24 天匿名探测 HaloPSA；MemProp 跨智能体记忆传播攻击；第一财经称 AI 攻击动到真金白银、网安股涨停。新增 7 个术语（RAISE 法案、X25519MLKEM768、CNSA 2.0、Numa、Halo2Shell、MemProp、MCP 注册表命名空间接管）；今日无新增投融资。",
    "deals": [],
